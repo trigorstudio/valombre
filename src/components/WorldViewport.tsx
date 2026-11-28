@@ -916,7 +916,6 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
                 kind="player"
                 size="map"
                 facing={facing}
-                highlight
               />
               <div className="-mt-1 px-2 py-0.5 rounded bg-[#101218]/95 border border-[#D4A853]/70 text-[11px] font-semibold text-[#F6D37A] whitespace-nowrap">
                 {character.name}
