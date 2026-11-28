@@ -273,11 +273,19 @@ test('Movement collision stops on the first untriggered forest trap before any m
   assert.ok(Math.abs(obstacle.stopX - 25.6) < 0.001);
 });
 
-test('Movement collision ignores passive mobs but stops on aggressive mobs', () => {
+test('Movement collision stops on intercepting NPCs and aggressive mobs', () => {
   const hero = createPresetHero();
   const flags = createInitialFlags(hero);
 
-  const passivePath = findMovementObstacle(6, 24, 'forest', flags);
+  const interceptPath = findMovementObstacle(6, 24, 'forest', flags);
+  assert.equal(interceptPath?.type, 'npc');
+  if (interceptPath?.type === 'npc') {
+    assert.equal(interceptPath.npc.id, 'mob_forest_goblin');
+    assert.ok(Math.abs(interceptPath.stopX - 12.8) < 0.001);
+  }
+
+  flags.talkedNpcs.push('mob_forest_goblin');
+  const passivePath = findMovementObstacle(20, 24, 'forest', flags);
   assert.equal(passivePath, null);
 
   const aggressivePath = findMovementObstacle(56, 70, 'forest', flags);

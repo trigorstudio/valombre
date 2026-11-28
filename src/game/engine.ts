@@ -43,7 +43,8 @@ export function isAggressiveNpcActive(npc: NpcDef, flags: GameFlags): boolean {
 
 export type MovementObstacle =
   | { type: 'trap'; trap: TrapDef; stopX: number }
-  | { type: 'enemy'; npc: NpcDef; stopX: number };
+  | { type: 'enemy'; npc: NpcDef; stopX: number }
+  | { type: 'npc'; npc: NpcDef; stopX: number };
 
 export function findMovementObstacle(
   fromX: number,
@@ -68,7 +69,7 @@ export function findMovementObstacle(
 
     const stopX = alreadyInside ? fromX : entryX;
     const distance = Math.abs(stopX - fromX);
-    const trapWinsTie = candidate.type === 'trap' && best?.type === 'enemy';
+    const trapWinsTie = candidate.type === 'trap' && (best?.type === 'enemy' || best?.type === 'npc');
     if (distance < bestDistance || (distance === bestDistance && trapWinsTie)) {
       candidate.stopX = stopX;
       best = candidate;
@@ -82,8 +83,12 @@ export function findMovementObstacle(
   }
 
   for (const npc of NPCS) {
-    if (npc.zoneId !== zoneId || !isAggressiveNpcActive(npc, flags)) continue;
-    consider({ type: 'enemy', npc, stopX: fromX }, npc.xPercent, AGGRESSIVE_COLLISION_RADIUS);
+    if (npc.zoneId !== zoneId) continue;
+    if (isAggressiveNpcActive(npc, flags)) {
+      consider({ type: 'enemy', npc, stopX: fromX }, npc.xPercent, AGGRESSIVE_COLLISION_RADIUS);
+    } else if (npc.intercepts && !flags.talkedNpcs.includes(npc.id)) {
+      consider({ type: 'npc', npc, stopX: fromX }, npc.xPercent, AGGRESSIVE_COLLISION_RADIUS);
+    }
   }
 
   return best;

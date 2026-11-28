@@ -245,6 +245,7 @@ export interface NpcDef {
   kind: 'npc' | 'mob' | 'boss' | 'chest';
   enemyId?: string;
   isAggressive?: boolean;
+  intercepts?: boolean;
   greetingByRace: Record<RaceId, string>;
   choices: DialogueChoice[];
 }

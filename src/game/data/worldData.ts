@@ -763,6 +763,7 @@ export const NPCS: NpcDef[] = [
     tokenColor: '#5B21B6',
     tokenInitials: 'MA',
     kind: 'npc',
+    intercepts: true,
     greetingByRace: {
       humain:
         '« Chut… Le Roi Aldéric m’a banni pour avoir vu la vérité. Signe un pacte avec moi et je t’offrirai une puissance immédiate pour prendre sa couronne. »',
@@ -1262,6 +1263,7 @@ export const NPCS: NpcDef[] = [
     kind: 'mob',
     enemyId: 'forest_goblin',
     isAggressive: false,
+    intercepts: true,
     greetingByRace: {
       humain: '« Héhé ! Donne ton or ou goûte à ma rouille, grand escogriffe ! »',
       elfe: '« Ooh… si joli… Gribouille veut tes bottes brillantes ET ta bourse ! »',

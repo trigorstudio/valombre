@@ -259,7 +259,13 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
     autoMoveTargetRef.current = null;
     setActiveNpc(npc);
     setDialogueResult(null);
-  }, []);
+    if (!flagsRef.current.talkedNpcs.includes(npc.id)) {
+      onUpdateFlags((prev) => ({
+        ...prev,
+        talkedNpcs: prev.talkedNpcs.includes(npc.id) ? prev.talkedNpcs : [...prev.talkedNpcs, npc.id],
+      }));
+    }
+  }, [onUpdateFlags]);
 
   const interactWithNpc = useCallback(
     (npc: NpcDef) => {
@@ -284,6 +290,8 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
         setPlayerPosition(obstacle.stopX);
         if (obstacle.type === 'trap') {
           triggerTrap(obstacle.trap);
+        } else if (obstacle.type === 'npc') {
+          openNpc(obstacle.npc);
         } else {
           startAggressiveCombat(obstacle.npc);
         }
@@ -298,7 +306,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
         setPlayerPosition(Math.max(6, Math.min(94, rawNext)));
       }
     },
-    [setPlayerPosition, startAggressiveCombat, transitionToZone, triggerTrap]
+    [setPlayerPosition, openNpc, startAggressiveCombat, transitionToZone, triggerTrap]
   );
 
   // Smooth horizontal movement loop on held ArrowLeft/ArrowRight/A/D/Q
