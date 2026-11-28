@@ -124,26 +124,16 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label={`Interaction avec ${npc.name}`}
-      className="fixed inset-0 z-40 flex items-center justify-center bg-black/75 p-4"
+      className="fixed inset-0 z-40 flex items-center justify-center bg-black/90 p-4"
     >
-      <div className="w-full max-w-2xl rounded-2xl bg-[#15171E] border border-[#D4A853]/40 shadow-2xl overflow-hidden">
+      <div className="w-full max-w-4xl rounded-2xl bg-[#15171E] border border-[#D4A853]/40 shadow-2xl overflow-hidden">
         {/* Header */}
         <div className="px-6 py-4 bg-[#101218] border-b border-[#F2EDE4]/10 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5 min-w-0">
-            <BustPortrait
-              label={npc.name}
-              npcId={npc.id}
-              enemyId={npc.enemyId}
-              kind={npc.kind}
-              size="sm"
-              crowned={npc.enemyId === 'king_alderic'}
-            />
-            <div className="min-w-0">
-              <h2 className="font-display text-lg font-bold text-[#F2EDE4] truncate">
-                {npc.name}
-              </h2>
-              <p className="text-xs text-[#D4A853] truncate">{npc.role}</p>
-            </div>
+          <div className="min-w-0">
+            <h2 className="font-display text-lg font-bold text-[#F2EDE4] truncate">
+              {npc.name}
+            </h2>
+            <p className="text-xs text-[#D4A853] truncate">{npc.role}</p>
           </div>
           <button
             type="button"
@@ -155,8 +145,41 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
           </button>
         </div>
 
+        {/* Face à face : joueur gauche / PNJ droite */}
+        <div className="px-6 pt-5 pb-3 bg-[#12141B] border-b border-[#F2EDE4]/10 grid grid-cols-2 gap-4 items-end">
+          <div className="flex flex-col items-center gap-1.5">
+            <BustPortrait
+              label={character.name}
+              race={character.race}
+              charClass={character.charClass}
+              subclass={character.subclass}
+              gender={character.gender}
+              kind="player"
+              size="hero"
+              facing="right"
+            />
+            <span className="text-sm font-display font-semibold text-[#F2EDE4] truncate max-w-full">
+              {character.name}
+            </span>
+          </div>
+          <div className="flex flex-col items-center gap-1.5">
+            <BustPortrait
+              label={npc.name}
+              npcId={npc.id}
+              enemyId={npc.enemyId}
+              kind={npc.kind}
+              size="hero"
+              facing="left"
+              crowned={npc.enemyId === 'king_alderic'}
+            />
+            <span className="text-sm font-display font-semibold text-[#F2EDE4] truncate max-w-full">
+              {npc.name}
+            </span>
+          </div>
+        </div>
+
         {/* Body */}
-        <div className="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+        <div className="p-6 space-y-5 max-h-[55vh] overflow-y-auto">
           {!result ? (
             <>
               <p className="text-base text-[#EAE3D5] leading-relaxed italic">{greeting}</p>
