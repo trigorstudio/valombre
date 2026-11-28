@@ -250,7 +250,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
       initiatingEnemyIdsRef.current.add(npc.enemyId);
       setActiveNpc(null);
       setDialogueResult(null);
-      setActiveCombat(createCombatState(npc.enemyId, currentHp, derived));
+      setActiveCombat(createCombatState(npc.enemyId, currentHp, derived, flagsRef.current.potions));
     },
     [currentHp, derived]
   );
@@ -490,7 +490,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
     if (outcome.startCombatEnemyId) {
       setActiveNpc(null);
       setDialogueResult(null);
-      setActiveCombat(createCombatState(outcome.startCombatEnemyId, currentHp, derived));
+      setActiveCombat(createCombatState(outcome.startCombatEnemyId, currentHp, derived, flags.potions));
       return;
     }
 
@@ -586,7 +586,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
         ? flags.defeatedEnemies
         : [...flags.defeatedEnemies, enemy.id],
       gold: flags.gold + enemy.rewardGold,
-      potions: flags.potions + (enemy.rewardPotions ?? 0),
+      potions: finalCombat.playerPotions + (enemy.rewardPotions ?? 0),
       bonusAtk: flags.bonusAtk + (enemy.rewardAtk ?? 0),
       bonusDef: flags.bonusDef + (enemy.rewardDef ?? 0),
       bonusHp: flags.bonusHp + (enemy.rewardHp ?? 0),
@@ -1093,7 +1093,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
                 onClick={() => {
                   const enemyId = pendingBetrayerId;
                   setPendingBetrayerId(null);
-                  setActiveCombat(createCombatState(enemyId, currentHp, derived));
+                  setActiveCombat(createCombatState(enemyId, currentHp, derived, flags.potions));
                 }}
                 className="px-6 py-2.5 rounded-lg bg-[#C94A4A] text-white font-semibold text-sm hover:bg-[#DC5B5B] cursor-pointer"
               >

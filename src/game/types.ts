@@ -320,6 +320,7 @@ export interface CombatState {
   turn: number;
   nextActor: 'player' | 'enemy';
   status: 'fighting' | 'victory' | 'defeat';
+  playerPotions: number;
   logs: CombatLogEntry[];
   lastHitActor: 'player' | 'enemy' | null;
   lastHitText: string | null;

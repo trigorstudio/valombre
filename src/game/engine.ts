@@ -417,7 +417,8 @@ export function resolveTrapCheck(
 export function createCombatState(
   enemyId: string,
   playerCurrentHp: number,
-  derived: DerivedStats
+  derived: DerivedStats,
+  playerPotions = 0
 ): CombatState {
   const enemy = ENEMIES[enemyId];
   const playerStarts = derived.speed >= enemy.speed;
@@ -430,6 +431,7 @@ export function createCombatState(
     turn: 1,
     nextActor: playerStarts ? 'player' : 'enemy',
     status: 'fighting',
+    playerPotions,
     logs: [
       {
         turn: 0,

@@ -1,6 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { RACES, SUBCLASSES } from '../game/data/characterData';
-import { getEnemyDodgeChance, stepAutobattle } from '../game/engine';
+import { getEnemyDodgeChance, POTION_HEAL_AMOUNT, stepAutobattle } from '../game/engine';
 import {
   playCombatDodgeSound,
   playCombatHitSound,
@@ -60,13 +60,44 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
     logEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [combat.logs.length]);
 
-  // Keyboard: V toggles speed while fighting, Enter/Space continues once finished
+  const drinkPotion = useCallback(() => {
+    setCombat((prev) => {
+      if (prev.status !== 'fighting' || prev.playerPotions <= 0 || prev.playerHp >= prev.playerMaxHp) {
+        return prev;
+      }
+      const healed = Math.min(prev.playerMaxHp, prev.playerHp + POTION_HEAL_AMOUNT) - prev.playerHp;
+      const pEl = playerFxRef.current;
+      if (pEl) {
+        healFx(pEl);
+        floatText(pEl, `+${healed} PV`, '#7BE3B0');
+        floatText(pEl, 'Potion bue !', '#FFD860');
+      }
+      return {
+        ...prev,
+        playerHp: prev.playerHp + healed,
+        playerPotions: prev.playerPotions - 1,
+        logs: [
+          ...prev.logs,
+          {
+            turn: prev.turn,
+            actor: 'system' as const,
+            text: `Vous buvez une Potion de Soin : +${healed} PV.`,
+          },
+        ],
+      };
+    });
+  }, []);
+
+  // Keyboard: V toggles speed / P drinks a potion while fighting, Enter/Space continues once finished
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (combat.status === 'fighting') {
         if (e.key === 'v' || e.key === 'V') {
           e.preventDefault();
           setFastMode((f) => !f);
+        } else if (e.key === 'p' || e.key === 'P') {
+          e.preventDefault();
+          drinkPotion();
         }
         return;
       }
@@ -77,7 +108,7 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [combat, onFinish]);
+  }, [combat, onFinish, drinkPotion]);
 
   useEffect(() => {
     if (combat.status !== 'fighting') return;
@@ -200,19 +231,41 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
               Les combattants agissent automatiquement selon leurs statistiques et compétences.
             </p>
           </div>
-          {combat.status === 'fighting' && (
-            <button
-              type="button"
-              onClick={() => setFastMode((f) => !f)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
-                fastMode
-                  ? 'bg-[#D4A853] text-[#0D0E12] border-[#D4A853]'
-                  : 'border-[#F2EDE4]/20 text-[#D1C9BA] hover:text-[#F2EDE4]'
-              }`}
-            >
-              Vitesse {fastMode ? 'x2' : 'x1'}
-            </button>
-          )}
+          <div className="flex items-center gap-2.5 shrink-0">
+            {combat.status === 'fighting' && (
+              <button
+                type="button"
+                onClick={drinkPotion}
+                disabled={combat.playerPotions <= 0 || combat.playerHp >= combat.playerMaxHp}
+                title={
+                  combat.playerPotions <= 0
+                    ? 'Aucune potion disponible'
+                    : combat.playerHp >= combat.playerMaxHp
+                    ? 'PV déjà au maximum'
+                    : `Boire une potion de soin (+${POTION_HEAL_AMOUNT} PV, touche P)`
+                }
+                className="px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer border-[#3A9D6B]/60 text-[#7BE3B0] hover:bg-[#3A9D6B]/15 disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                Potion ({combat.playerPotions}){' '}
+                <kbd className="ml-1 px-1.5 py-0.5 rounded bg-[#0D0E12] border border-[#F2EDE4]/25 text-[10px] font-mono-num">
+                  P
+                </kbd>
+              </button>
+            )}
+            {combat.status === 'fighting' && (
+              <button
+                type="button"
+                onClick={() => setFastMode((f) => !f)}
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+                  fastMode
+                    ? 'bg-[#D4A853] text-[#0D0E12] border-[#D4A853]'
+                    : 'border-[#F2EDE4]/20 text-[#D1C9BA] hover:text-[#F2EDE4]'
+                }`}
+              >
+                Vitesse {fastMode ? 'x2' : 'x1'}
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Fighters Arena */}
