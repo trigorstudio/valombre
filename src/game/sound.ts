@@ -44,6 +44,8 @@ function ensureMusicElements() {
   }
 }
 
+let playingMusicMode: MusicMode = 'none';
+
 function syncMusicPlayback() {
   if (typeof window === 'undefined') return;
   ensureMusicElements();
@@ -52,8 +54,11 @@ function syncMusicPlayback() {
   if (muted || currentMusicMode === 'none') {
     explorationAudio.pause();
     battleAudio.pause();
+    playingMusicMode = 'none';
     return;
   }
+
+  const alreadyPlaying = playingMusicMode === currentMusicMode;
 
   if (currentMusicMode === 'exploration') {
     battleAudio.pause();
@@ -65,11 +70,14 @@ function syncMusicPlayback() {
   } else if (currentMusicMode === 'battle') {
     explorationAudio.pause();
     battleAudio.muted = false;
-    battleAudio.currentTime = 0;
+    if (!alreadyPlaying) {
+      battleAudio.currentTime = 0;
+    }
     battleAudio.play().catch(() => {
       // Will retry automatically on first user gesture via unlockAudio
     });
   }
+  playingMusicMode = currentMusicMode;
 }
 
 export function initAudioUnlock() {
