@@ -35,7 +35,7 @@ $PERSOS = @(
   @{ id = "boss_cave_guardian"; prompt = "huge ancient stone golem guardian, cracked rock body carved with glowing blue runes, moss in the joints, two fist-sized glowing eyes, monumental menacing pose" },
   @{ id = "boss_king_alderic";  prompt = "tyrannical smug king, ornate iron crown, heavy fur mantle, cruel thin smile, jewel-encrusted armor, scepter resting on shoulder, arrogant royal pose" },
   # ---- Races joueur ----
-  @{ id = "race_humain";    prompt = "scruffy human adventurer, plain leather armor, cheap short sword, average confident face, determined stance" },
+  @{ id = "race_humain";    prompt = "androgynous human adventurer, soft ambiguous features neither clearly masculine nor feminine, tousled shoulder-length hair, plain leather armor, cheap short sword, confident mysterious gaze, determined stance" },
   @{ id = "race_elfe";      prompt = "haughty pale elf adventurer, angular condescending face, long pointed ears, fine layered travel robes, elegant aloof posture" },
   @{ id = "race_orc";       prompt = "brutish green-skinned orc adventurer, small tusks, crude iron pauldrons, massive fists, confused but happy grin" },
   @{ id = "race_nain";      prompt = "stocky dwarf adventurer, huge braided beard with metal rings, heavy boots, round shield and axe, stubborn defiant stance" },

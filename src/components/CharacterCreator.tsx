@@ -53,8 +53,8 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onConfirm, o
     charClass: 'magicien',
     subclass: 'magicien_feu',
     allocatedStats: { ...DEFAULT_ALLOCATED_STATS },
-    passives: ['nyctalope', 'eloquence_doree'],
-    curses: ['myope', 'langue_fourchue'],
+    passives: [],
+    curses: [],
   });
   const [validationError, setValidationError] = useState<string | null>(null);
   const [cursor, setCursor] = useState(0);
@@ -916,7 +916,8 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onConfirm, o
           </div>
         </section>
 
-        {/* Right: Live Character Sheet Summary */}
+        {/* Right: Live Character Sheet Summary (masquée à l'étape identité) */}
+        {step !== 0 && (
         <aside className="lg:col-span-4 bg-[#15171E] border border-[#F2EDE4]/12 rounded-2xl p-6 space-y-5 sticky top-6">
           <div className="flex items-center gap-4">
             <BustPortrait
@@ -997,6 +998,7 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onConfirm, o
             </div>
           </div>
         </aside>
+        )}
       </div>
     </div>
   );
