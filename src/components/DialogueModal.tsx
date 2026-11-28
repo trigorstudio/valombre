@@ -146,8 +146,8 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
           </button>
         </div>
 
-        {/* Face à face : joueur gauche / PNJ droite */}
-        <div className="px-6 pt-5 pb-3 bg-[#12141B] border-b border-[#F2EDE4]/10 grid grid-cols-2 gap-4 items-end">
+        {/* Face à face : joueur gauche / PNJ droite, bulle au milieu */}
+        <div className="px-6 pt-5 pb-3 bg-[#12141B] border-b border-[#F2EDE4]/10 grid grid-cols-[auto_1fr_auto] gap-4 items-center">
           <div className="flex flex-col items-center gap-1.5">
             <BustPortrait
               label={character.name}
@@ -156,20 +156,32 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
               subclass={character.subclass}
               gender={character.gender}
               kind="player"
-              size="hero"
+              size="map"
               facing="right"
             />
             <span className="text-sm font-display font-semibold text-[#F2EDE4] truncate max-w-full">
               {character.name}
             </span>
           </div>
+
+          {/* Bulle de dialogue pointant vers le PNJ */}
+          <div className="relative self-center">
+            <div className="relative z-10 rounded-2xl bg-[#F2EDE4] text-[#1B1E28] px-5 py-4 shadow-lg">
+              <p className="text-sm sm:text-base leading-relaxed italic">
+                {greeting}
+              </p>
+            </div>
+            {/* pointe vers le PNJ */}
+            <div className="absolute -right-2 top-1/2 -translate-y-1/2 w-5 h-5 rotate-45 bg-[#F2EDE4] rounded-[3px]" aria-hidden="true" />
+          </div>
+
           <div className="flex flex-col items-center gap-1.5">
             <BustPortrait
               label={npc.name}
               npcId={npc.id}
               enemyId={npc.enemyId}
               kind={npc.kind}
-              size="hero"
+              size="map"
               facing="left"
               crowned={npc.enemyId === 'king_alderic'}
             />
@@ -183,8 +195,6 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
         <div className="p-6 space-y-5 max-h-[55vh] overflow-y-auto">
           {!result ? (
             <>
-              <p className="text-base text-[#EAE3D5] leading-relaxed italic">{greeting}</p>
-
               <div className="space-y-2.5 pt-2">
                 <p className="text-xs text-[#A59D8E]">
                   Choix disponibles pour votre personnage :
