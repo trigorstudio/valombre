@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   BASE_STAT_VALUE,
   CLASSES,
@@ -56,6 +56,11 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onConfirm, o
     curses: ['myope', 'langue_fourchue'],
   });
   const [validationError, setValidationError] = useState<string | null>(null);
+  const [cursor, setCursor] = useState(0);
+
+  useEffect(() => {
+    setCursor(0);
+  }, [step]);
 
   const availableSubraces = useMemo(
     () => SUBRACES.filter((sr) => sr.raceId === build.race),
@@ -176,6 +181,157 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onConfirm, o
     onConfirm(build);
   };
 
+  // Full keyboard control: arrows cycle/navigate, 1-9 direct select, Enter next, Backspace prev, Esc title
+  useEffect(() => {
+    const cycle = <T,>(list: readonly T[], current: T, delta: number): T => {
+      const idx = list.indexOf(current);
+      return list[(idx + delta + list.length) % list.length];
+    };
+
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const inInput = target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
+      const num = /^[1-9]$/.test(e.key) ? parseInt(e.key, 10) : 0;
+
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onCancel();
+        return;
+      }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        handleNext();
+        return;
+      }
+
+      // Step 0: gender cycling with Up/Down works even while typing the name
+      if (step === 0 && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+        e.preventDefault();
+        const ids = GENDERS.map((g) => g.id);
+        const next = cycle(ids, build.gender, e.key === 'ArrowDown' ? 1 : -1);
+        setBuild((prev) => ({ ...prev, gender: next }));
+        return;
+      }
+
+      if (inInput) return;
+
+      if (e.key === 'Backspace') {
+        e.preventDefault();
+        setValidationError(null);
+        setStep((s) => Math.max(0, s - 1));
+        return;
+      }
+
+      const delta =
+        e.key === 'ArrowRight' || e.key === 'ArrowDown'
+          ? 1
+          : e.key === 'ArrowLeft' || e.key === 'ArrowUp'
+          ? -1
+          : 0;
+
+      if (step === 0) {
+        if (delta !== 0) {
+          e.preventDefault();
+          const ids = GENDERS.map((g) => g.id);
+          setBuild((prev) => ({ ...prev, gender: cycle(ids, prev.gender, delta) }));
+        }
+        return;
+      }
+
+      if (step === 1) {
+        if (delta !== 0) {
+          e.preventDefault();
+          handleSelectRace(cycle(RACES.map((r) => r.id), build.race, delta));
+        } else if (num >= 1 && num <= RACES.length) {
+          e.preventDefault();
+          handleSelectRace(RACES[num - 1].id);
+        }
+        return;
+      }
+
+      if (step === 2) {
+        if (delta !== 0) {
+          e.preventDefault();
+          const ids = availableSubraces.map((s) => s.id);
+          setBuild((prev) => ({ ...prev, subrace: cycle(ids, prev.subrace, delta) }));
+        } else if (num >= 1 && num <= availableSubraces.length) {
+          e.preventDefault();
+          setBuild((prev) => ({ ...prev, subrace: availableSubraces[num - 1].id }));
+        }
+        return;
+      }
+
+      if (step === 3) {
+        if (delta !== 0) {
+          e.preventDefault();
+          handleSelectClass(cycle(CLASSES.map((c) => c.id), build.charClass, delta));
+        } else if (num >= 1 && num <= CLASSES.length) {
+          e.preventDefault();
+          handleSelectClass(CLASSES[num - 1].id);
+        }
+        return;
+      }
+
+      if (step === 4) {
+        if (delta !== 0) {
+          e.preventDefault();
+          const ids = availableSubclasses.map((s) => s.id);
+          setBuild((prev) => ({ ...prev, subclass: cycle(ids, prev.subclass, delta) }));
+        } else if (num >= 1 && num <= availableSubclasses.length) {
+          e.preventDefault();
+          setBuild((prev) => ({ ...prev, subclass: availableSubclasses[num - 1].id }));
+        }
+        return;
+      }
+
+      if (step === 5) {
+        const statKeys = Object.keys(STAT_LABELS) as StatKey[];
+        if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          setCursor((c) => (c + (e.key === 'ArrowDown' ? 1 : -1) + statKeys.length) % statKeys.length);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          adjustStat(statKeys[cursor % statKeys.length], e.key === 'ArrowRight' ? 1 : -1);
+        } else if (num >= 1 && num <= statKeys.length) {
+          e.preventDefault();
+          setCursor(num - 1);
+        }
+        return;
+      }
+
+      if (step === 6) {
+        if (delta !== 0) {
+          e.preventDefault();
+          setCursor((c) => (c + delta + PASSIVE_TRAITS.length) % PASSIVE_TRAITS.length);
+        } else if (e.key === ' ') {
+          e.preventDefault();
+          togglePassive(PASSIVE_TRAITS[cursor % PASSIVE_TRAITS.length].id);
+        } else if (num >= 1 && num <= PASSIVE_TRAITS.length) {
+          e.preventDefault();
+          togglePassive(PASSIVE_TRAITS[num - 1].id);
+        }
+        return;
+      }
+
+      if (step === 7) {
+        if (hasMiracle) return;
+        if (delta !== 0) {
+          e.preventDefault();
+          setCursor((c) => (c + delta + CURSES.length) % CURSES.length);
+        } else if (e.key === ' ') {
+          e.preventDefault();
+          toggleCurse(CURSES[cursor % CURSES.length].id);
+        } else if (num >= 1 && num <= CURSES.length) {
+          e.preventDefault();
+          toggleCurse(CURSES[num - 1].id);
+        }
+      }
+    };
+
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
   const formatSigned = (val: number) => (val >= 0 ? `+${val}` : `${val}`);
 
   return (
@@ -254,6 +410,7 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onConfirm, o
                   id="hero-name-input"
                   type="text"
                   maxLength={32}
+                  autoFocus
                   value={build.name}
                   onChange={(e) => {
                     setValidationError(null);
@@ -262,6 +419,7 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onConfirm, o
                   placeholder="Ex. Kaelen, Isolde, Grom..."
                   className="w-full max-w-md px-4 py-2.5 rounded-lg bg-[#171920] border border-[#F2EDE4]/20 text-[#F2EDE4] focus:outline-none focus:border-[#D4A853]"
                 />
+                <p className="text-xs text-[#A59D8E]">↑ ↓ Changer de genre même en écrivant le nom</p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -526,15 +684,18 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onConfirm, o
               </div>
 
               <div className="space-y-3">
-                {(Object.keys(STAT_LABELS) as StatKey[]).map((key) => {
+                {(Object.keys(STAT_LABELS) as StatKey[]).map((key, statIdx) => {
                   const meta = STAT_LABELS[key];
                   const baseVal = build.allocatedStats[key];
                   const finalVal = derived.finalStats[key];
                   const mod = derived.modifiers[key];
+                  const isCursor = statIdx === cursor;
                   return (
                     <div
                       key={key}
-                      className="p-4 rounded-xl bg-[#15171E] border border-[#F2EDE4]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                      className={`p-4 rounded-xl bg-[#15171E] border flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                        isCursor ? 'border-[#D4A853] ring-1 ring-[#D4A853]/60' : 'border-[#F2EDE4]/10'
+                      }`}
                     >
                       <div className="space-y-0.5">
                         <div className="flex items-center gap-2">
@@ -605,8 +766,9 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onConfirm, o
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                {PASSIVE_TRAITS.map((p) => {
+                {PASSIVE_TRAITS.map((p, pIdx) => {
                   const selected = build.passives.includes(p.id);
+                  const isCursor = pIdx === cursor;
                   return (
                     <button
                       key={p.id}
@@ -616,7 +778,7 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onConfirm, o
                         selected
                           ? 'bg-[#1E212B] border-[#D4A853]'
                           : 'bg-[#15171E] border-[#F2EDE4]/10 hover:border-[#F2EDE4]/30'
-                      }`}
+                      } ${isCursor ? 'ring-2 ring-[#F2EDE4]/70' : ''}`}
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-semibold text-sm text-[#F2EDE4]">{p.name}</span>
@@ -666,8 +828,9 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onConfirm, o
               ) : null}
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {CURSES.map((c) => {
+                {CURSES.map((c, cIdx) => {
                   const selected = build.curses.includes(c.id);
+                  const isCursor = cIdx === cursor;
                   return (
                     <button
                       key={c.id}
@@ -680,7 +843,7 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onConfirm, o
                           : selected
                           ? 'bg-[#25171A] border-[#C94A4A] cursor-pointer'
                           : 'bg-[#15171E] border-[#F2EDE4]/10 hover:border-[#F2EDE4]/30 cursor-pointer'
-                      }`}
+                      } ${isCursor && !hasMiracle ? 'ring-2 ring-[#F2EDE4]/70' : ''}`}
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-semibold text-base text-[#F2EDE4]">{c.name}</span>
@@ -702,6 +865,18 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onConfirm, o
               {validationError}
             </p>
           )}
+
+          <p className="text-xs text-[#A59D8E]">
+            Clavier :{' '}
+            {step === 0
+              ? '↑ ↓ Changer de genre · '
+              : step === 5
+              ? '↑ ↓ Choisir une stat · ← → Ajuster · '
+              : step === 6 || step === 7
+              ? 'Flèches Naviguer · Espace Cocher · 1-9 Cocher direct · '
+              : 'Flèches Changer la sélection · 1-9 Sélection directe · '}
+            Entrée Suivant · Ret. arrière Précédent · Échap Titre
+          </p>
 
           {/* Step Footer Controls */}
           <div className="flex items-center justify-between gap-4 pt-4 border-t border-[#F2EDE4]/10">

@@ -39,6 +39,25 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
     logEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [combat.logs.length]);
 
+  // Keyboard: V toggles speed while fighting, Enter/Space continues once finished
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (combat.status === 'fighting') {
+        if (e.key === 'v' || e.key === 'V') {
+          e.preventDefault();
+          setFastMode((f) => !f);
+        }
+        return;
+      }
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        onFinish(combat);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [combat, onFinish]);
+
   useEffect(() => {
     if (combat.status !== 'fighting') return;
 

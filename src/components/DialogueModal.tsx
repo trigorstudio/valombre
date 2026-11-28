@@ -53,6 +53,30 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
     setRollSettled(true);
   }, []);
 
+  // Keyboard: 1-9 pick a choice, Enter/Space close the result once the roll settles
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) return;
+
+      if (!result) {
+        const num = /^[1-9]$/.test(e.key) ? parseInt(e.key, 10) : 0;
+        if (num >= 1 && num <= choices.length) {
+          e.preventDefault();
+          onSelectChoice(choices[num - 1]);
+        }
+        return;
+      }
+
+      if (rollSettled && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
   return (
     <div
       role="dialog"
@@ -99,7 +123,7 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
                 <p className="text-xs text-[#A59D8E]">
                   Choix disponibles pour votre personnage :
                 </p>
-                {choices.map((choice) => {
+                {choices.map((choice, choiceIdx) => {
                   const mod = computeChoiceRollModifier(choice, character, derived);
                   const modSigned = mod >= 0 ? `+${mod}` : `${mod}`;
                   return (
@@ -111,6 +135,11 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
                     >
                       <div className="space-y-1">
                         <span className="block text-sm font-medium text-[#F2EDE4]">
+                          {choiceIdx < 9 && (
+                            <kbd className="inline-block mr-2 px-1.5 py-0.5 rounded bg-[#0D0E12] border border-[#F2EDE4]/20 text-[10px] font-mono-num text-[#D4A853]">
+                              {choiceIdx + 1}
+                            </kbd>
+                          )}
                           {choice.label}
                         </span>
                         {choice.tag && (
@@ -180,6 +209,19 @@ export const TrapModal: React.FC<TrapModalProps> = ({
     setRollSettled(true);
     playTrapSound(roll.tier === 'success' || roll.tier === 'crit_success');
   }, [roll.tier]);
+
+  // Keyboard: Enter/Space closes once the roll settles
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!rollSettled) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [rollSettled, onClose]);
 
   return (
     <div

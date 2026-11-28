@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { buildRacialEnding } from '../game/data/endingsData';
 import type { CharacterBuild, EndingEffectType, GameFlags } from '../game/types';
 import { BustPortrait } from './BustPortrait';
@@ -201,6 +201,21 @@ export const EndingModal: React.FC<EndingModalProps> = ({
   const [imgError, setImgError] = useState(false);
   const ending = outcome === 'victory' ? buildRacialEnding(character, flags) : null;
 
+  // Keyboard: Enter new hero, Escape/T title screen
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        onRestart();
+      } else if (e.key === 'Escape' || e.key === 't' || e.key === 'T') {
+        e.preventDefault();
+        onReturnTitle();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onRestart, onReturnTitle]);
+
   return (
     <main className="min-h-screen w-full bg-[#0D0E12] text-[#F2EDE4] flex items-center justify-center p-4 sm:p-6">
       <div className="w-full max-w-4xl rounded-2xl bg-[#15171E] border border-[#D4A853]/50 shadow-2xl p-6 sm:p-7 space-y-5">
@@ -307,6 +322,9 @@ export const EndingModal: React.FC<EndingModalProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center justify-end gap-3">
+          <span className="text-xs text-[#A59D8E] mr-auto">
+            Entrée Nouveau héros · Échap Écran titre
+          </span>
           <button
             type="button"
             onClick={onReturnTitle}

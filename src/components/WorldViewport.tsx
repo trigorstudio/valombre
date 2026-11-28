@@ -376,6 +376,41 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
         return;
       }
 
+      if (e.key === 'm' || e.key === 'M') {
+        e.preventDefault();
+        const next = !muted;
+        setSoundMuted(next);
+        setMuted(next);
+        return;
+      }
+
+      if (e.key === 'p' || e.key === 'P') {
+        if (isPaused || !modalOpen) {
+          e.preventDefault();
+          onTogglePause();
+        }
+        return;
+      }
+
+      if (isPaused) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          onTogglePause();
+        } else if (e.key === 'r' || e.key === 'R') {
+          e.preventDefault();
+          onRestart();
+        }
+        return;
+      }
+
+      if (e.key === 'f' || e.key === 'F') {
+        if (!modalOpen || showSheet) {
+          e.preventDefault();
+          setShowSheet((s) => !s);
+        }
+        return;
+      }
+
       if (modalOpen) return;
 
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
@@ -406,7 +441,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('blur', clearKeys);
     };
-  }, [modalOpen, nearbyNpc, activeNpc, showSheet, activeCombat, pendingBetrayerId, activeTrapEvent, onTogglePause, handleUsePotion, interactWithNpc]);
+  }, [modalOpen, nearbyNpc, activeNpc, showSheet, activeCombat, pendingBetrayerId, activeTrapEvent, onTogglePause, handleUsePotion, interactWithNpc, muted, isPaused, onRestart]);
 
   const moveStepByButton = (dir: -1 | 1) => {
     if (modalOpen) return;
@@ -920,7 +955,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
               </button>
             ) : (
               <span className="text-xs text-[#A59D8E] hidden sm:inline px-2">
-                Flèches ← → pour explorer · Cliquez un jeton pour vous en approcher
+                ← → Explorer · Espace Interagir · H Potion · F Fiche · M Son · P Pause
               </span>
             )}
             <button
@@ -1086,6 +1121,9 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
             <h2 className="font-display text-2xl font-bold text-[#F2EDE4]">Pause</h2>
             <p className="text-sm text-[#A59D8E]">
               {character.name} · {currentZone.name}
+            </p>
+            <p className="text-xs text-[#A59D8E]">
+              Entrée ou Échap Reprendre · R Recommencer
             </p>
             <div className="flex flex-col gap-2.5 pt-2">
               <button

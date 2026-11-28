@@ -17,7 +17,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ onStartCreation, onQui
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if (showEndings) {
-        if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+        if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ' || e.key === 'f' || e.key === 'F') {
           e.preventDefault();
           setShowEndings(false);
         }
@@ -26,11 +26,17 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ onStartCreation, onQui
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         onStartCreation();
+      } else if (e.key === 'r' || e.key === 'R') {
+        e.preventDefault();
+        onQuickStart();
+      } else if ((e.key === 'f' || e.key === 'F') && endingEntries.length > 0) {
+        e.preventDefault();
+        setShowEndings(true);
       }
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [onStartCreation, showEndings]);
+  }, [onStartCreation, onQuickStart, showEndings, endingEntries.length]);
 
   return (
     <main className="relative min-h-screen w-full overflow-hidden bg-[#0D0E12] text-[#F2EDE4] flex flex-col justify-between">
@@ -174,7 +180,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ onStartCreation, onQui
       {/* Flat Control Hint Footer */}
       <footer className="relative z-10 px-8 md:px-16 lg:px-24 pb-6 pt-2">
         <p className="text-xs sm:text-sm text-[#A59D8E] tracking-wide">
-          Flèches ← → Se déplacer · Espace Interagir · Entrée Démarrer · Échap Pause
+          Entrée Créer un héros · R Partie rapide · F Fins obtenues · En jeu : ← → Déplacer · Espace Interagir · Échap Pause
         </p>
       </footer>
     </main>
