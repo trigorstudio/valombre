@@ -576,7 +576,8 @@ const BustPortraitBase: React.FC<BustPortraitProps> = ({
     : 'drop-shadow(0 8px 12px rgba(0,0,0,0.82))';
 
   // artwork détouré généré (public/assets/portraits/) ; repli SVG si absent
-  const artKey = kind === 'player' ? `race_${race}` : npcId;
+  const artKey =
+    kind === 'player' ? `race_${race}` : npcId ?? (enemyId ? `${kind}_${enemyId}` : undefined);
   const [loadedKey, setLoadedKey] = React.useState<string | null>(null);
   const artOk = loadedKey === artKey;
 
