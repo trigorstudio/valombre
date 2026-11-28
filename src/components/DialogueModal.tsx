@@ -167,16 +167,16 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
       </div>
 
       {/* Bulle de dialogue centrée, pointant vers le PNJ */}
-      <div className="flex-1 min-h-0 flex items-center justify-center px-4 sm:px-[28vh]">
-        <div className="relative max-w-xl">
+      <div className="flex-1 min-h-0 flex items-center justify-center px-4 sm:px-[24vh]">
+        <div className="relative max-w-2xl w-full">
           <div className="mb-1.5 text-left">
             <span className="font-display text-base font-bold text-[#F2EDE4] drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
               {npc.name}
             </span>
             <span className="ml-2 text-xs text-[#D4A853]">{npc.role}</span>
           </div>
-          <div className="relative z-10 rounded-2xl bg-[#F2EDE4] text-[#1B1E28] px-6 py-5 shadow-2xl">
-            <p className="text-base sm:text-lg leading-relaxed italic">
+          <div className="relative z-10 rounded-2xl bg-[#F2EDE4] text-[#1B1E28] px-8 py-6 shadow-2xl">
+            <p className="text-lg sm:text-xl leading-relaxed italic">
               {greeting}
             </p>
           </div>
