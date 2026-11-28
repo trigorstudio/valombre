@@ -12,3 +12,11 @@
 - API : `burst` (impact par élément), `projectile`/`skyfall` (renvoient durée de vol — dégâts à l'impact), `slash` (croix si crit), `lunge`, `healFx`, `dodgeFx`, `shake`, `floatText` (+/- récompenses), `goldBurst`.
 - Branché : AutobattlerModal (chaque log de combat), D20RollCard (crit success/fail au settle), DialogueModal + TrapModal (fireOutcomeFx parse deltaSummary : segments + en or, - en rouge).
 - Test headless : rAF bridé + timeouts removeAfter effacent les nœuds avant capture — pour preuve visuelle, créer des nœuds figés sans animation.
+
+## Portraits générés (ImageRouter / muse)
+
+- `tools/gen-portraits.ps1` : batch de génération via ImageRouter `meta/muse-image`, 1600x1600, style « test A » validé (pen & ink, crosshatching, muted fills, rim light, dark moody graphic novel). Prompts = sujet + `waist-up portrait, isolated, solid pure black background` pour détourage. Sortie brute : `tools/gen/portraits_raw/<id>.jpg`.
+- `tools/detour.py` : détourage PIL (luminance → alpha, seuil 18/60, blur 1.2, rognage, max 900px haut) → `public/assets/portraits/<id>.png`.
+- `.env` racine : `IMAGEROUTER_API_KEY` (gitignoré).
+- Câblage : `BustPortrait` charge `/assets/portraits/<npcId|race_<race>>.png` en `object-contain object-bottom` par-dessus ; repli SVG tant que l'image n'est pas chargée. IDs = `npc_*`, `mob_*`, `boss_*`, `race_*`.
+- Relancer le script = SKIP des images déjà présentes ; pour régénérer, supprimer le .jpg brut.

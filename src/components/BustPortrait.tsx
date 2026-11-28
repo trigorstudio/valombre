@@ -575,6 +575,11 @@ const BustPortraitBase: React.FC<BustPortraitProps> = ({
     ? 'drop-shadow(0 0 10px rgba(246,211,122,0.85)) drop-shadow(0 8px 12px rgba(0,0,0,0.75))'
     : 'drop-shadow(0 8px 12px rgba(0,0,0,0.82))';
 
+  // artwork détouré généré (public/assets/portraits/) ; repli SVG si absent
+  const artKey = kind === 'player' ? `race_${race}` : npcId;
+  const [loadedKey, setLoadedKey] = React.useState<string | null>(null);
+  const artOk = loadedKey === artKey;
+
   return (
     <div
       className={`relative inline-flex items-end justify-center select-none transition-transform duration-150 ${
@@ -586,11 +591,23 @@ const BustPortraitBase: React.FC<BustPortraitProps> = ({
       }}
       aria-label={label}
     >
-      <svg viewBox="0 0 120 132" className="w-full h-full overflow-visible" aria-hidden="true">
-        {kind === 'player'
-          ? renderPlayerBust(race, charClass, subclass, gender, crowned)
-          : renderNpcOrEnemyBust(npcId, enemyId, kind, crowned)}
-      </svg>
+      {!artOk && (
+        <svg viewBox="0 0 120 132" className="w-full h-full overflow-visible" aria-hidden="true">
+          {kind === 'player'
+            ? renderPlayerBust(race, charClass, subclass, gender, crowned)
+            : renderNpcOrEnemyBust(npcId, enemyId, kind, crowned)}
+        </svg>
+      )}
+      {artKey && (
+        <img
+          src={`/assets/portraits/${artKey}.png`}
+          alt=""
+          aria-hidden="true"
+          draggable={false}
+          onLoad={() => setLoadedKey(artKey ?? null)}
+          className={`absolute inset-0 w-full h-full object-contain object-bottom ${artOk ? '' : 'invisible'}`}
+        />
+      )}
     </div>
   );
 };
