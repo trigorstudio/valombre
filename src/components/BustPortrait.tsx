@@ -10,7 +10,7 @@ export interface BustPortraitProps {
   npcId?: string;
   enemyId?: string;
   kind?: 'player' | 'npc' | 'mob' | 'boss' | 'chest';
-  size?: 'sm' | 'md' | 'lg' | 'xl' | 'hero' | 'map';
+  size?: 'sm' | 'md' | 'lg' | 'xl' | 'hero' | 'map' | 'giant';
   facing?: 'left' | 'right';
   highlight?: boolean;
   hitFlash?: boolean;
@@ -25,6 +25,7 @@ const SIZE_CLASSES: Record<NonNullable<BustPortraitProps['size']>, string> = {
   xl: 'w-28 h-32',
   hero: 'w-[30vh] h-[33vh]',
   map: 'w-[22vh] h-[24vh]',
+  giant: 'w-[44vh] h-[66vh]',
 };
 
 function getSubclassAuraColor(subclass?: SubclassId): string {

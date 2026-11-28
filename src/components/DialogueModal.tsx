@@ -125,81 +125,85 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label={`Interaction avec ${npc.name}`}
-      className="fixed inset-0 z-40 flex items-center justify-center bg-black/90 p-4"
+      className="fixed inset-0 z-40 flex flex-col bg-black/90"
     >
-      <div className="w-full max-w-4xl rounded-2xl bg-[#15171E] border border-[#D4A853]/40 shadow-2xl overflow-hidden">
-        {/* Header */}
-        <div className="px-6 py-4 bg-[#101218] border-b border-[#F2EDE4]/10 flex items-center justify-between gap-4">
-          <div className="min-w-0">
-            <h2 className="font-display text-lg font-bold text-[#F2EDE4] truncate">
-              {npc.name}
-            </h2>
-            <p className="text-xs text-[#D4A853] truncate">{npc.role}</p>
-          </div>
-          <button
-            type="button"
-            disabled={!rollSettled}
-            onClick={onClose}
-            className="px-3 py-1.5 rounded-lg border border-[#F2EDE4]/20 text-xs text-[#D1C9BA] hover:text-[#F2EDE4] disabled:opacity-40 cursor-pointer"
-          >
-            Fermer
-          </button>
+      {/* Header flottant, sans cadre */}
+      <div className="flex items-start justify-between gap-4 px-6 sm:px-10 pt-5">
+        <div className="min-w-0">
+          <h2 className="font-display text-xl font-bold text-[#F2EDE4] truncate drop-shadow-lg">
+            {npc.name}
+          </h2>
+          <p className="text-xs text-[#D4A853] truncate">{npc.role}</p>
         </div>
+        <button
+          type="button"
+          disabled={!rollSettled}
+          onClick={onClose}
+          className="px-3 py-1.5 rounded-lg border border-[#F2EDE4]/20 text-xs text-[#D1C9BA] hover:text-[#F2EDE4] disabled:opacity-40 cursor-pointer shrink-0"
+        >
+          Fermer
+        </button>
+      </div>
 
-        {/* Face à face : joueur gauche / PNJ droite, bulle au milieu */}
-        <div className="px-6 pt-5 pb-3 bg-[#12141B] border-b border-[#F2EDE4]/10 grid grid-cols-[auto_1fr_auto] gap-4 items-center">
-          <div className="flex flex-col items-center gap-1.5">
-            <BustPortrait
-              label={character.name}
-              race={character.race}
-              charClass={character.charClass}
-              subclass={character.subclass}
-              gender={character.gender}
-              kind="player"
-              size="map"
-              facing="right"
-            />
-            <span className="text-sm font-display font-semibold text-[#F2EDE4] truncate max-w-full">
-              {character.name}
-            </span>
-          </div>
-
-          {/* Bulle de dialogue pointant vers le PNJ */}
-          <div className="relative self-center">
-            <div className="relative z-10 rounded-2xl bg-[#F2EDE4] text-[#1B1E28] px-5 py-4 shadow-lg">
-              <p className="text-sm sm:text-base leading-relaxed italic">
-                {greeting}
-              </p>
-            </div>
-            {/* pointe vers le PNJ */}
-            <div className="absolute -right-2 top-1/2 -translate-y-1/2 w-5 h-5 rotate-45 bg-[#F2EDE4] rounded-[3px]" aria-hidden="true" />
-          </div>
-
-          <div className="flex flex-col items-center gap-1.5">
-            <BustPortrait
-              label={npc.name}
-              npcId={npc.id}
-              enemyId={npc.enemyId}
-              kind={npc.kind}
-              size="map"
-              facing="left"
-              crowned={npc.enemyId === 'king_alderic'}
-            />
-            <span className="text-sm font-display font-semibold text-[#F2EDE4] truncate max-w-full">
-              {npc.name}
-            </span>
-          </div>
+      {/* Héros géant collé au bord bas gauche */}
+      <div className="absolute bottom-0 left-2 sm:left-8 pointer-events-none">
+        <div className="relative">
+          <BustPortrait
+            label={character.name}
+            race={character.race}
+            charClass={character.charClass}
+            subclass={character.subclass}
+            gender={character.gender}
+            kind="player"
+            size="giant"
+            facing="right"
+          />
+          <span className="absolute bottom-1 inset-x-0 text-center text-base font-display font-semibold text-[#F2EDE4] truncate drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+            {character.name}
+          </span>
         </div>
+      </div>
 
-        {/* Body */}
-        <div className="p-6 space-y-5 max-h-[55vh] overflow-y-auto">
+      {/* PNJ géant collé au bord bas droit */}
+      <div className="absolute bottom-0 right-2 sm:right-8 pointer-events-none">
+        <div className="relative">
+          <BustPortrait
+            label={npc.name}
+            npcId={npc.id}
+            enemyId={npc.enemyId}
+            kind={npc.kind}
+            size="giant"
+            facing="left"
+            crowned={npc.enemyId === 'king_alderic'}
+          />
+          <span className="absolute bottom-1 inset-x-0 text-center text-base font-display font-semibold text-[#F2EDE4] truncate drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+            {npc.name}
+          </span>
+        </div>
+      </div>
+
+      {/* Bulle de dialogue centrée, pointant vers le PNJ */}
+      <div className="flex-1 min-h-0 flex items-center justify-center px-4 sm:px-[28vh]">
+        <div className="relative max-w-xl">
+          <div className="relative z-10 rounded-2xl bg-[#F2EDE4] text-[#1B1E28] px-6 py-5 shadow-2xl">
+            <p className="text-base sm:text-lg leading-relaxed italic">
+              {greeting}
+            </p>
+          </div>
+          {/* pointe vers le PNJ */}
+          <div className="absolute -right-2 top-1/2 -translate-y-1/2 w-5 h-5 rotate-45 bg-[#F2EDE4] rounded-[3px]" aria-hidden="true" />
+        </div>
+      </div>
+
+      {/* Choix / résultat en dessous, au-dessus des portraits */}
+      <div className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-10 pb-6">
+        <div className="space-y-4 max-h-[34vh] overflow-y-auto pr-1">
           {!result ? (
-            <>
-              <div className="space-y-2.5 pt-2">
-                <p className="text-xs text-[#A59D8E]">
-                  Choix disponibles pour votre personnage :
-                </p>
-                {choices.map((choice, choiceIdx) => {
+            <div className="space-y-2.5">
+              <p className="text-xs text-[#A59D8E]">
+                Choix disponibles pour votre personnage :
+              </p>
+              {choices.map((choice, choiceIdx) => {
                   const mod = computeChoiceRollModifier(choice, character, derived);
                   const modSigned = mod >= 0 ? `+${mod}` : `${mod}`;
                   return (
@@ -229,9 +233,8 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
                       )}
                     </button>
                   );
-                })}
-              </div>
-            </>
+              })}
+            </div>
           ) : (
             <div className="space-y-4">
               {result.roll && <D20RollCard roll={result.roll} onSettled={handleSettled} />}
