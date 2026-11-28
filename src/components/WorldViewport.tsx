@@ -91,6 +91,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
   const nearbyNpcIdRef = useRef<string | null>(null);
   const playerTokenRef = useRef<HTMLDivElement | null>(null);
   const autoMoveTargetRef = useRef<{ npcId: string } | null>(null);
+  const moveHoldRef = useRef(0);
   const triggeringTrapIdsRef = useRef<Set<string>>(new Set());
   const initiatingEnemyIdsRef = useRef<Set<string>>(new Set());
 
@@ -351,7 +352,13 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
       if (inputDir !== 0) {
         const stepDir = inputDir < 0 ? -1 : 1;
         setFacing(stepDir < 0 ? 'left' : 'right');
-        movePlayerBy(stepDir, 36 * dt);
+        // Marche puis course progressive : 24%/s au départ, 52%/s après ~1,5 s maintenu
+        moveHoldRef.current += dt;
+        const t = Math.min(moveHoldRef.current / 1.5, 1);
+        const speed = 24 + (52 - 24) * t;
+        movePlayerBy(stepDir, speed * dt);
+      } else {
+        moveHoldRef.current = 0;
       }
       rafId = requestAnimationFrame(tick);
     };
@@ -872,7 +879,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
                   npcId={npc.id}
                   enemyId={npc.enemyId}
                   kind={npc.kind}
-                  size="hero"
+                  size="map"
                   facing="left"
                   highlight={isNear}
                   crowned={npc.enemyId === 'king_alderic'}
@@ -899,7 +906,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
                 subclass={character.subclass}
                 gender={character.gender}
                 kind="player"
-                size="hero"
+                size="map"
                 facing={facing}
                 highlight
               />
