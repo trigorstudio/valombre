@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { playDiceSettleSound, playDiceTickSound } from '../game/sound';
+import { burst, floatText, goldBurst, shake } from '../game/fx';
 import type { D20RollResult } from '../game/types';
 
 interface D20RollCardProps {
@@ -12,6 +13,7 @@ export const D20RollCard: React.FC<D20RollCardProps> = ({ roll, onSettled }) => 
   const prefersReducedMotion = useReducedMotion();
   const [settled, setSettled] = useState<boolean>(false);
   const [displayFace, setDisplayFace] = useState<number>(((roll.raw + 7) % 20) + 1);
+  const cardRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setSettled(false);
@@ -24,6 +26,24 @@ export const D20RollCard: React.FC<D20RollCardProps> = ({ roll, onSettled }) => 
         setDisplayFace(roll.raw);
         setSettled(true);
         playDiceSettleSound(roll.tier);
+        const el = cardRef.current;
+        if (el && !prefersReducedMotion) {
+          if (roll.tier === 'crit_success') {
+            burst(el, 'gold', 1.5);
+            goldBurst(el);
+            floatText(el, 'CRITIQUE !', '#FFD860', true);
+          } else if (roll.tier === 'crit_fail') {
+            burst(el, 'blood', 1.4);
+            burst(el, 'shadow', 1.1);
+            shake(el, 10);
+            floatText(el, 'ÉCHEC CRITIQUE !', '#F08080', true);
+          } else if (roll.tier === 'success') {
+            burst(el, 'heal', 0.8);
+          } else {
+            burst(el, 'blood', 0.7);
+            shake(el, 5);
+          }
+        }
         onSettled?.();
       } else {
         playDiceTickSound(step);
@@ -59,6 +79,7 @@ export const D20RollCard: React.FC<D20RollCardProps> = ({ roll, onSettled }) => 
 
   return (
     <div
+      ref={cardRef}
       data-testid="d20-roll-card"
       data-settled={settled ? 'true' : 'false'}
       className={`p-4 rounded-xl border flex items-center gap-4 transition-colors duration-200 ${tierColors}`}

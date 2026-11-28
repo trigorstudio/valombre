@@ -10,6 +10,24 @@ import {
 } from '../game/sound';
 import type { CharacterBuild, CombatState, DerivedStats } from '../game/types';
 import { BustPortrait } from './BustPortrait';
+import {
+  burst, dodgeFx, floatText, goldBurst, healFx, lunge, projectile, shake, slash, skyfall,
+  type FxElem,
+} from '../game/fx';
+
+/** devine l'élément visuel de l'attaque spéciale à partir du texte du log */
+function elemOfText(text: string): FxElem {
+  const s = text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  if (/givre|glace|froid/.test(s)) return 'ice';
+  if (/foudre|eclair|tonnerre/.test(s)) return 'lightning';
+  if (/feu|flamme|brul|incendie|braise|meteor/.test(s)) return 'fire';
+  if (/ombre|spectral|terreur|maudit|demon/.test(s)) return 'shadow';
+  if (/poison|venin|toxique|peste/.test(s)) return 'poison';
+  if (/lumiere|sacre|divin|solaire|bene|priere/.test(s)) return 'holy';
+  if (/epine|racine|nature|fougere/.test(s)) return 'nature';
+  if (/chant|cri|son|cacophonie|serenade/.test(s)) return 'sonic';
+  return 'arcane';
+}
 
 interface AutobattlerModalProps {
   initialState: CombatState;
@@ -27,6 +45,9 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
   const [combat, setCombat] = useState<CombatState>(initialState);
   const [fastMode, setFastMode] = useState(false);
   const logEndRef = useRef<HTMLDivElement | null>(null);
+  const playerFxRef = useRef<HTMLDivElement | null>(null);
+  const enemyFxRef = useRef<HTMLDivElement | null>(null);
+  const arenaFxRef = useRef<HTMLDivElement | null>(null);
 
   const race = RACES.find((r) => r.id === character.race)!;
   const subclass = SUBCLASSES.find((s) => s.id === character.subclass)!;
@@ -93,6 +114,63 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
             });
           }
         }
+
+        // Effets visuels de combat
+        const pEl = playerFxRef.current;
+        const eEl = enemyFxRef.current;
+        if (latestLog && pEl && eEl && (latestLog.actor === 'player' || latestLog.actor === 'enemy')) {
+          const isPlayerAtk = latestLog.actor === 'player';
+          const atkEl = isPlayerAtk ? pEl : eEl;
+          const defEl = isPlayerAtk ? eEl : pEl;
+          if (latestLog.isDodge) {
+            dodgeFx(defEl);
+            floatText(defEl, 'Esquivé !', '#93C5FD');
+          } else {
+            lunge(atkEl, defEl);
+            const elem: FxElem = latestLog.isSpecial
+              ? elemOfText(latestLog.text)
+              : isPlayerAtk ? 'phys' : 'blood';
+            if (latestLog.isSpecial && isPlayerAtk) {
+              const flight = projectile(atkEl, defEl, elem);
+              window.setTimeout(() => {
+                if (!defEl.isConnected) return;
+                burst(defEl, elem, latestLog.isCrit ? 1.5 : 1);
+                slash(defEl, Boolean(latestLog.isCrit), elem);
+              }, flight);
+            } else if (latestLog.isSpecial) {
+              const flight = skyfall(defEl, elem);
+              window.setTimeout(() => {
+                if (!defEl.isConnected) return;
+                burst(defEl, elem, latestLog.isCrit ? 1.5 : 1);
+              }, flight);
+            } else {
+              slash(defEl, Boolean(latestLog.isCrit), elem);
+              burst(defEl, elem, latestLog.isCrit ? 1.45 : 0.85);
+            }
+            if (latestLog.isCrit) {
+              shake(defEl, 10);
+              if (arenaFxRef.current) shake(arenaFxRef.current, 4);
+            }
+            const dmgMatch = latestLog.text.match(/(\d+)\s*(?:points de dégâts|dégâts|PV)/i) || latestLog.text.match(/-\s*(\d+)/);
+            if (dmgMatch) {
+              floatText(defEl, `-${dmgMatch[1]}`, isPlayerAtk ? '#F3D285' : '#F08080', Boolean(latestLog.isCrit));
+            }
+            if (latestLog.isCrit) floatText(defEl, 'CRITIQUE !', '#FFD860', true);
+          }
+          if (latestLog.heal && latestLog.heal > 0) {
+            healFx(pEl);
+            floatText(pEl, `+${latestLog.heal} PV`, '#7BE3B0');
+          }
+        }
+        if (next.status === 'victory' && eEl) {
+          burst(eEl, 'gold', 1.6);
+          goldBurst(eEl);
+          if (next.enemy.rewardItem) floatText(eEl, `Butin : ${next.enemy.rewardItem}`, '#FFD860', true);
+        } else if (next.status === 'defeat' && pEl) {
+          burst(pEl, 'shadow', 1.6);
+          burst(pEl, 'blood', 1.2);
+          shake(pEl, 12);
+        }
         return next;
       });
     }, fastMode ? 350 : 740);
@@ -138,20 +216,22 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
         </div>
 
         {/* Fighters Arena */}
-        <div className="px-6 py-6 bg-[#12141B] grid grid-cols-2 gap-4 sm:gap-6 items-start border-b border-[#F2EDE4]/10">
+        <div ref={arenaFxRef} className="px-6 py-6 bg-[#12141B] grid grid-cols-2 gap-4 sm:gap-6 items-start border-b border-[#F2EDE4]/10">
           {/* Player Side */}
           <div className="flex flex-col items-center gap-3">
-            <BustPortrait
-              label={character.name}
-              race={character.race}
-              charClass={character.charClass}
-              subclass={character.subclass}
-              gender={character.gender}
-              kind="player"
-              size="hero"
-              facing="right"
-              hitFlash={combat.lastHitActor === 'player' && !combat.lastHitWasDodge}
-            />
+            <div ref={playerFxRef}>
+              <BustPortrait
+                label={character.name}
+                race={character.race}
+                charClass={character.charClass}
+                subclass={character.subclass}
+                gender={character.gender}
+                kind="player"
+                size="hero"
+                facing="right"
+                hitFlash={combat.lastHitActor === 'player' && !combat.lastHitWasDodge}
+              />
+            </div>
             <div className="w-full max-w-xs space-y-1.5">
               <div className="font-display font-bold text-base text-[#F2EDE4] truncate">
                 {character.name}
@@ -184,15 +264,17 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
 
           {/* Enemy Side */}
           <div className="flex flex-col items-center gap-3">
-            <BustPortrait
-              label={combat.enemy.name}
-              enemyId={combat.enemy.id}
-              kind={combat.enemy.isBoss ? 'boss' : 'mob'}
-              size="hero"
-              facing="left"
-              crowned={combat.enemy.isKing}
-              hitFlash={combat.lastHitActor === 'enemy' && !combat.lastHitWasDodge}
-            />
+            <div ref={enemyFxRef}>
+              <BustPortrait
+                label={combat.enemy.name}
+                enemyId={combat.enemy.id}
+                kind={combat.enemy.isBoss ? 'boss' : 'mob'}
+                size="hero"
+                facing="left"
+                crowned={combat.enemy.isKing}
+                hitFlash={combat.lastHitActor === 'enemy' && !combat.lastHitWasDodge}
+              />
+            </div>
             <div className="w-full max-w-xs space-y-1.5">
               <div className="font-display font-bold text-base text-[#F2EDE4] truncate">
                 {combat.enemy.name}

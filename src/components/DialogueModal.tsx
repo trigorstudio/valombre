@@ -1,5 +1,33 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { STAT_LABELS } from '../game/data/characterData';
+import { burst, floatText, goldBurst, healFx, shake } from '../game/fx';
+
+/** effets de récompense/punition sur le panneau de résultat, d'après le résumé des deltas */
+function fireOutcomeFx(el: HTMLElement, deltaSummary: string | undefined, success: boolean) {
+  if (!el.isConnected) return;
+  if (success) burst(el, 'holy', 0.7);
+  else {
+    burst(el, 'blood', 0.8);
+    shake(el, 6);
+  }
+  if (!deltaSummary) return;
+  const segments = deltaSummary.split(/[,;·]/).map((s) => s.trim()).filter(Boolean);
+  let hasGold = false;
+  let hasHeal = false;
+  segments.forEach((seg, i) => {
+    const positive = seg.startsWith('+') || /^\+?\d+\s*(Or|Pièces|Potion)/i.test(seg);
+    window.setTimeout(() => {
+      if (!el.isConnected) return;
+      floatText(el, seg, positive ? '#FFD860' : '#F08080', segments.length === 1);
+      if (positive) {
+        if (/or|pièce/i.test(seg)) hasGold = true;
+        if (/pv|potion|soin/i.test(seg)) hasHeal = true;
+        if (hasGold) goldBurst(el);
+        else if (hasHeal) healFx(el);
+      }
+    }, 260 + i * 320);
+  });
+}
 import type {
   CharacterBuild,
   D20RollResult,
@@ -40,6 +68,8 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
 }) => {
   const greeting = npc.greetingByRace[character.race];
   const [rollSettled, setRollSettled] = useState(true);
+  const resultFxRef = useRef<HTMLDivElement | null>(null);
+  const fxFiredFor = useRef<unknown>(null);
 
   useEffect(() => {
     if (result?.roll) {
@@ -48,6 +78,18 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
       setRollSettled(true);
     }
   }, [result]);
+
+  // Effets récompense/punition quand le résultat s'affiche
+  useEffect(() => {
+    if (!result || !rollSettled || fxFiredFor.current === result) return;
+    fxFiredFor.current = result;
+    const el = resultFxRef.current;
+    if (!el) return;
+    const success = !result.roll
+      || result.roll.tier === 'success'
+      || result.roll.tier === 'crit_success';
+    fireOutcomeFx(el, result.deltaSummary, success);
+  }, [result, rollSettled]);
 
   const handleSettled = useCallback(() => {
     setRollSettled(true);
@@ -160,7 +202,7 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
             <div className="space-y-4">
               {result.roll && <D20RollCard roll={result.roll} onSettled={handleSettled} />}
               {rollSettled ? (
-                <div className="space-y-3">
+                <div className="space-y-3" ref={resultFxRef}>
                   <p className="text-base text-[#F2EDE4] leading-relaxed">{result.narrative}</p>
                   {result.deltaSummary && (
                     <p className="text-sm font-mono-num text-[#D4A853]">{result.deltaSummary}</p>
@@ -204,11 +246,23 @@ export const TrapModal: React.FC<TrapModalProps> = ({
   onClose,
 }) => {
   const [rollSettled, setRollSettled] = useState(false);
+  const resultFxRef = useRef<HTMLDivElement | null>(null);
+  const fxFiredRef = useRef(false);
 
   const handleSettled = useCallback(() => {
     setRollSettled(true);
     playTrapSound(roll.tier === 'success' || roll.tier === 'crit_success');
   }, [roll.tier]);
+
+  // Effets de réussite/échec du piège quand le résultat s'affiche
+  useEffect(() => {
+    if (!rollSettled || fxFiredRef.current) return;
+    fxFiredRef.current = true;
+    const el = resultFxRef.current;
+    if (!el) return;
+    const success = roll.tier === 'success' || roll.tier === 'crit_success';
+    fireOutcomeFx(el, deltaSummary, success);
+  }, [rollSettled, roll.tier, deltaSummary]);
 
   // Keyboard: Enter/Space closes once the roll settles
   useEffect(() => {
@@ -242,7 +296,7 @@ export const TrapModal: React.FC<TrapModalProps> = ({
         <div className="p-6 space-y-4">
           <D20RollCard roll={roll} onSettled={handleSettled} />
           {rollSettled ? (
-            <div className="space-y-3">
+            <div className="space-y-3" ref={resultFxRef}>
               <p className="text-base text-[#F2EDE4] leading-relaxed">{narrative}</p>
               {deltaSummary && (
                 <p className="text-sm font-mono-num text-[#D4A853]">{deltaSummary}</p>
