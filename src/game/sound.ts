@@ -58,7 +58,6 @@ function syncMusicPlayback() {
   if (currentMusicMode === 'exploration') {
     if (!battleAudio.paused) {
       battleAudio.pause();
-      battleAudio.currentTime = 0;
     }
     explorationAudio.muted = false;
     if (explorationAudio.paused) {
