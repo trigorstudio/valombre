@@ -44,8 +44,6 @@ function ensureMusicElements() {
   }
 }
 
-let playingMusicMode: MusicMode = 'none';
-
 function syncMusicPlayback() {
   if (typeof window === 'undefined') return;
   ensureMusicElements();
@@ -54,30 +52,30 @@ function syncMusicPlayback() {
   if (muted || currentMusicMode === 'none') {
     explorationAudio.pause();
     battleAudio.pause();
-    playingMusicMode = 'none';
     return;
   }
 
-  const alreadyPlaying = playingMusicMode === currentMusicMode;
-
   if (currentMusicMode === 'exploration') {
-    battleAudio.pause();
-    battleAudio.currentTime = 0;
+    if (!battleAudio.paused) {
+      battleAudio.pause();
+      battleAudio.currentTime = 0;
+    }
     explorationAudio.muted = false;
-    explorationAudio.play().catch(() => {
-      // Will retry automatically on first user gesture via unlockAudio
-    });
+    if (explorationAudio.paused) {
+      explorationAudio.play().catch(() => {
+        // Will retry automatically on first user gesture via unlockAudio
+      });
+    }
   } else if (currentMusicMode === 'battle') {
     explorationAudio.pause();
     battleAudio.muted = false;
-    if (!alreadyPlaying) {
-      battleAudio.currentTime = 0;
+    // reprendre là où la piste s'était arrêtée : pas de redémarrage après pause/mute
+    if (battleAudio.paused) {
+      battleAudio.play().catch(() => {
+        // Will retry automatically on first user gesture via unlockAudio
+      });
     }
-    battleAudio.play().catch(() => {
-      // Will retry automatically on first user gesture via unlockAudio
-    });
   }
-  playingMusicMode = currentMusicMode;
 }
 
 export function initAudioUnlock() {
