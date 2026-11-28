@@ -127,64 +127,54 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
       aria-label={`Interaction avec ${npc.name}`}
       className="fixed inset-0 z-40 flex flex-col bg-black/90"
     >
-      {/* Header flottant, sans cadre */}
-      <div className="flex items-start justify-between gap-4 px-6 sm:px-10 pt-5">
-        <div className="min-w-0">
-          <h2 className="font-display text-xl font-bold text-[#F2EDE4] truncate drop-shadow-lg">
-            {npc.name}
-          </h2>
-          <p className="text-xs text-[#D4A853] truncate">{npc.role}</p>
-        </div>
+      {/* Bouton fermer flottant, sans cadre */}
+      <div className="absolute top-5 right-6 sm:right-10 z-20">
         <button
           type="button"
           disabled={!rollSettled}
           onClick={onClose}
-          className="px-3 py-1.5 rounded-lg border border-[#F2EDE4]/20 text-xs text-[#D1C9BA] hover:text-[#F2EDE4] disabled:opacity-40 cursor-pointer shrink-0"
+          className="px-3 py-1.5 rounded-lg border border-[#F2EDE4]/20 text-xs text-[#D1C9BA] hover:text-[#F2EDE4] disabled:opacity-40 cursor-pointer"
         >
           Fermer
         </button>
       </div>
 
-      {/* Héros géant collé au bord bas gauche */}
-      <div className="absolute bottom-0 left-2 sm:left-8 pointer-events-none">
-        <div className="relative">
-          <BustPortrait
-            label={character.name}
-            race={character.race}
-            charClass={character.charClass}
-            subclass={character.subclass}
-            gender={character.gender}
-            kind="player"
-            size="giant"
-            facing="right"
-          />
-          <span className="absolute bottom-1 inset-x-0 text-center text-base font-display font-semibold text-[#F2EDE4] truncate drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
-            {character.name}
-          </span>
-        </div>
+      {/* Héros géant : dessin démarrant au bord bas gauche */}
+      <div className="absolute bottom-0 left-2 sm:left-8 translate-y-[6vh] pointer-events-none">
+        <BustPortrait
+          label={character.name}
+          race={character.race}
+          charClass={character.charClass}
+          subclass={character.subclass}
+          gender={character.gender}
+          kind="player"
+          size="giant"
+          facing="right"
+        />
       </div>
 
-      {/* PNJ géant collé au bord bas droit */}
-      <div className="absolute bottom-0 right-2 sm:right-8 pointer-events-none">
-        <div className="relative">
-          <BustPortrait
-            label={npc.name}
-            npcId={npc.id}
-            enemyId={npc.enemyId}
-            kind={npc.kind}
-            size="giant"
-            facing="left"
-            crowned={npc.enemyId === 'king_alderic'}
-          />
-          <span className="absolute bottom-1 inset-x-0 text-center text-base font-display font-semibold text-[#F2EDE4] truncate drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
-            {npc.name}
-          </span>
-        </div>
+      {/* PNJ géant : dessin démarrant au bord bas droit */}
+      <div className="absolute bottom-0 right-2 sm:right-8 translate-y-[6vh] pointer-events-none">
+        <BustPortrait
+          label={npc.name}
+          npcId={npc.id}
+          enemyId={npc.enemyId}
+          kind={npc.kind}
+          size="giant"
+          facing="left"
+          crowned={npc.enemyId === 'king_alderic'}
+        />
       </div>
 
       {/* Bulle de dialogue centrée, pointant vers le PNJ */}
       <div className="flex-1 min-h-0 flex items-center justify-center px-4 sm:px-[28vh]">
         <div className="relative max-w-xl">
+          <div className="mb-1.5 text-left">
+            <span className="font-display text-base font-bold text-[#F2EDE4] drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+              {npc.name}
+            </span>
+            <span className="ml-2 text-xs text-[#D4A853]">{npc.role}</span>
+          </div>
           <div className="relative z-10 rounded-2xl bg-[#F2EDE4] text-[#1B1E28] px-6 py-5 shadow-2xl">
             <p className="text-base sm:text-lg leading-relaxed italic">
               {greeting}
@@ -206,12 +196,30 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
               {choices.map((choice, choiceIdx) => {
                   const mod = computeChoiceRollModifier(choice, character, derived);
                   const modSigned = mod >= 0 ? `+${mod}` : `${mod}`;
+                  // score minimum à obtenir sur le D20 pour réussir
+                  const needed = choice.rollStat && choice.dc !== undefined ? choice.dc - mod : null;
+                  const tone =
+                    needed === null ? ''
+                    : needed <= 2 ? 'border-[#6FAE6F]/70 hover:border-[#6FAE6F]'
+                    : needed <= 10 ? 'border-[#D4C24A]/70 hover:border-[#D4C24A]'
+                    : needed <= 15 ? 'border-[#D8843A]/70 hover:border-[#D8843A]'
+                    : needed <= 20 ? 'border-[#C94A4A]/70 hover:border-[#C94A4A]'
+                    : 'border-[#6B6F7A]/50 opacity-60';
+                  const rollColor =
+                    needed === null ? 'text-[#A59D8E]'
+                    : needed <= 2 ? 'text-[#8FD08F]'
+                    : needed <= 10 ? 'text-[#E8D96B]'
+                    : needed <= 15 ? 'text-[#F0A35C]'
+                    : needed <= 20 ? 'text-[#F08080]'
+                    : 'text-[#8A8F9A]';
                   return (
                     <button
                       key={choice.id}
                       type="button"
                       onClick={() => onSelectChoice(choice)}
-                      className="w-full text-left p-4 rounded-xl bg-[#1B1E28] border border-[#F2EDE4]/12 hover:border-[#D4A853] transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2 cursor-pointer"
+                      className={`w-full text-left p-4 rounded-xl bg-[#1B1E28] border transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2 cursor-pointer ${
+                        tone || 'border-[#F2EDE4]/12 hover:border-[#D4A853]'
+                      }`}
                     >
                       <div className="space-y-1">
                         <span className="block text-sm font-medium text-[#F2EDE4]">
@@ -227,7 +235,7 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
                         )}
                       </div>
                       {choice.rollStat && choice.dc !== undefined && (
-                        <span className="text-xs font-mono-num text-[#A59D8E] shrink-0">
+                        <span className={`text-xs font-mono-num shrink-0 ${rollColor}`}>
                           D20 ({STAT_LABELS[choice.rollStat].short} {modSigned}) · DD {choice.dc}
                         </span>
                       )}
