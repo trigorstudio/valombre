@@ -12,7 +12,7 @@ interface EndingModalProps {
   onReturnTitle: () => void;
 }
 
-const CalamityOverlay: React.FC<{ effectType: EndingEffectType }> = ({ effectType }) => {
+export const CalamityOverlay: React.FC<{ effectType: EndingEffectType }> = ({ effectType }) => {
   switch (effectType) {
     case 'storm':
       return (
