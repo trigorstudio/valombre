@@ -289,9 +289,9 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
         return;
       }
 
-      if (rawNext <= 4 && z.leftZone) {
+      if (rawNext <= 6 && z.leftZone) {
         transitionToZone(z.leftZone, 88);
-      } else if (rawNext >= 96 && z.rightZone) {
+      } else if (rawNext >= 94 && z.rightZone) {
         transitionToZone(z.rightZone, 12);
       } else {
         setPlayerPosition(Math.max(6, Math.min(94, rawNext)));
