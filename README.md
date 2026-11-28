@@ -1,20 +1,31 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Chroniques de Valombre
 
-# Run and deploy your AI Studio app
+JDR dark fantasy parodique, jouable au navigateur et entièrement au clavier.
+Rogue-lite narratif : chaque run se termine par un trône à conquérir… ou pas.
 
-This contains everything you need to run your app locally.
+React · TypeScript · Vite — artworks générés par IA (portraits détourés, décors, musiques).
 
-View your app in AI Studio: https://ai.studio/apps/0464bb1d-d26e-49bd-a59f-e129bde308b3
+## Jouer en local
 
-## Run Locally
+**Prérequis :** Node.js
 
-**Prerequisites:**  Node.js
+```bash
+npm install
+npm run dev
+```
 
+→ http://localhost:3000
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Scripts
+
+| Commande | Rôle |
+|---|---|
+| `npm run dev` | serveur de dev |
+| `npm run build` | build production |
+| `npm run lint` | typecheck TypeScript |
+| `npm test` | tests du moteur de jeu |
+
+## Liens
+
+- YouTube : [Trigor Studio](https://www.youtube.com/@Trigor_Studio)
+- X : [@Trigor_Studio](https://x.com/Trigor_Studio)
