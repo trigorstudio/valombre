@@ -808,7 +808,6 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
             const defeated = npc.enemyId && isNpcDefeated(npc, flags);
             const chestDone = npc.kind === 'chest' && flags.treasureLooted;
             const isNear = nearbyNpc?.id === npc.id;
-            const bustSize = npc.kind === 'boss' ? 'lg' : 'md';
             return (
               <button
                 key={npc.id}
@@ -838,7 +837,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
                   npcId={npc.id}
                   enemyId={npc.enemyId}
                   kind={npc.kind}
-                  size={bustSize}
+                  size="hero"
                   facing="left"
                   highlight={isNear}
                   crowned={npc.enemyId === 'king_alderic'}
@@ -865,7 +864,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
                 subclass={character.subclass}
                 gender={character.gender}
                 kind="player"
-                size="lg"
+                size="hero"
                 facing={facing}
                 highlight
               />

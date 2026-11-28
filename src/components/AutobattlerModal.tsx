@@ -92,7 +92,7 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
       aria-label={`Combat automatique contre ${combat.enemy.name}`}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
     >
-      <div className="w-full max-w-3xl rounded-2xl bg-[#15171E] border border-[#D4A853]/50 shadow-2xl overflow-hidden">
+      <div className="w-full max-w-5xl max-h-[95vh] overflow-y-auto rounded-2xl bg-[#15171E] border border-[#D4A853]/50 shadow-2xl">
         {/* Top Bar */}
         <div className="px-6 py-4 bg-[#101218] border-b border-[#F2EDE4]/10 flex items-center justify-between gap-4">
           <div>
@@ -119,9 +119,9 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
         </div>
 
         {/* Fighters Arena */}
-        <div className="px-6 py-6 bg-[#12141B] grid grid-cols-1 sm:grid-cols-2 gap-6 items-center border-b border-[#F2EDE4]/10">
+        <div className="px-6 py-6 bg-[#12141B] grid grid-cols-2 gap-4 sm:gap-6 items-start border-b border-[#F2EDE4]/10">
           {/* Player Side */}
-          <div className="flex items-center gap-4">
+          <div className="flex flex-col items-center gap-3">
             <BustPortrait
               label={character.name}
               race={character.race}
@@ -129,11 +129,11 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
               subclass={character.subclass}
               gender={character.gender}
               kind="player"
-              size="lg"
+              size="hero"
               facing="right"
               hitFlash={combat.lastHitActor === 'player' && !combat.lastHitWasDodge}
             />
-            <div className="flex-1 min-w-0 space-y-1.5">
+            <div className="w-full max-w-xs space-y-1.5">
               <div className="font-display font-bold text-base text-[#F2EDE4] truncate">
                 {character.name}
               </div>
@@ -164,17 +164,17 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
           </div>
 
           {/* Enemy Side */}
-          <div className="flex items-center gap-4 sm:flex-row-reverse sm:text-right">
+          <div className="flex flex-col items-center gap-3">
             <BustPortrait
               label={combat.enemy.name}
               enemyId={combat.enemy.id}
               kind={combat.enemy.isBoss ? 'boss' : 'mob'}
-              size="lg"
+              size="hero"
               facing="left"
               crowned={combat.enemy.isKing}
               hitFlash={combat.lastHitActor === 'enemy' && !combat.lastHitWasDodge}
             />
-            <div className="flex-1 min-w-0 space-y-1.5">
+            <div className="w-full max-w-xs space-y-1.5">
               <div className="font-display font-bold text-base text-[#F2EDE4] truncate">
                 {combat.enemy.name}
               </div>
