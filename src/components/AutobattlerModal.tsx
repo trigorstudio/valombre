@@ -1,0 +1,261 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { RACES, SUBCLASSES } from '../game/data/characterData';
+import { getEnemyDodgeChance, stepAutobattle } from '../game/engine';
+import {
+  playCombatDodgeSound,
+  playCombatHitSound,
+  playCombatStartSound,
+  playDefeatSound,
+  playVictorySound,
+} from '../game/sound';
+import type { CharacterBuild, CombatState, DerivedStats } from '../game/types';
+import { BustPortrait } from './BustPortrait';
+
+interface AutobattlerModalProps {
+  initialState: CombatState;
+  character: CharacterBuild;
+  derived: DerivedStats;
+  onFinish: (finalState: CombatState) => void;
+}
+
+export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
+  initialState,
+  character,
+  derived,
+  onFinish,
+}) => {
+  const [combat, setCombat] = useState<CombatState>(initialState);
+  const [fastMode, setFastMode] = useState(false);
+  const logEndRef = useRef<HTMLDivElement | null>(null);
+
+  const race = RACES.find((r) => r.id === character.race)!;
+  const subclass = SUBCLASSES.find((s) => s.id === character.subclass)!;
+
+  useEffect(() => {
+    playCombatStartSound();
+  }, []);
+
+  useEffect(() => {
+    logEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [combat.logs.length]);
+
+  useEffect(() => {
+    if (combat.status !== 'fighting') return;
+
+    const timer = window.setTimeout(() => {
+      setCombat((prev) => {
+        if (prev.status !== 'fighting') return prev;
+        const next = stepAutobattle(prev, character, derived);
+        const latestLog = next.logs[next.logs.length - 1];
+        if (next.status === 'victory') {
+          playCombatHitSound({
+            actor: 'player',
+            isCrit: Boolean(latestLog?.isCrit),
+            isSpecial: Boolean(latestLog?.isSpecial),
+            hasHeal: Boolean(latestLog?.heal),
+          });
+          playVictorySound();
+        } else if (next.status === 'defeat') {
+          playCombatHitSound({
+            actor: 'enemy',
+            isCrit: Boolean(latestLog?.isCrit),
+            isSpecial: Boolean(latestLog?.isSpecial),
+          });
+          playDefeatSound();
+        } else if (latestLog && (latestLog.actor === 'player' || latestLog.actor === 'enemy')) {
+          if (latestLog.isDodge) {
+            playCombatDodgeSound();
+          } else {
+            playCombatHitSound({
+              actor: latestLog.actor,
+              isCrit: Boolean(latestLog.isCrit),
+              isSpecial: Boolean(latestLog.isSpecial),
+              hasHeal: Boolean(latestLog.heal),
+            });
+          }
+        }
+        return next;
+      });
+    }, fastMode ? 350 : 740);
+
+    return () => window.clearTimeout(timer);
+  }, [combat.status, combat.turn, fastMode, character, derived]);
+
+  const playerPct = Math.max(0, Math.round((combat.playerHp / combat.playerMaxHp) * 100));
+  const enemyPct = Math.max(0, Math.round((combat.enemyHp / combat.enemyMaxHp) * 100));
+  const enemyDodgePct = getEnemyDodgeChance(combat.enemy);
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Combat automatique contre ${combat.enemy.name}`}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+    >
+      <div className="w-full max-w-3xl rounded-2xl bg-[#15171E] border border-[#D4A853]/50 shadow-2xl overflow-hidden">
+        {/* Top Bar */}
+        <div className="px-6 py-4 bg-[#101218] border-b border-[#F2EDE4]/10 flex items-center justify-between gap-4">
+          <div>
+            <h2 className="font-display text-lg font-bold text-[#F2EDE4]">
+              Combat Automatique · Tour {combat.turn}
+            </h2>
+            <p className="text-xs text-[#A59D8E]">
+              Les combattants agissent automatiquement selon leurs statistiques et compétences.
+            </p>
+          </div>
+          {combat.status === 'fighting' && (
+            <button
+              type="button"
+              onClick={() => setFastMode((f) => !f)}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+                fastMode
+                  ? 'bg-[#D4A853] text-[#0D0E12] border-[#D4A853]'
+                  : 'border-[#F2EDE4]/20 text-[#D1C9BA] hover:text-[#F2EDE4]'
+              }`}
+            >
+              Vitesse {fastMode ? 'x2' : 'x1'}
+            </button>
+          )}
+        </div>
+
+        {/* Fighters Arena */}
+        <div className="px-6 py-6 bg-[#12141B] grid grid-cols-1 sm:grid-cols-2 gap-6 items-center border-b border-[#F2EDE4]/10">
+          {/* Player Side */}
+          <div className="flex items-center gap-4">
+            <BustPortrait
+              label={character.name}
+              race={character.race}
+              charClass={character.charClass}
+              subclass={character.subclass}
+              gender={character.gender}
+              kind="player"
+              size="lg"
+              facing="right"
+              hitFlash={combat.lastHitActor === 'player' && !combat.lastHitWasDodge}
+            />
+            <div className="flex-1 min-w-0 space-y-1.5">
+              <div className="font-display font-bold text-base text-[#F2EDE4] truncate">
+                {character.name}
+              </div>
+              <div className="text-xs text-[#D4A853] truncate">
+                {subclass.name} · Esquive {derived.dodgeChance}%
+              </div>
+              <div className="h-3 w-full rounded-full bg-[#0D0E12] overflow-hidden border border-[#F2EDE4]/10">
+                <div
+                  className="h-full bg-[#3A9D6B] transition-all duration-200"
+                  style={{ width: `${playerPct}%` }}
+                />
+              </div>
+              <div className="flex justify-between text-xs font-mono-num text-[#D1C9BA]">
+                <span>
+                  PV {combat.playerHp}/{combat.playerMaxHp}
+                </span>
+                {combat.lastHitActor === 'player' && combat.lastHitText && (
+                  <span
+                    className={`font-bold ${
+                      combat.lastHitWasDodge ? 'text-[#7BE3B0]' : 'text-[#F08080]'
+                    }`}
+                  >
+                    {combat.lastHitText}
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Enemy Side */}
+          <div className="flex items-center gap-4 sm:flex-row-reverse sm:text-right">
+            <BustPortrait
+              label={combat.enemy.name}
+              enemyId={combat.enemy.id}
+              kind={combat.enemy.isBoss ? 'boss' : 'mob'}
+              size="lg"
+              facing="left"
+              crowned={combat.enemy.isKing}
+              hitFlash={combat.lastHitActor === 'enemy' && !combat.lastHitWasDodge}
+            />
+            <div className="flex-1 min-w-0 space-y-1.5">
+              <div className="font-display font-bold text-base text-[#F2EDE4] truncate">
+                {combat.enemy.name}
+              </div>
+              <div className="text-xs text-[#E5989B] truncate">
+                {combat.enemy.title} · Esquive {enemyDodgePct}%
+              </div>
+              <div className="h-3 w-full rounded-full bg-[#0D0E12] overflow-hidden border border-[#F2EDE4]/10">
+                <div
+                  className="h-full bg-[#C94A4A] transition-all duration-200"
+                  style={{ width: `${enemyPct}%` }}
+                />
+              </div>
+              <div className="flex justify-between text-xs font-mono-num text-[#D1C9BA] sm:flex-row-reverse">
+                <span>
+                  PV {combat.enemyHp}/{combat.enemyMaxHp}
+                </span>
+                {combat.lastHitActor === 'enemy' && combat.lastHitText && (
+                  <span
+                    className={`font-bold ${
+                      combat.lastHitWasDodge ? 'text-[#93C5FD]' : 'text-[#F3D285]'
+                    }`}
+                  >
+                    {combat.lastHitText}
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Combat Log */}
+        <div className="px-6 py-4 h-48 overflow-y-auto space-y-2 bg-[#0D0E12]/70 text-sm">
+          {combat.logs.map((entry, idx) => (
+            <div
+              key={idx}
+              className={`leading-snug ${
+                entry.actor === 'system'
+                  ? 'text-[#D4A853] font-semibold'
+                  : entry.isDodge
+                  ? 'text-[#93C5FD]'
+                  : entry.actor === 'player'
+                  ? 'text-[#A7E6C4]'
+                  : 'text-[#F0A1A1]'
+              }`}
+            >
+              {entry.turn > 0 && (
+                <span className="font-mono-num text-xs opacity-60 mr-2">[T{entry.turn}]</span>
+              )}
+              {entry.text}
+            </div>
+          ))}
+          <div ref={logEndRef} />
+        </div>
+
+        {/* Footer */}
+        <div className="px-6 py-4 bg-[#101218] border-t border-[#F2EDE4]/10 flex items-center justify-between">
+          <div className="text-sm font-medium">
+            {combat.status === 'fighting' && (
+              <span className="text-[#A59D8E]">Combat automatique en cours…</span>
+            )}
+            {combat.status === 'victory' && (
+              <span className="text-[#6CE0A3]">
+                Victoire ! {combat.enemy.rewardItem ? `Butin : ${combat.enemy.rewardItem}` : ''}
+              </span>
+            )}
+            {combat.status === 'defeat' && (
+              <span className="text-[#F08080]">Défaite face à {combat.enemy.name}.</span>
+            )}
+          </div>
+          {combat.status !== 'fighting' && (
+            <button
+              type="button"
+              data-combat-continue="true"
+              onClick={() => onFinish(combat)}
+              className="px-5 py-2.5 rounded-lg bg-[#D4A853] text-[#0D0E12] font-semibold text-sm hover:bg-[#E2BC6E] cursor-pointer"
+            >
+              Continuer
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};

@@ -1,0 +1,6 @@
+{
+  "name": "Chroniques de Valombre",
+  "description": "Jeu de rôle 2D inspiré de Donjons & Dragons avec création de personnage complète, jets de D20, exploration en vue latérale, pièges, pactes et combats automatiques.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
