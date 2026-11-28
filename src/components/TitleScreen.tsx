@@ -7,6 +7,7 @@ import {
   type EndingArchiveEntry,
 } from '../game/data/endingsData';
 import { CLASSES, GENDERS, SUBRACES } from '../game/data/characterData';
+import { digitFromKey } from '../game/keys';
 import type { CharacterBuild, GameFlags } from '../game/types';
 import { CalamityOverlay } from './EndingModal';
 
@@ -63,7 +64,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ onStartCreation, onQui
           setSelectedEnding(null);
           setShowEndings(false);
         }
-        const num = /^[1-9]$/.test(e.key) ? parseInt(e.key, 10) : 0;
+        const num = digitFromKey(e.key);
         if (num >= 1 && num <= Math.min(endingEntries.length, 9)) {
           e.preventDefault();
           setSelectedEnding(endingEntries[num - 1]);

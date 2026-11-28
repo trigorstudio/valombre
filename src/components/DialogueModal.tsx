@@ -37,6 +37,7 @@ import type {
   TrapDef,
 } from '../game/types';
 import { computeChoiceRollModifier } from '../game/engine';
+import { digitFromKey } from '../game/keys';
 import { playTrapSound } from '../game/sound';
 import { D20RollCard } from './D20RollCard';
 import { BustPortrait } from './BustPortrait';
@@ -102,7 +103,7 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
       if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) return;
 
       if (!result) {
-        const num = /^[1-9]$/.test(e.key) ? parseInt(e.key, 10) : 0;
+        const num = digitFromKey(e.key);
         if (num >= 1 && num <= choices.length) {
           e.preventDefault();
           onSelectChoice(choices[num - 1]);

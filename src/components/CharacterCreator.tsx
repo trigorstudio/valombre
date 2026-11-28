@@ -15,6 +15,7 @@ import {
   SUBRACES,
 } from '../game/data/characterData';
 import { computeDerivedStats } from '../game/engine';
+import { digitFromKey } from '../game/keys';
 import type {
   CharacterBuild,
   ClassId,
@@ -191,7 +192,7 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onConfirm, o
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       const inInput = target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
-      const num = /^[1-9]$/.test(e.key) ? parseInt(e.key, 10) : 0;
+      const num = digitFromKey(e.key);
 
       if (e.key === 'Escape') {
         e.preventDefault();
