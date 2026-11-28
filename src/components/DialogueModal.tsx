@@ -187,7 +187,7 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
 
       {/* Choix / résultat en dessous, au-dessus des portraits */}
       <div className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-10 pb-6">
-        <div className="space-y-4 max-h-[34vh] overflow-y-auto overflow-x-hidden pr-1">
+        <div className="space-y-2.5">
           {!result ? (
             <div className="space-y-2.5">
               <p className="text-xs text-[#A59D8E]">
