@@ -147,22 +147,24 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ onStartCreation, onQui
             survivez aux pièges et renversez le Roi Aldéric IV pour conquérir le trône.
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 pt-2">
-            <button
-              type="button"
-              data-start="true"
-              onClick={onStartCreation}
-              className="px-7 py-3.5 rounded-lg bg-[#D4A853] text-[#0D0E12] font-semibold text-base tracking-wide hover:bg-[#E2BC6E] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A853] whitespace-nowrap cursor-pointer"
-            >
-              Créer mon Héros
-            </button>
-            <button
-              type="button"
-              onClick={onQuickStart}
-              className="px-5 py-3.5 rounded-lg border border-[#F2EDE4]/25 bg-[#171920]/80 text-[#F2EDE4] font-medium text-sm hover:border-[#D4A853]/70 hover:text-[#D4A853] transition-colors whitespace-nowrap cursor-pointer"
-            >
-              Partie rapide
-            </button>
+          <div className="flex flex-col items-start gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                data-start="true"
+                onClick={onStartCreation}
+                className="px-7 py-3.5 rounded-lg bg-[#D4A853] text-[#0D0E12] font-semibold text-base tracking-wide hover:bg-[#E2BC6E] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A853] whitespace-nowrap cursor-pointer"
+              >
+                Créer mon Héros
+              </button>
+              <button
+                type="button"
+                onClick={onQuickStart}
+                className="px-5 py-3.5 rounded-lg border border-[#F2EDE4]/25 bg-[#171920]/80 text-[#F2EDE4] font-medium text-sm hover:border-[#D4A853]/70 hover:text-[#D4A853] transition-colors whitespace-nowrap cursor-pointer"
+              >
+                Partie rapide
+              </button>
+            </div>
             {endingEntries.length > 0 && (
               <button
                 type="button"
