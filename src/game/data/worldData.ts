@@ -321,6 +321,77 @@ export const NPCS: NpcDef[] = [
     },
     choices: [
       {
+        id: 'barnabe_man_comrade',
+        label: 'Trinquer « entre hommes » à la santé du Roi',
+        tag: 'Homme · Camaraderie',
+        condition: { genders: ['homme'], forbidFlag: 'quest_barnabe_done' },
+        rollStat: 'cha',
+        dc: 10,
+        outcomes: {
+          crit_success: {
+            narrative:
+              'RÉUSSITE CRITIQUE ! Barnabé tape dans votre dos si fort que vous recrachez votre première gorgée : « ÇA c’est un homme ! » Il débouche sa bouteille personnelle de 40 ans et vous glisse une bourse de vétérans (+30 Or, +2 Potions).',
+            grantGold: 30,
+            grantPotions: 2,
+            markQuest: 'quest_barnabe_done',
+          },
+          success: {
+            narrative:
+              'Heureux de trinquer avec « un vrai gaillard », Barnabé vous offre la tournée et vous confie sa meilleure potion de la cave (+1 Potion, +8 PV).',
+            grantPotions: 1,
+            healHp: 8,
+            markQuest: 'quest_barnabe_done',
+          },
+          fail: {
+            narrative:
+              'Vous toussez au premier contact de la gnôle : « Pff, on reconnaît les mauviettes de la capitale. » Il vous fait payer le plein tarif, vexé.',
+            damageHp: 3,
+            markQuest: 'quest_barnabe_done',
+          },
+          crit_fail: {
+            narrative:
+              'ÉCHEC CRITIQUE ! Vous trinquez si fort que la chope explose dans votre œil. Barnabé pleure de rire en ramassant les morceaux… que vous lui devrez (-4 PV).',
+            damageHp: 4,
+            markQuest: 'quest_barnabe_done',
+          },
+        },
+      },
+      {
+        id: 'barnabe_woman_flirt',
+        label: 'Repousser ses avances lourdes et exiger l’addition gratuite',
+        tag: 'Femme · Rebuffade',
+        condition: { genders: ['femme'], forbidFlag: 'quest_barnabe_done' },
+        rollStat: 'cha',
+        dc: 11,
+        outcomes: {
+          crit_success: {
+            narrative:
+              'RÉUSSITE CRITIQUE ! « Ohla, ma douce, laisse-moi… » « Non. » Claquée du bec, il sirote sa honte et vous sert le repas du Roi pour oublier (+15 PV, +1 Potion, rumeur chiffrée).',
+            healHp: 15,
+            grantPotions: 1,
+            grantGold: 10,
+            markQuest: 'quest_barnabe_done',
+          },
+          success: {
+            narrative:
+              'Il se prend un râteau magistral devant toute la salle. Pour se racheter une dignité il offre la soupe « sur la maison » (+10 PV).',
+            healHp: 10,
+            markQuest: 'quest_barnabe_done',
+          },
+          fail: {
+            narrative:
+              'Il insiste avec une odeur d’oignon confite. Vous partez avec l’addition ET sa moralité. Rien de gagné.',
+            markQuest: 'quest_barnabe_done',
+          },
+          crit_fail: {
+            narrative:
+              'ÉCHEC CRITIQUE ! Votre assiette de ragoût lui part dans la figure ; la salle entière hue, et lui facture le nettoyage à votre solde (-8 Or s’il en reste).',
+            grantGold: -8,
+            markQuest: 'quest_barnabe_done',
+          },
+        },
+      },
+      {
         id: 'barnabe_elf_gift',
         label: 'Accepter avec noblesse les offrandes de Barnabé',
         tag: 'Elfe · Fascination',
@@ -535,6 +606,57 @@ export const NPCS: NpcDef[] = [
         '« Salut à toi, cousin de la pierre ! Viens goûter au chant de la forge, j’ai réservé mon meilleur acier pour un frère ! »',
     },
     choices: [
+      {
+        id: 'borin_woman_anvil',
+        label: '« Une dame à l’enclume ? » Prendre le marteau et lui montrer',
+        tag: 'Femme · Force Prouvée',
+        condition: { genders: ['femme'], forbidFlag: 'quest_borin_done' },
+        rollStat: 'str',
+        dc: 12,
+        outcomes: {
+          crit_success: {
+            narrative:
+              'RÉUSSITE CRITIQUE ! Votre frappe fait chanter l’enclume comme les cloches du village. Borin retire son chapeau, rouge : « J’ai jamais rien vu de si beau en trente ans. » Il trempe gratuitement votre lame (+3 ATQ, +1 Potion).',
+            grantAtk: 3,
+            grantPotions: 1,
+            markQuest: 'quest_borin_done',
+          },
+          success: {
+            narrative:
+              'L’enclume résonne. Borin hoche gravement et offre la retrempe d’arme « aux prix des filles qu’il n’a pas eues » (+2 ATQ).',
+            grantAtk: 2,
+            markQuest: 'quest_borin_done',
+          },
+          fail: {
+            narrative:
+              'Le marteau ricoche et manque votre pied. « Retourne chez ta mère, poupée. » Vous repartez sans rien, l’ego froissé (-3 PV).',
+            damageHp: 3,
+            markQuest: 'quest_borin_done',
+          },
+          crit_fail: {
+            narrative:
+              'ÉCHEC CRITIQUE ! Le marteau file dans la caisse à charbon qui explose en pluie noire. Borin vous met dehors en pestant et la forge s’offre un badigeon gratuit (-8 PV, fierté incluse).',
+            damageHp: 8,
+            markQuest: 'quest_borin_done',
+          },
+        },
+      },
+      {
+        id: 'borin_beyond_gender',
+        label: 'Expliquer que le métal ne juge pas les identités',
+        tag: 'Âme Libre · Respect du Métal',
+        condition: { genders: ['non_binaire', 'fluide', 'autre'], forbidFlag: 'quest_borin_done' },
+        outcomes: {
+          success: {
+            narrative:
+              'Borin vous fixe un long moment, se gratte la barbe… puis hausse les épaules : « Marteau connaît pas les catégories, martèle pour tout le monde. Viens voir. » Sa franchise brute vous gagne : retrempe offerte et un sac de clous porte-bonheur (+2 ATQ, +8 PV).',
+            grantAtk: 2,
+            healHp: 8,
+            grantItem: 'Clous du Forgeron Philosophe',
+            markQuest: 'quest_borin_done',
+          },
+        },
+      },
       {
         id: 'borin_dwarf_gift',
         label: 'Échanger les secrets des forges naines avec Borin',
@@ -780,6 +902,112 @@ export const NPCS: NpcDef[] = [
         '« Tu as l’air robuste, maître Nain, mais tu distingues à peine une camomille d’une ortie, pas vrai ? »',
     },
     choices: [
+      {
+        id: 'elara_sisterhood',
+        label: 'Répondre au signe discret du Cercle des Sœurs des Simples',
+        tag: 'Femme · Sororité',
+        condition: { genders: ['femme'], forbidFlag: 'quest_elara_done' },
+        rollStat: 'wis',
+        dc: 9,
+        outcomes: {
+          crit_success: {
+            narrative:
+              'RÉUSSITE CRITIQUE ! Élara vous prend les deux mains : « Une sœur ! Enfin ! » Elle vous initie au breuvage des trois lunes et vous remplit les poches de fioles (+2 Potions, +15 PV, +2 DEF).',
+            grantPotions: 2,
+            healHp: 15,
+            grantDef: 2,
+            markQuest: 'quest_elara_done',
+          },
+          success: {
+            narrative:
+              'Elle sourit : « Les sœurs se rendent service. » Une tisane bleutée restaure vos forces et rejoint votre sacoche (+1 Potion, +10 PV).',
+            grantPotions: 1,
+            healHp: 10,
+            markQuest: 'quest_elara_done',
+          },
+          fail: {
+            narrative:
+              'Vous inversez le signe et faites le salut des Braconniers : Élara vous jauge, soupçonneuse, et reprend sa cueillette sans mot dire.',
+            markQuest: 'quest_elara_done',
+          },
+          crit_fail: {
+            narrative:
+              'ÉCHEC CRITIQUE ! Vous faites le signe à l’envers : c’est l’insulte rituelle du clan rival. Élara vous asperge d’une décoction urticante (-6 PV).',
+            damageHp: 6,
+            markQuest: 'quest_elara_done',
+          },
+        },
+      },
+      {
+        id: 'elara_man_distrust',
+        label: 'Jurer sur l’honneur que vous ne piétinerez aucune racine',
+        tag: 'Homme · Méfiance',
+        condition: { genders: ['homme'], forbidFlag: 'quest_elara_done' },
+        rollStat: 'cha',
+        dc: 12,
+        outcomes: {
+          crit_success: {
+            narrative:
+              'RÉUSSITE CRITIQUE ! Votre serment est si solennel que trois fées s’arrêtent pour écouter. Élara, attendrie malgré elle : « Le premier homme qui me promet sans mentir. » Potion ancienne et baume offerts (+1 Potion, +10 PV Max).',
+            grantPotions: 1,
+            grantHp: 10,
+            markQuest: 'quest_elara_done',
+          },
+          success: {
+            narrative:
+              'Elle plisse les yeux, fouille votre regard… et finit par accepter : « Les hommes cassent tout d’habitude. Soigne la prairie, je te soigne. » (+6 PV).',
+            healHp: 6,
+            markQuest: 'quest_elara_done',
+          },
+          fail: {
+            narrative:
+              '« Serment d’homme vaut racine arrachée. » Elle retourne à ses simples, méfiante. Rien de gagné.',
+            markQuest: 'quest_elara_done',
+          },
+          crit_fail: {
+            narrative:
+              'ÉCHEC CRITIQUE ! En jurant, vous reculez et broyez son unique pied de mandragore centenaire. Son cri fait fuir tous les oiseaux de la prairie (-8 PV).',
+            damageHp: 8,
+            markQuest: 'quest_elara_done',
+          },
+        },
+      },
+      {
+        id: 'elara_shifting_soul',
+        label: 'Lui montrer que votre âme change de forme comme les saisons',
+        tag: 'Âme Libre · Breuvage Lunaire',
+        condition: { genders: ['non_binaire', 'fluide', 'autre'], forbidFlag: 'quest_elara_done' },
+        rollStat: 'wis',
+        dc: 10,
+        outcomes: {
+          crit_success: {
+            narrative:
+              'RÉUSSITE CRITIQUE ! Élara touche votre front et chuchote : « Une âme de rivière… tu m’intéresses. » Le breuvage lunaire qu’elle compose pour vous seul·e scintille entre deux teintes (+2 Potions, +12 PV Max, +1 ATQ).',
+            grantPotions: 2,
+            grantHp: 12,
+            grantAtk: 1,
+            markQuest: 'quest_elara_done',
+          },
+          success: {
+            narrative:
+              '« Les identités fleurissent comme les champignons : nulle part où on les attend, partout où elles veulent. » Elle vous prépare une infusion mouvante (+1 Potion, +8 PV).',
+            grantPotions: 1,
+            healHp: 8,
+            markQuest: 'quest_elara_done',
+          },
+          fail: {
+            narrative:
+              'Elle n’arrive pas à lire votre âme ce soir : « Reviens quand les brumes seront claires. » Ni gain, ni perte.',
+            markQuest: 'quest_elara_done',
+          },
+          crit_fail: {
+            narrative:
+              'ÉCHEC CRITIQUE ! L’infusion mouvante refuse votre gosier et vous mordille la langue. Élara note gravement : « Âme enrhumée. » (-5 PV).',
+            damageHp: 5,
+            markQuest: 'quest_elara_done',
+          },
+        },
+      },
       {
         id: 'elara_elf_devotion',
         label: 'Remercier Élara et accepter son trésor secret',
@@ -1277,6 +1505,76 @@ export const NPCS: NpcDef[] = [
         '« Tes bottes résonnent comme celles d’un fils de la roche. Écoute mon conseil avant d’affronter Gorgoroth. »',
     },
     choices: [
+      {
+        id: 'kaelen_soul_reading',
+        label: 'Laisser l’aveugle lire votre âme au-delà de la chair',
+        tag: 'Âme Libre · Lecture de l’Âme',
+        condition: { genders: ['non_binaire', 'fluide', 'autre'], forbidFlag: 'quest_kaelen_done' },
+        rollStat: 'wis',
+        dc: 10,
+        outcomes: {
+          crit_success: {
+            narrative:
+              'RÉUSSITE CRITIQUE ! Kaelen pose sa main osseuse sur votre visage et rit doucement : « Les autres voient un corps. Moi je vois une constellation qui change de dessin à chaque lune. » Sa bénédiction s’inscrit en runes invisibles sur vos paumes (+3 DEF, +10 PV Max, +1 Potion).',
+            grantDef: 3,
+            grantHp: 10,
+            grantPotions: 1,
+            markQuest: 'quest_kaelen_done',
+          },
+          success: {
+            narrative:
+              '« Ceux qui te nomment te rangent. Toi, tu es partout et nulle part — parfait état pour un conquérant. » Il trace une rune de clarté sur votre front (+2 DEF, +8 PV).',
+            grantDef: 2,
+            healHp: 8,
+            markQuest: 'quest_kaelen_done',
+          },
+          fail: {
+            narrative:
+              'Kaelen hoche sans certitude : « Ton âme bouge trop vite ce soir, même pour moi. » Il retourne à ses runes sans délivrer de bénédiction.',
+            markQuest: 'quest_kaelen_done',
+          },
+          crit_fail: {
+            narrative:
+              'ÉCHEC CRITIQUE ! En lisant votre âme mouvante, Kaelen trébuche dans sa propre mare sacrée et vous entraîne. Rune de clarté ratée, dignité trempée (-6 PV).',
+            damageHp: 6,
+            markQuest: 'quest_kaelen_done',
+          },
+        },
+      },
+      {
+        id: 'kaelen_fixed_form',
+        label: 'Demander ce que voit un aveugle quand il vous regarde',
+        tag: 'Destin Fixe · Oracle',
+        condition: { genders: ['homme', 'femme'], forbidFlag: 'quest_kaelen_done' },
+        rollStat: 'wis',
+        dc: 11,
+        outcomes: {
+          crit_success: {
+            narrative:
+              'RÉUSSITE CRITIQUE ! « Je vois une forme nette, un titre clair… et derrière, une ombre de couronne qui tremble. » Sa vision vous déstabilise assez pour vous rendre plus prudente·nt (+2 DEF, +10 PV).',
+            grantDef: 2,
+            healHp: 10,
+            markQuest: 'quest_kaelen_done',
+          },
+          success: {
+            narrative:
+              '« Ta forme est fixe, ton destin ne l’est pas — c’est déjà beaucoup pour un mortel. » Il vous verse une goutte d’eau de rune bénie (+8 PV).',
+            healHp: 8,
+            markQuest: 'quest_kaelen_done',
+          },
+          fail: {
+            narrative:
+              '« Je vois surtout que tu bouscules mes cailloux. » L’oracle se referme, un peu vexé. Rien d’appris.',
+            markQuest: 'quest_kaelen_done',
+          },
+          crit_fail: {
+            narrative:
+              'ÉCHEC CRITIQUE ! Kaelen lit en vous un avenir si laid qu’il vous crache dessus par réflexe rituel. La crasse sacrée pique (-4 PV).',
+            damageHp: 4,
+            markQuest: 'quest_kaelen_done',
+          },
+        },
+      },
       {
         id: 'kaelen_blessing',
         label: 'Méditer avec l’ermite pour soigner vos plaies et trouver le point faible du Boss',
