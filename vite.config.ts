@@ -69,7 +69,12 @@ export default defineConfig(() => {
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
-      watch: process.env.DISABLE_HMR === 'true' ? null : {},
+      // dialogue-voices.json est exclu du watcher : le mode admin le réécrit à chaque
+      // enregistrement voix et un reload en pleine session ferait perdre l'écran admin.
+      watch:
+        process.env.DISABLE_HMR === 'true'
+          ? null
+          : {ignored: ['**/dialogue-voices.json']},
     },
   };
 });
