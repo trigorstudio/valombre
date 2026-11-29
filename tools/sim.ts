@@ -51,10 +51,10 @@ function makeBuild(raceId: string, subraceId: string, classId: string, subclassI
   return {
     name: 'Sim',
     gender: 'homme',
-    race: raceId,
-    subrace: subraceId,
-    charClass: classId,
-    subclass: subclassId,
+    race: raceId as CharacterBuild['race'],
+    subrace: subraceId as CharacterBuild['subrace'],
+    charClass: classId as CharacterBuild['charClass'],
+    subclass: subclassId as CharacterBuild['subclass'],
     allocatedStats: { ...DEFAULT_ALLOCATED_STATS },
     passives: [], // baseline neutre : ni passifs ni maledictions
     curses: [],

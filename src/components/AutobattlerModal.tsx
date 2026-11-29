@@ -324,7 +324,7 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
       </div>
 
       {/* Badge joueur incrusté sur le buste */}
-      <div className="absolute bottom-[50vh] left-[5%] w-[38vh] space-y-1.5 rounded-xl bg-[#0D0E12]/70 backdrop-blur-sm border border-[#F2EDE4]/10 px-4 py-3">
+      <div className="absolute bottom-[58vh] left-[5%] w-[38vh] space-y-1.5 rounded-xl bg-[#0D0E12]/70 backdrop-blur-sm border border-[#F2EDE4]/10 px-4 py-3">
         <div className="font-display font-bold text-base text-[#F2EDE4] truncate">
           {character.name}
         </div>
@@ -354,7 +354,7 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
       </div>
 
       {/* Badge ennemi incrusté sur le buste */}
-      <div className="absolute bottom-[50vh] right-[5%] w-[38vh] space-y-1.5 rounded-xl bg-[#0D0E12]/70 backdrop-blur-sm border border-[#F2EDE4]/10 px-4 py-3">
+      <div className="absolute bottom-[58vh] right-[5%] w-[38vh] space-y-1.5 rounded-xl bg-[#0D0E12]/70 backdrop-blur-sm border border-[#F2EDE4]/10 px-4 py-3">
         <div className="font-display font-bold text-base text-[#F2EDE4] truncate text-right">
           {combat.enemy.name}
         </div>
