@@ -350,10 +350,34 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ onStartCreation, onQui
       {showAdmin && ADMIN_ENABLED && <AdminPanel onClose={() => setShowAdmin(false)} />}
 
       {/* Flat Control Hint Footer */}
-      <footer className="relative z-10 px-8 md:px-16 lg:px-24 pb-6 pt-2">
+      <footer className="relative z-10 px-8 md:px-16 lg:px-24 pb-6 pt-2 flex items-center justify-between gap-6">
         <p className="text-xs sm:text-sm text-[#A59D8E] tracking-wide">
           Entrée Créer un héros · R Partie rapide (aléatoire) · F Fins obtenues · M Son · En jeu : ← → Déplacer · Espace Interagir · Échap Pause
         </p>
+        <div className="flex items-center gap-4 shrink-0">
+          <a
+            href="https://x.com/Trigor_Studio"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="X / Twitter · Trigor Studio"
+            className="text-[#A59D8E] hover:text-[#E8C15A] transition-colors"
+          >
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+              <path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z" />
+            </svg>
+          </a>
+          <a
+            href="https://www.youtube.com/@Trigor_Studio"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube · Trigor Studio"
+            className="text-[#A59D8E] hover:text-[#E8C15A] transition-colors"
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
+              <path d="M23.5 6.2a3 3 0 0 0-2.12-2.12C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.53A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.12 2.12c1.88.53 9.38.53 9.38.53s7.5 0 9.38-.53a3 3 0 0 0 2.12-2.12A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.27 3.6-6.27 3.6z" />
+            </svg>
+          </a>
+        </div>
       </footer>
     </main>
   );
