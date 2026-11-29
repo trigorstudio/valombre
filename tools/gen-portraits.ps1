@@ -34,12 +34,22 @@ $PERSOS = @(
   # ---- Boss ----
   @{ id = "boss_cave_guardian"; prompt = "huge ancient stone golem guardian, cracked rock body carved with glowing blue runes, moss in the joints, two fist-sized glowing eyes, monumental menacing pose" },
   @{ id = "boss_king_alderic";  prompt = "tyrannical smug king, ornate iron crown, heavy fur mantle, cruel thin smile, jewel-encrusted armor, scepter resting on shoulder, arrogant royal pose" },
-  # ---- Races joueur ----
-  @{ id = "race_humain";    prompt = "androgynous human adventurer, soft ambiguous features neither clearly masculine nor feminine, tousled shoulder-length hair, plain leather armor, cheap short sword, confident mysterious gaze, determined stance" },
-  @{ id = "race_elfe";      prompt = "haughty pale elf adventurer, angular condescending face, long pointed ears, fine layered travel robes, elegant aloof posture" },
-  @{ id = "race_orc";       prompt = "brutish green-skinned orc adventurer, small tusks, crude iron pauldrons, massive fists, confused but happy grin" },
-  @{ id = "race_nain";      prompt = "stocky dwarf adventurer, huge braided beard with metal rings, heavy boots, round shield and axe, stubborn defiant stance" },
-  @{ id = "race_squelette"; prompt = "cheerful undead skeleton adventurer, cracked skull with glowing green eye sockets, rusty sword too big for its thin bones, jaunty pose" }
+  # ---- Races joueur : variantes homme / femme / neutre ----
+  @{ id = "race_humain_homme";  prompt = "rugged male human adventurer, stubbled jaw, short messy hair, plain leather armor, cheap short sword, confident grin" },
+  @{ id = "race_humain_femme";  prompt = "rugged female human adventurer, sharp confident features, practical tied hair, plain leather armor, cheap short sword, determined smirk" },
+  @{ id = "race_humain_neutre"; prompt = "androgynous human adventurer, soft ambiguous features neither clearly masculine nor feminine, tousled shoulder-length hair, plain leather armor, cheap short sword, mysterious gaze" },
+  @{ id = "race_elfe_homme";    prompt = "haughty pale male elf adventurer, angular condescending face, long pointed ears, fine layered travel robes, elegant aloof posture" },
+  @{ id = "race_elfe_femme";    prompt = "haughty pale female elf adventurer, sharp elegant features, long pointed ears, fine layered travel robes, imperious gaze" },
+  @{ id = "race_elfe_neutre";   prompt = "androgynous pale elf adventurer, ethereal ambiguous features, long pointed ears, flowing travel robes, otherworldly aloof gaze" },
+  @{ id = "race_orc_homme";     prompt = "brutish green-skinned male orc adventurer, small tusks, crude iron pauldrons, massive fists, confused but happy grin" },
+  @{ id = "race_orc_femme";     prompt = "brawny green-skinned female orc adventurer, small tusks, crude iron pauldrons, mohawk braid, fierce friendly grin" },
+  @{ id = "race_orc_neutre";    prompt = "androgynous green-skinned orc adventurer, small tusks, crude iron pauldrons, ambiguous sturdy build, curious warm expression" },
+  @{ id = "race_nain_homme";    prompt = "stocky male dwarf adventurer, huge braided beard with metal rings, heavy boots, round shield and axe, stubborn defiant stance" },
+  @{ id = "race_nain_femme";    prompt = "stocky female dwarf adventurer, thick braided hair with metal rings, heavy boots, round shield and axe, stern determined stance" },
+  @{ id = "race_nain_neutre";   prompt = "androgynous young dwarf adventurer, soft ambiguous face with thin braided beard wisps, heavy boots, round shield and axe, stubborn curious look" },
+  @{ id = "race_squelette_homme"; prompt = "cheerful undead male skeleton adventurer, cracked skull with glowing green eye sockets, rusty sword too big for its thin bones, jaunty pose" },
+  @{ id = "race_squelette_femme"; prompt = "elegant undead female skeleton adventurer, cracked skull with glowing violet eye sockets, tattered noble shawl, thin rapier, poised stance" },
+  @{ id = "race_squelette_neutre"; prompt = "mysterious undead skeleton adventurer, smooth ambiguous skull with pale glowing eye sockets, hooded ragged cloak, gentle curious tilt of the head" }
 )
 
 $outDir = Join-Path $PSScriptRoot "gen\portraits_raw"

@@ -576,9 +576,17 @@ const BustPortraitBase: React.FC<BustPortraitProps> = ({
     : 'drop-shadow(0 8px 12px rgba(0,0,0,0.82))';
 
   // artwork détouré généré (public/assets/portraits/) ; repli SVG si absent
-  const artKey =
-    kind === 'player' ? `race_${race}` : npcId ?? (enemyId ? `${kind}_${enemyId}` : undefined);
+  // joueur : variante de genre (femme/homme/neutre) puis repli sur le portrait générique de race
+  const artKeys =
+    kind === 'player'
+      ? [
+          `race_${race}_${gender === 'femme' ? 'femme' : gender === 'homme' ? 'homme' : 'neutre'}`,
+          `race_${race}`,
+        ]
+      : [npcId ?? (enemyId ? `${kind}_${enemyId}` : undefined)];
+  const [keyIdx, setKeyIdx] = React.useState(0);
   const [loadedKey, setLoadedKey] = React.useState<string | null>(null);
+  const artKey = artKeys[keyIdx] ?? artKeys[0];
   const artOk = loadedKey === artKey;
 
   return (
@@ -606,6 +614,7 @@ const BustPortraitBase: React.FC<BustPortraitProps> = ({
           aria-hidden="true"
           draggable={false}
           onLoad={() => setLoadedKey(artKey ?? null)}
+          onError={() => setKeyIdx((i) => Math.min(i + 1, artKeys.length - 1))}
           className={`absolute inset-0 w-full h-full object-contain object-bottom ${artOk ? '' : 'invisible'}`}
         />
       )}
