@@ -189,15 +189,15 @@ export const ENEMIES: Record<string, EnemyDef> = {
     name: 'Roi Aldéric IV',
     title: 'Souverain de Valombre',
     zoneId: 'castle',
-    maxHp: 500,
-    attack: 25,
+    maxHp: 240,
+    attack: 20,
     defense: 9,
     speed: 14,
     tokenColor: '#B8860B',
     isBoss: true,
     isKing: true,
     specialAbilityName: 'Sentence de la Couronne',
-    specialMultiplier: 1.65,
+    specialMultiplier: 1.5,
     rewardGold: 150,
     rewardItem: 'Couronne de Valombre',
   },
@@ -1404,6 +1404,20 @@ export const NPCS: NpcDef[] = [
         },
       },
       {
+        id: 'vespera_buy_potion',
+        label: 'Acheter une potion de sève noire (+30 PV) — 12 Or',
+        tag: '12 Or',
+        condition: { minGold: 12 },
+        outcomes: {
+          success: {
+            narrative:
+              'Vespera puise dans son chaudron une fiole d’un noir laiteux : « La sève guérit tous les corps, même ceux que les villages rejettent. » (+1 Potion de Soin).',
+            grantGold: -12,
+            grantPotions: 1,
+          },
+        },
+      },
+      {
         id: 'vespera_leave',
         label: 'Poursuivre vers l’entrée de la grotte',
         outcomes: { success: { narrative: 'Vous vous enfoncez plus loin dans les bois.' } },
@@ -1616,6 +1630,20 @@ export const NPCS: NpcDef[] = [
               'ÉCHEC CRITIQUE ! Vous vous cognez le front contre un stalactite en vous relevant dans la pénombre (-8 PV). Kaelen soupire doucement.',
             damageHp: 8,
             markQuest: 'quest_kaelen_done',
+          },
+        },
+      },
+      {
+        id: 'kaelen_buy_potion',
+        label: 'Acheter une fiole d’eau de rune (+30 PV) — 14 Or',
+        tag: '14 Or',
+        condition: { minGold: 14 },
+        outcomes: {
+          success: {
+            narrative:
+              'Kaelen tâtonne dans sa besace et vous tend une fiole froide gravée de runes : « L’eau de la grotte soigne qui la boit, sans jamais demander son nom ni sa race. » (+1 Potion de Soin).',
+            grantGold: -14,
+            grantPotions: 1,
           },
         },
       },

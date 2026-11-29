@@ -128,7 +128,7 @@ export const RACES: RaceOption[] = [
     socialReaction: 'Rejet : la majorité des PNJ refusent de vous parler sauf intimidation ou rares alliés.',
     tokenColor: '#5C6F38',
     tokenAccent: '#C94A4A',
-    statBonuses: { str: 4, con: 3, cha: -2 },
+    statBonuses: { str: 4, con: 4, cha: -2 },
   },
   {
     id: 'squelette',
@@ -150,7 +150,7 @@ export const RACES: RaceOption[] = [
     socialReaction: 'Respect artisanal : apprécié des forgerons et marchands, têtu en négociation.',
     tokenColor: '#8A5A36',
     tokenAccent: '#E2B45A',
-    statBonuses: { str: 2, con: 3, wis: 1, dex: -1 },
+    statBonuses: { str: 3, con: 3, wis: 1, dex: -1 },
   },
 ];
 
@@ -298,7 +298,7 @@ export const CLASSES: ClassOption[] = [
     baseAtk: 12,
     baseDef: 4,
     primaryStat: 'dex',
-    statBonuses: { dex: 3, wis: 1 },
+    statBonuses: { dex: 2, wis: 1 },
   },
   {
     id: 'clerc',
@@ -314,7 +314,7 @@ export const CLASSES: ClassOption[] = [
     id: 'occultiste',
     name: 'Occultiste',
     description: 'Pactisant des ombres qui draine la force vitale de ses adversaires.',
-    baseHp: 58,
+    baseHp: 62,
     baseAtk: 13,
     baseDef: 3,
     primaryStat: 'cha',
@@ -329,8 +329,8 @@ export const SUBCLASSES: SubclassOption[] = [
     name: 'Magicien de Feu',
     description: 'Canalise les flammes solaires pour calciner les armures royales.',
     signatureSkillName: 'Boule de Feu',
-    signatureSkillDesc: 'Explose tous les 2 tours pour 165 % de dégâts arcaniques.',
-    skillPowerMultiplier: 1.65,
+    signatureSkillDesc: 'Explose tous les 2 tours pour 175 % de dégâts arcaniques.',
+    skillPowerMultiplier: 1.75,
     statBonuses: { int: 2 },
   },
   {
@@ -352,7 +352,7 @@ export const SUBCLASSES: SubclassOption[] = [
     signatureSkillName: 'Éclair en Chaîne',
     signatureSkillDesc: 'Frappe à 155 % de puissance avec bonus de vitesse.',
     skillPowerMultiplier: 1.55,
-    statBonuses: { dex: 2, int: 1 },
+    statBonuses: { dex: 1, int: 1 },
   },
   {
     id: 'magicien_givre',
@@ -382,8 +382,8 @@ export const SUBCLASSES: SubclassOption[] = [
     name: 'Berserker Sanguinaire',
     description: 'Déchaîne une fureur sauvage qui broie les boucliers.',
     signatureSkillName: 'Entaille Furieuse',
-    signatureSkillDesc: 'Coup brutal à 175 % de dégâts.',
-    skillPowerMultiplier: 1.75,
+    signatureSkillDesc: 'Coup brutal à 185 % de dégâts.',
+    skillPowerMultiplier: 1.85,
     statBonuses: { str: 3 },
   },
   {
@@ -394,7 +394,7 @@ export const SUBCLASSES: SubclassOption[] = [
     signatureSkillName: 'Botte Royale',
     signatureSkillDesc: 'Frappe précise à 155 % de dégâts.',
     skillPowerMultiplier: 1.55,
-    statBonuses: { str: 1, dex: 2 },
+    statBonuses: { str: 1, dex: 1 },
   },
   {
     id: 'rodeur_ombre',
@@ -443,8 +443,8 @@ export const SUBCLASSES: SubclassOption[] = [
     name: 'Inquisiteur de Fer',
     description: 'Juge implacable dont le marteau bénit pulvérise les usurpateurs.',
     signatureSkillName: 'Marteau du Jugement',
-    signatureSkillDesc: 'Frappe sacrée à 160 % de dégâts.',
-    skillPowerMultiplier: 1.6,
+    signatureSkillDesc: 'Frappe sacrée à 170 % de dégâts.',
+    skillPowerMultiplier: 1.7,
     statBonuses: { str: 2, wis: 1 },
   },
   {
@@ -464,8 +464,8 @@ export const SUBCLASSES: SubclassOption[] = [
     name: 'Pactisant de l’Abysse',
     description: 'Canalise les murmures anciens pour briser l’esprit ennemi.',
     signatureSkillName: 'Décharge Occulte',
-    signatureSkillDesc: 'Projectile abyssal à 165 % de dégâts.',
-    skillPowerMultiplier: 1.65,
+    signatureSkillDesc: 'Projectile abyssal à 180 % de dégâts.',
+    skillPowerMultiplier: 1.8,
     statBonuses: { cha: 2, int: 1 },
   },
   {
@@ -485,8 +485,8 @@ export const SUBCLASSES: SubclassOption[] = [
     name: 'Voile des Astres',
     description: 'Lit les lignes du destin et anticipe les coups fatals.',
     signatureSkillName: 'Chute d’Étoile',
-    signatureSkillDesc: 'Frappe astrale à 155 % de dégâts.',
-    skillPowerMultiplier: 1.55,
+    signatureSkillDesc: 'Frappe astrale à 170 % de dégâts.',
+    skillPowerMultiplier: 1.7,
     statBonuses: { cha: 1, wis: 2 },
   },
 ];

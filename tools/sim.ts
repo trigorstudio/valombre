@@ -81,7 +81,18 @@ interface RunCtx {
   diedAt: string;
 }
 
+const POTION_PRICE = 12;
+
 function fight(ctx: RunCtx, enemyId: string): boolean {
+  // achat de potions : Barnabe/Elara (12 or) pour tous sauf orc/squelette,
+  // exclus par racisme — ils n'ont que Vespera (foret, 12 or) et Kaelen (grotte, 14 or)
+  const outcast = ctx.build.race === 'orc' || ctx.build.race === 'squelette';
+  const forestReached = enemyId === 'forest_spider' || enemyId === 'forest_boar' ||
+    enemyId === 'cave_guardian' || enemyId === 'king_alderic' || enemyId.startsWith('betrayer');
+  const price = outcast ? 12 : POTION_PRICE;
+  while ((!outcast || forestReached) && ctx.flags.gold >= price && ctx.flags.potions < 6) {
+    ctx.flags = { ...ctx.flags, gold: ctx.flags.gold - price, potions: ctx.flags.potions + 1 };
+  }
   const derived = computeDerivedStats(ctx.build, ctx.flags);
   let state = createCombatState(enemyId, ctx.hp, derived, ctx.flags.potions);
   let guard = 0;
