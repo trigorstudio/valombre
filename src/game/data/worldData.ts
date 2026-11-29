@@ -7,7 +7,7 @@ export const ZONES: Record<ZoneId, ZoneDef> = {
     subtitle: 'À l’Ouest du Village · Siège du Roi Aldéric IV',
     description:
       'Les bannières pourpres flottent sous les voûtes de granit. Au bout du tapis écarlate trône le Roi Aldéric IV, entouré de sa garde invisible de légende.',
-    bgImage: '/src/assets/images/zone_castle_1795897665290.jpg',
+    bgImage: '/src/assets/images/zone_castle_ink.jpg',
     leftZone: null,
     rightZone: 'village',
     rightLabel: 'Retourner au Village →',
@@ -18,7 +18,7 @@ export const ZONES: Record<ZoneId, ZoneDef> = {
     subtitle: 'Point de départ · Carrefour du Royaume',
     description:
       'Des lanternes d’ambre éclairent les façades à colombages. À l’ouest s’élève la citadelle du Roi ; à l’est s’étendent la prairie dorée et les bois maudits.',
-    bgImage: '/src/assets/images/zone_village_1795897663835.jpg',
+    bgImage: '/src/assets/images/zone_village_ink.jpg',
     leftZone: 'castle',
     rightZone: 'meadow',
     leftLabel: '← Vers le Château',
@@ -30,7 +30,7 @@ export const ZONES: Record<ZoneId, ZoneDef> = {
     subtitle: 'À l’Est du Village · Sentier des Herboristes',
     description:
       'Le vent couche les fleurs sauvages sur un chemin de terre battue. Des mercenaires désœuvrés et des guérisseuses y croisent les voyageurs audacieux.',
-    bgImage: '/src/assets/images/zone_meadow_1795897664317.jpg',
+    bgImage: '/src/assets/images/zone_meadow_ink.jpg',
     leftZone: 'village',
     rightZone: 'forest',
     leftLabel: '← Vers le Village',
@@ -42,7 +42,7 @@ export const ZONES: Record<ZoneId, ZoneDef> = {
     subtitle: 'Bois Piégés · En route vers la Grotte',
     description:
       'Une brume verdâtre rampe entre les racines noueuses. Braconniers et sorcières ont truffé ce sentier de pièges mortels : avancez avec prudence.',
-    bgImage: '/src/assets/images/zone_forest_1795897665316.jpg',
+    bgImage: '/src/assets/images/zone_forest_ink.jpg',
     leftZone: 'meadow',
     rightZone: 'cave',
     leftLabel: '← Vers la Prairie',
@@ -54,7 +54,7 @@ export const ZONES: Record<ZoneId, ZoneDef> = {
     subtitle: 'Au fond de la Forêt · Antre du Gardien',
     description:
       'Des piliers gravés de runes orangées veillent sur un coffre scellé. Quiconque survit à son gardien d’obsidienne obtiendra la puissance d’un souverain.',
-    bgImage: '/src/assets/images/zone_cave_1795897665811.jpg',
+    bgImage: '/src/assets/images/zone_cave_ink.jpg',
     leftZone: 'forest',
     rightZone: null,
     leftLabel: '← Sortir vers la Forêt',

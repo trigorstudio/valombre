@@ -104,7 +104,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ onStartCreation, onQui
     <main className="relative min-h-screen w-full overflow-hidden bg-[#0D0E12] text-[#F2EDE4] flex flex-col justify-between">
       {/* Painted Key-Art Backdrop */}
       <img
-        src="/src/assets/images/title_bg_1795897664463.jpg"
+        src="/src/assets/images/title_bg_ink.jpg"
         alt="Château et village de Valombre au crépuscule"
         referrerPolicy="no-referrer"
         className="absolute inset-0 h-full w-full object-cover object-center opacity-85"
