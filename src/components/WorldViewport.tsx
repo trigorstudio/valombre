@@ -370,7 +370,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
         // Balancement de marche : rebond qui accélère avec la vitesse
         walkPhaseRef.current += dt * (6 + 5 * t);
         if (playerBobRef.current) {
-          const bob = Math.abs(Math.sin(walkPhaseRef.current)) * -6;
+          const bob = Math.abs(Math.sin(walkPhaseRef.current)) * -3;
           playerBobRef.current.style.transform = `translateY(${bob}px)`;
         }
       } else {
