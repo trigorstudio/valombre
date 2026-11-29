@@ -24,7 +24,7 @@ $ZONES = @(
   @{ id = "title_bg";     prompt = "epic panoramic dark fantasy landscape at dusk, a brooding castle silhouette on a hill, twisted forest, misty meadow, a tiny winding path with lanterns, moody purple and amber sky" }
 )
 
-$outDir = Join-Path $PSScriptRoot "gen\zones_raw"
+$outDir = Join-Path $PSScriptRoot "gen\zones_raw_wide"
 New-Item -ItemType Directory -Force $outDir | Out-Null
 $headers = @{ Authorization = "Bearer $key" }
 
@@ -33,7 +33,7 @@ foreach ($z in $ZONES) {
   if (Test-Path $out) { Write-Host "SKIP $($z.id)"; continue }
   $body = @{
     prompt = "$($z.prompt), $FRAMING, $STYLE, $NOTXT"
-    model = "meta/muse-image"; quality = "auto"; size = "1600x1600"
+    model = "meta/muse-image"; quality = "auto"; size = "2048x1152"
     response_format = "url"; output_format = "jpeg"
   } | ConvertTo-Json
   try {
