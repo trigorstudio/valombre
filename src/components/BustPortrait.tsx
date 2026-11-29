@@ -590,6 +590,8 @@ const BustPortraitBase: React.FC<BustPortraitProps> = ({
   const [loadedKey, setLoadedKey] = React.useState<string | null>(null);
   const artKey = artKeys[keyIdx] ?? artKeys[0];
   const artOk = loadedKey === artKey;
+  // désynchronise la respiration entre les personnages à l'écran
+  const breatheDelay = `${(label.split('').reduce((a, c) => a + c.charCodeAt(0), 0) % 34) / 10}s`;
 
   return (
     <div
@@ -603,7 +605,12 @@ const BustPortraitBase: React.FC<BustPortraitProps> = ({
       aria-label={label}
     >
       {!artOk && (
-        <svg viewBox="0 0 120 132" className="w-full h-full overflow-visible" aria-hidden="true">
+        <svg
+          viewBox="0 0 120 132"
+          className="w-full h-full overflow-visible breathe"
+          style={{ animationDelay: breatheDelay }}
+          aria-hidden="true"
+        >
           {kind === 'player'
             ? renderPlayerBust(race, charClass, subclass, gender, crowned)
             : renderNpcOrEnemyBust(npcId, enemyId, kind, crowned)}
@@ -617,7 +624,8 @@ const BustPortraitBase: React.FC<BustPortraitProps> = ({
           draggable={false}
           onLoad={() => setLoadedKey(artKey ?? null)}
           onError={() => setKeyIdx((i) => Math.min(i + 1, artKeys.length - 1))}
-          className={`absolute inset-0 w-full h-full object-contain object-bottom ${artOk ? '' : 'invisible'}`}
+          className={`absolute inset-0 w-full h-full object-contain object-bottom breathe ${artOk ? '' : 'invisible'}`}
+          style={{ animationDelay: breatheDelay }}
         />
       )}
     </div>

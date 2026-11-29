@@ -41,6 +41,10 @@ import { BustPortrait } from './BustPortrait';
 import { CharacterSheetModal } from './CharacterSheetModal';
 import { ActiveDialogueResult, DialogueModal, TrapModal } from './DialogueModal';
 
+// Portée de vue des PNJ en % de largeur de zone : ils "repèrent" le joueur
+// quand il passe devant eux dans cette distance
+const NPC_SIGHT_RANGE = 18;
+
 // PNJ tournés à droite sur la carte (les autres restent tournés à gauche)
 const NPCS_FACING_RIGHT = new Set([
   'npc_senechal',
@@ -100,6 +104,9 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
   const playerXRef = useRef<number>(44);
   const playerBobRef = useRef<HTMLDivElement | null>(null);
   const walkPhaseRef = useRef(0);
+  const npcSeenRef = useRef<Set<string>>(new Set());
+  const npcFacingRef = useRef<Map<string, 'left' | 'right'>>(new Map());
+  const [, setNpcAwareTick] = useState(0);
   const flagsRef = useRef<GameFlags>(flags);
   const nearbyNpcIdRef = useRef<string | null>(null);
   const playerTokenRef = useRef<HTMLDivElement | null>(null);
@@ -404,12 +411,12 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
         const speed = 24 + (52 - 24) * t;
         movePlayerBy(stepDir, speed * dt);
         // Balancement de marche : rebond qui accélère avec la vitesse
-        walkPhaseRef.current += dt * (6 + 5 * t);
+        walkPhaseRef.current += dt * (7 + 5 * t);
         if (playerBobRef.current) {
           const p = walkPhaseRef.current;
-          const bob = Math.abs(Math.sin(p)) * -4;
-          const sway = Math.sin(p) * 3;
-          const tilt = Math.sin(p) * 1.5;
+          const bob = Math.abs(Math.sin(p)) * -6;
+          const sway = Math.sin(p) * 5;
+          const tilt = Math.sin(p) * 2.5;
           playerBobRef.current.style.transform = `translate(${sway}px, ${bob}px) rotate(${tilt}deg)`;
         }
       } else {
@@ -417,6 +424,32 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
         walkPhaseRef.current = 0;
         if (playerBobRef.current) {
           playerBobRef.current.style.transform = '';
+        }
+      }
+
+      // PNJ : repèrent le joueur quand il passe devant eux, puis le suivent du regard
+      const px = playerXRef.current;
+      const zone = zoneIdRef.current;
+      for (const npc of NPCS) {
+        if (npc.zoneId !== zone || npc.kind === 'chest') continue;
+        const dx = px - npc.xPercent;
+        if (!npcSeenRef.current.has(npc.id)) {
+          const defaultRight = NPCS_FACING_RIGHT.has(npc.id);
+          const inFront = defaultRight ? dx > 0 : dx < 0;
+          if (inFront && Math.abs(dx) < NPC_SIGHT_RANGE) {
+            npcSeenRef.current.add(npc.id);
+            npcFacingRef.current.set(npc.id, defaultRight ? 'right' : 'left');
+            setNpcAwareTick((t) => t + 1);
+          }
+        }
+        if (npcSeenRef.current.has(npc.id)) {
+          let face = npcFacingRef.current.get(npc.id) ?? 'left';
+          if (dx < -1.5) face = 'left';
+          else if (dx > 1.5) face = 'right';
+          if (face !== npcFacingRef.current.get(npc.id)) {
+            npcFacingRef.current.set(npc.id, face);
+            setNpcAwareTick((t) => t + 1);
+          }
         }
       }
       rafId = requestAnimationFrame(tick);
@@ -936,7 +969,13 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
                   enemyId={npc.enemyId}
                   kind={npc.kind}
                   size="map"
-                  facing={NPCS_FACING_RIGHT.has(npc.id) ? 'right' : 'left'}
+                  facing={
+                    npcSeenRef.current.has(npc.id)
+                      ? npcFacingRef.current.get(npc.id) ?? 'left'
+                      : NPCS_FACING_RIGHT.has(npc.id)
+                      ? 'right'
+                      : 'left'
+                  }
                   highlight={isNear}
                   crowned={npc.enemyId === 'king_alderic'}
                 />
