@@ -4,6 +4,8 @@
 // Stockage : IndexedDB local (blob) + fichier public/dialogue-voices.json (base64)
 // chargé au démarrage pour les voix publiées avec le jeu.
 
+import { isSoundMuted } from './sound';
+
 const DB_NAME = 'valombre_voice';
 const STORE = 'lines';
 const FILE_URL = '/dialogue-voices.json';
@@ -94,6 +96,7 @@ export function stopVoiceLine(): void {
 // joue la voix d'une ligne si elle existe ; retourne true si une voix joue
 export async function playVoiceLine(key: string): Promise<boolean> {
   stopVoiceLine();
+  if (isSoundMuted()) return false;
   const fileUrl = fileVoices.get(key);
   const local = fileUrl ? null : await getLocalVoice(key);
   const src = fileUrl ?? (local ? URL.createObjectURL(local) : null);
