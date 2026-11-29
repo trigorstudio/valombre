@@ -162,8 +162,7 @@ function blobToDataUrl(blob: Blob): Promise<string> {
   });
 }
 
-// exporte toutes les voix locales en un JSON à déposer dans public/
-export async function exportVoicesJson(): Promise<void> {
+async function dumpLocalVoices(): Promise<Record<string, string>> {
   const db = await openDb();
   const entries = await new Promise<[string, Blob][]>((resolve, reject) => {
     const tx = db.transaction(STORE, 'readonly');
@@ -181,7 +180,29 @@ export async function exportVoicesJson(): Promise<void> {
   for (const [key, blob] of entries) {
     out[key] = await blobToDataUrl(blob);
   }
-  const blob = new Blob([JSON.stringify(out)], { type: 'application/json' });
+  return out;
+}
+
+// envoie toutes les voix locales au serveur dev → écrit public/dialogue-voices.json
+// directement (pas de téléchargement manuel)
+export async function syncVoicesToServer(): Promise<boolean> {
+  try {
+    const res = await fetch('/api/voices', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(await dumpLocalVoices()),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+// exporte toutes les voix locales en un JSON à déposer dans public/
+export async function exportVoicesJson(): Promise<void> {
+  const blob = new Blob([JSON.stringify(await dumpLocalVoices())], {
+    type: 'application/json',
+  });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

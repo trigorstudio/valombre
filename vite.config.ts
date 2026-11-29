@@ -9,6 +9,37 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      // Dev only : POST /api/voices écrit le JSON des voix d'auteur dans public/
+      // (enregistré automatiquement depuis le mode admin, pas de téléchargement manuel).
+      {
+        name: 'voice-lines-upload',
+        apply: 'serve',
+        configureServer(server) {
+          server.middlewares.use('/api/voices', (req, res) => {
+            if (req.method !== 'POST') {
+              res.statusCode = 405;
+              res.end('method not allowed');
+              return;
+            }
+            let body = '';
+            req.on('data', (chunk: Buffer) => (body += chunk.toString()));
+            req.on('end', () => {
+              try {
+                JSON.parse(body);
+                fs.writeFileSync(
+                  path.resolve(__dirname, 'public/dialogue-voices.json'),
+                  body
+                );
+                res.statusCode = 200;
+                res.end('ok');
+              } catch {
+                res.statusCode = 400;
+                res.end('invalid json');
+              }
+            });
+          });
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

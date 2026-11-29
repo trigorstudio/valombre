@@ -13,6 +13,7 @@ import { RACES } from '../game/data/characterData';
 import {
   deleteVoiceLine,
   exportVoicesJson,
+  syncVoicesToServer,
   getVoiceBlob,
   playVoiceBlob,
   saveVoiceLine,
@@ -156,7 +157,7 @@ const VoiceRecorder: React.FC<{ voiceKey: string }> = ({ voiceKey }) => {
         if (blob.size > 0) {
           await saveVoiceLine(voiceKey, blob);
           setHasVoice(true);
-          await exportVoicesJson();
+          await syncVoicesToServer();
         }
       };
       recRef.current = mr;
@@ -192,7 +193,7 @@ const VoiceRecorder: React.FC<{ voiceKey: string }> = ({ voiceKey }) => {
     stopVoiceLine();
     await deleteVoiceLine(voiceKey);
     setHasVoice(false);
-    await exportVoicesJson();
+    await syncVoicesToServer();
   };
 
   const btn =
@@ -557,8 +558,8 @@ export const AdminPanel: React.FC<{ onClose: () => void }> = ({ onClose }) => {
       <footer className="px-5 py-2 bg-[#101218] border-t border-[#F2EDE4]/10 text-[10px] text-[#8B8171]">
         Sauvegarder = stockage local + appliqué en jeu immédiatement · Exporter JSON → déposez le
         fichier dans public/dialogue-overrides.json pour l'intégrer au jeu publié · ⏺ enregistre ta
-        voix par ligne — dialogue-voices.json est téléchargé automatiquement à chaque
-        enregistrement/suppression, déposez-le dans public/ pour publier les voix · Désactiver :
+        voix par ligne — écrites automatiquement dans public/dialogue-voices.json par le
+        serveur dev à chaque enregistrement/suppression · Désactiver :
         ADMIN_ENABLED = false dans src/game/dialogueOverrides.ts
       </footer>
     </div>
