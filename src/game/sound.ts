@@ -1,13 +1,15 @@
 import type { RollOutcomeTier } from './types';
 
-export type MusicMode = 'none' | 'exploration' | 'battle';
+export type MusicMode = 'none' | 'title' | 'exploration' | 'battle';
 
+const TITLE_TRACK_URL = '/assets/aistudio/titlescreen.mp3';
 const EXPLORATION_TRACK_URL = '/assets/aistudio/exploration_6657e11e.mp3';
 const BATTLE_TRACK_URL = '/assets/aistudio/battle_b0a551a1.mp3';
 
 let audioCtx: AudioContext | null = null;
 let muted = false;
 let currentMusicMode: MusicMode = 'none';
+let titleAudio: HTMLAudioElement | null = null;
 let explorationAudio: HTMLAudioElement | null = null;
 let battleAudio: HTMLAudioElement | null = null;
 let unlockListenerAttached = false;
@@ -30,6 +32,12 @@ function getCtx(): AudioContext | null {
 
 function ensureMusicElements() {
   if (typeof window === 'undefined') return;
+  if (!titleAudio) {
+    titleAudio = new Audio(TITLE_TRACK_URL);
+    titleAudio.loop = true;
+    titleAudio.preload = 'auto';
+    titleAudio.volume = 0.3;
+  }
   if (!explorationAudio) {
     explorationAudio = new Audio(EXPLORATION_TRACK_URL);
     explorationAudio.loop = true;
@@ -47,15 +55,26 @@ function ensureMusicElements() {
 function syncMusicPlayback() {
   if (typeof window === 'undefined') return;
   ensureMusicElements();
-  if (!explorationAudio || !battleAudio) return;
+  if (!titleAudio || !explorationAudio || !battleAudio) return;
 
   if (muted || currentMusicMode === 'none') {
+    titleAudio.pause();
     explorationAudio.pause();
     battleAudio.pause();
     return;
   }
 
-  if (currentMusicMode === 'exploration') {
+  if (currentMusicMode === 'title') {
+    // même piste titre <-> game over : elle continue sans redémarrer
+    explorationAudio.pause();
+    battleAudio.pause();
+    if (titleAudio.paused) {
+      titleAudio.play().catch(() => {
+        // Will retry automatically on first user gesture via unlockAudio
+      });
+    }
+  } else if (currentMusicMode === 'exploration') {
+    titleAudio.pause();
     if (!battleAudio.paused) {
       battleAudio.pause();
     }
@@ -66,6 +85,7 @@ function syncMusicPlayback() {
       });
     }
   } else if (currentMusicMode === 'battle') {
+    titleAudio.pause();
     explorationAudio.pause();
     battleAudio.muted = false;
     // reprendre là où la piste s'était arrêtée : pas de redémarrage après pause/mute

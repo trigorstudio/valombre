@@ -37,7 +37,9 @@ export default function App() {
 
   useEffect(() => {
     document.body.dataset.state = screenState;
-    if (screenState !== 'playing' && screenState !== 'paused') {
+    if (screenState === 'title' || screenState === 'creation' || screenState === 'gameover') {
+      setMusicMode('title');
+    } else if (screenState !== 'playing' && screenState !== 'paused') {
       setMusicMode('none');
     }
   }, [screenState]);
