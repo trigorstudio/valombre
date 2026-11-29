@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { CharacterCreator } from './components/CharacterCreator';
 import { EndingModal } from './components/EndingModal';
 import { TitleScreen } from './components/TitleScreen';
@@ -10,7 +10,7 @@ import {
   createPresetHero,
   createRandomHero,
 } from './game/engine';
-import { initAudioUnlock, setMusicMode } from './game/sound';
+import { initAudioUnlock, playScreenTransitionSound, setMusicMode } from './game/sound';
 import { applyDialogueOverrides, getLocalOverrides, initDialogueOverrides } from './game/dialogueOverrides';
 import type { CharacterBuild, GameFlags, GameScreenState } from './game/types';
 
@@ -35,6 +35,23 @@ export default function App() {
   const [currentHp, setCurrentHp] = useState<number>(initialDerived.maxHp);
   const [endingOutcome, setEndingOutcome] = useState<'victory' | 'defeat'>('victory');
   const [defeatReason, setDefeatReason] = useState<string>('');
+  const [blackout, setBlackout] = useState(false);
+  const transitionBusy = useRef(false);
+
+  // Transition d'écran : fondu au noir + bruitage, swap derrière le noir, fondu retour
+  const transitionTo = useCallback((apply: () => void) => {
+    if (transitionBusy.current) return;
+    transitionBusy.current = true;
+    playScreenTransitionSound();
+    setBlackout(true);
+    window.setTimeout(() => {
+      apply();
+      window.setTimeout(() => {
+        setBlackout(false);
+        transitionBusy.current = false;
+      }, 140);
+    }, 420);
+  }, []);
 
   const [, setOverrideTick] = useState(0);
   useEffect(() => {
@@ -63,71 +80,88 @@ export default function App() {
   }, []);
 
   const handleStartCreation = useCallback(() => {
-    setScreenState('creation');
-  }, []);
+    transitionTo(() => setScreenState('creation'));
+  }, [transitionTo]);
 
   const handleQuickStart = useCallback(() => {
-    startAdventureWithBuild(createRandomHero());
-  }, [startAdventureWithBuild]);
+    transitionTo(() => startAdventureWithBuild(createRandomHero()));
+  }, [startAdventureWithBuild, transitionTo]);
 
   const handleVictory = useCallback(() => {
-    recordEndingArchive(character);
-    setEndingOutcome('victory');
-    setScreenState('gameover');
-  }, [character]);
+    transitionTo(() => {
+      recordEndingArchive(character);
+      setEndingOutcome('victory');
+      setScreenState('gameover');
+    });
+  }, [character, transitionTo]);
 
-  const handleDefeat = useCallback((reason: string) => {
-    setDefeatReason(reason);
-    setEndingOutcome('defeat');
-    setScreenState('gameover');
-  }, []);
+  const handleDefeat = useCallback(
+    (reason: string) => {
+      transitionTo(() => {
+        setDefeatReason(reason);
+        setEndingOutcome('defeat');
+        setScreenState('gameover');
+      });
+    },
+    [transitionTo]
+  );
 
+  let content;
   if (screenState === 'title') {
-    return (
+    content = (
       <TitleScreen
         onStartCreation={handleStartCreation}
         onQuickStart={handleQuickStart}
       />
     );
-  }
-
-  if (screenState === 'creation') {
-    return (
+  } else if (screenState === 'creation') {
+    content = (
       <CharacterCreator
-        onConfirm={startAdventureWithBuild}
-        onCancel={() => setScreenState('title')}
+        onConfirm={(build) => transitionTo(() => startAdventureWithBuild(build))}
+        onCancel={() => transitionTo(() => setScreenState('title'))}
       />
     );
-  }
-
-  if (screenState === 'gameover') {
-    return (
+  } else if (screenState === 'gameover') {
+    content = (
       <EndingModal
         outcome={endingOutcome}
         character={character}
         flags={flags}
         defeatReason={defeatReason}
-        onRestart={() => setScreenState('creation')}
+        onRestart={() => transitionTo(() => setScreenState('creation'))}
         onQuickStart={handleQuickStart}
-        onReturnTitle={() => setScreenState('title')}
+        onReturnTitle={() => transitionTo(() => setScreenState('title'))}
+      />
+    );
+  } else {
+    content = (
+      <WorldViewport
+        character={character}
+        flags={flags}
+        currentHp={currentHp}
+        isPaused={screenState === 'paused'}
+        onUpdateFlags={setFlags}
+        onUpdateHp={setCurrentHp}
+        onTogglePause={() =>
+          setScreenState((prev) => (prev === 'paused' ? 'playing' : 'paused'))
+        }
+        onVictory={handleVictory}
+        onDefeat={handleDefeat}
+        onRestart={() => transitionTo(() => setScreenState('creation'))}
       />
     );
   }
 
   return (
-    <WorldViewport
-      character={character}
-      flags={flags}
-      currentHp={currentHp}
-      isPaused={screenState === 'paused'}
-      onUpdateFlags={setFlags}
-      onUpdateHp={setCurrentHp}
-      onTogglePause={() =>
-        setScreenState((prev) => (prev === 'paused' ? 'playing' : 'paused'))
-      }
-      onVictory={handleVictory}
-      onDefeat={handleDefeat}
-      onRestart={() => setScreenState('creation')}
-    />
+    <>
+      {content}
+      {/* Rideau noir de transition entre les écrans */}
+      <div
+        aria-hidden="true"
+        className={`fixed inset-0 z-[100] bg-black transition-opacity duration-500 pointer-events-none ${
+          blackout ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
+    </>
   );
 }

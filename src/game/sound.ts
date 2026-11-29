@@ -205,6 +205,13 @@ function playNoiseBurst(
   }
 }
 
+export function playScreenTransitionSound() {
+  // whoosh sourd qui descend + bam grave à l'arrivée du noir
+  playNoiseBurst(0.38, 480, 'lowpass', 0.11, 0);
+  playTone(120, 0.32, 'sine', 0.11, 0.04, 38);
+  playNoiseBurst(0.12, 220, 'lowpass', 0.09, 0.3);
+}
+
 export function playDiceRollSound() {
   playNoiseBurst(0.06, 1100, 'bandpass', 0.06, 0);
   playTone(210, 0.05, 'triangle', 0.05, 0, 140);
