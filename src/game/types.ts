@@ -291,6 +291,7 @@ export interface EnemyDef {
   isBoss?: boolean;
   isKing?: boolean;
   isBetrayer?: boolean;
+  artId?: string;
   specialAbilityName: string;
   specialMultiplier: number;
   rewardGold: number;

@@ -321,6 +321,7 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
               <BustPortrait
                 label={combat.enemy.name}
                 enemyId={combat.enemy.id}
+                npcId={combat.enemy.artId}
                 kind={combat.enemy.isBoss ? 'boss' : 'mob'}
                 size="hero"
                 facing="left"
