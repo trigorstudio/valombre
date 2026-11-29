@@ -10,7 +10,11 @@ import {
   createPresetHero,
 } from './game/engine';
 import { initAudioUnlock, setMusicMode } from './game/sound';
+import { applyDialogueOverrides, getLocalOverrides, initDialogueOverrides } from './game/dialogueOverrides';
 import type { CharacterBuild, GameFlags, GameScreenState } from './game/types';
+
+// textes d'auteur édités en mode admin : appliqués avant le premier rendu
+applyDialogueOverrides(getLocalOverrides());
 
 function shouldAutostart(): boolean {
   if (typeof window === 'undefined') return false;
@@ -31,8 +35,11 @@ export default function App() {
   const [endingOutcome, setEndingOutcome] = useState<'victory' | 'defeat'>('victory');
   const [defeatReason, setDefeatReason] = useState<string>('');
 
+  const [, setOverrideTick] = useState(0);
   useEffect(() => {
     initAudioUnlock();
+    // public/dialogue-overrides.json (textes d'auteur exportés du mode admin) : applique + re-render
+    initDialogueOverrides(() => setOverrideTick((t) => t + 1));
   }, []);
 
   useEffect(() => {

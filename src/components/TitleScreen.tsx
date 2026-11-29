@@ -8,7 +8,9 @@ import {
 } from '../game/data/endingsData';
 import { CLASSES, GENDERS, SUBRACES } from '../game/data/characterData';
 import { digitFromKey } from '../game/keys';
+import { ADMIN_ENABLED } from '../game/dialogueOverrides';
 import type { CharacterBuild, GameFlags } from '../game/types';
+import { AdminPanel } from './AdminPanel';
 import { CalamityOverlay } from './EndingModal';
 
 interface TitleScreenProps {
@@ -40,6 +42,7 @@ function rebuildArchiveEnding(entry: EndingArchiveEntry) {
 
 export const TitleScreen: React.FC<TitleScreenProps> = ({ onStartCreation, onQuickStart }) => {
   const [showEndings, setShowEndings] = useState(false);
+  const [showAdmin, setShowAdmin] = useState(false);
   const [selectedEnding, setSelectedEnding] = useState<EndingArchiveEntry | null>(null);
   const [endingEntries] = useState(() => readEndingArchive());
   const [imgError, setImgError] = useState(false);
@@ -51,6 +54,10 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ onStartCreation, onQui
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
+      if (showAdmin) {
+        if (e.key === 'Escape') setShowAdmin(false);
+        return;
+      }
       if (showEndings) {
         if (selectedEnding) {
           if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ' || e.key === 'Backspace') {
@@ -84,7 +91,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ onStartCreation, onQui
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [onStartCreation, onQuickStart, showEndings, selectedEnding, endingEntries]);
+  }, [onStartCreation, onQuickStart, showEndings, selectedEnding, endingEntries, showAdmin]);
 
   return (
     <main className="relative min-h-screen w-full overflow-hidden bg-[#0D0E12] text-[#F2EDE4] flex flex-col justify-between">
@@ -175,6 +182,15 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ onStartCreation, onQui
                 className="px-5 py-3.5 rounded-lg border border-[#D4A853]/45 bg-[#241E13]/85 text-[#F3D285] font-medium text-sm hover:border-[#D4A853] hover:bg-[#302617] transition-colors whitespace-nowrap cursor-pointer"
               >
                 Fins obtenues · {endingEntries.length}/{TOTAL_ENDING_COUNT}
+              </button>
+            )}
+            {ADMIN_ENABLED && (
+              <button
+                type="button"
+                onClick={() => setShowAdmin(true)}
+                className="px-4 py-2 rounded-lg border border-[#7BC97B]/40 bg-[#162016]/85 text-[#7BC97B] font-medium text-xs hover:border-[#7BC97B] transition-colors whitespace-nowrap cursor-pointer"
+              >
+                🛠 Mode Admin · Dialogues
               </button>
             )}
           </div>
@@ -306,6 +322,8 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ onStartCreation, onQui
           </div>
         </div>
       )}
+
+      {showAdmin && ADMIN_ENABLED && <AdminPanel onClose={() => setShowAdmin(false)} />}
 
       {/* Flat Control Hint Footer */}
       <footer className="relative z-10 px-8 md:px-16 lg:px-24 pb-6 pt-2">
