@@ -306,6 +306,12 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
     autoMoveTargetRef.current = null;
     setActiveNpc(npc);
     setDialogueResult(null);
+    // le PNJ t'a vu : il te suivra du regard ensuite
+    if (!npcSeenRef.current.has(npc.id)) {
+      npcSeenRef.current.add(npc.id);
+      npcFacingRef.current.set(npc.id, playerXRef.current >= npc.xPercent ? 'right' : 'left');
+      setNpcAwareTick((t) => t + 1);
+    }
     if (!flagsRef.current.talkedNpcs.includes(npc.id)) {
       onUpdateFlags((prev) => ({
         ...prev,

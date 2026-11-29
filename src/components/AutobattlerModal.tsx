@@ -191,7 +191,7 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
             playCombatDodgeSound();
           } else {
             playCombatHitSound({
-              actor: latestLog.actor,
+              actor: isPlayerAtk ? 'player' : 'enemy',
               isCrit: Boolean(latestLog.isCrit),
               isSpecial: Boolean(latestLog.isSpecial),
               hasHeal: Boolean(latestLog.heal),
@@ -200,7 +200,7 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
         }
 
         // Effets visuels d'impact
-        if (latestLog && pEl && eEl && isAttackLog) {
+        if (latestLog && pEl && eEl && atkEl && defEl && isAttackLog) {
           if (latestLog.isDodge) {
             dodgeFx(defEl);
             floatText(defEl, 'Esquivé !', '#93C5FD');
