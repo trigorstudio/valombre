@@ -157,6 +157,38 @@ function runTraps(ctx: RunCtx): boolean {
   return true;
 }
 
+// Buffs de quetes PNJ (resultat 'success' median, pas de crit) aux points de l'histoire.
+// Exclusions raciales reelles : Borin refuse squelette, Elara/Barnabe refusent orc+squelette.
+function applyQuests(ctx: RunCtx, stage: 'village' | 'forest' | 'cave' | 'castle') {
+  const race = ctx.build.race;
+  const f = { ...ctx.flags };
+  if (stage === 'village') {
+    if (race !== 'squelette') { f.bonusAtk += 4; f.bonusDef += 3; } // Borin forge
+    if (race !== 'orc' && race !== 'squelette') { f.bonusHp += 10; f.potions += 1; ctx.hp += 20; } // Elara + Barnabe
+  }
+  if (stage === 'forest') {
+    f.bonusAtk += 3; ctx.hp += 15; // Vespera chaudron
+    if (race === 'squelette') { f.bonusHp += 18; f.bonusAtk += 3; ctx.hp = 9999; } // don squelette (soin complet)
+  }
+  if (stage === 'cave') {
+    f.bonusAtk += 2; ctx.hp = 9999; // Kaelen : soin complet avant le boss
+  }
+  if (stage === 'castle') {
+    f.bonusAtk += 4; f.bonusDef += 2; // Senechal persuade
+  }
+  ctx.flags = f;
+  const maxHp = computeDerivedStats(ctx.build, f).maxHp;
+  ctx.hp = Math.min(maxHp, ctx.hp);
+}
+
+const QUEST_BEFORE: Record<string, 'village' | 'forest' | 'cave' | 'castle'> = {
+  meadow_slime: 'village',
+  meadow_wolf: 'village',
+  forest_spider: 'forest',
+  cave_guardian: 'cave',
+  king_alderic: 'castle',
+};
+
 // Parcours minimal : seulement ce qui bloque le chemin.
 // Parcours full : + combats optionnels rentables (recompenses).
 const MINIMAL_STEPS: Array<'traps' | string> = [
@@ -190,7 +222,13 @@ function simulate(build: CharacterBuild, mode: Mode, path: Path): SimResult {
     diedAt: '',
   };
   const steps = path === 'minimal' ? MINIMAL_STEPS : FULL_STEPS;
+  const questStages = new Set<string>();
   for (const step of steps) {
+    const stage = step !== 'traps' ? QUEST_BEFORE[step] : undefined;
+    if (stage && !questStages.has(stage)) {
+      questStages.add(stage);
+      applyQuests(ctx, stage);
+    }
     const ok = step === 'traps' ? runTraps(ctx) : fight(ctx, step);
     if (!ok) return { win: false, diedAt: ctx.diedAt, hpLeft: ctx.hp, turns: ctx.turns, fightsWon: ctx.fightsWon };
   }

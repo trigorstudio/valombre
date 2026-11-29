@@ -4,262 +4,262 @@ npm notice run tsx tools/sim.ts
 === 224 combinaisons testees (passifs/maledictions neutres, stats par defaut) ===
 
 Build                                         PV  ATQ DEF D2 min                    D2 full                   2v2 min                   2v2 full                  R%min R%full D19 min                   D19 full
-humain/humain_imperial/magicien/magicien_feu  59  21  3   X:meadow_wolf t24))       X:meadow_wolf t36))       OK(78pv)                  OK(78pv)                  83%   100%   OK(59pv)                  OK(89pv)
-humain/humain_imperial/magicien/magicien_teneb59  21  3   X:meadow_wolf t24))       X:meadow_wolf t36))       OK(78pv)                  OK(78pv)                  95%   100%   OK(82pv)                  OK(96pv)
-humain/humain_imperial/magicien/magicien_foudr59  21  3   X:meadow_wolf t24))       X:meadow_wolf t36))       OK(78pv)                  OK(78pv)                  78%   100%   OK(59pv)                  OK(89pv)
-humain/humain_imperial/magicien/magicien_givre59  21  3   X:meadow_wolf t24))       X:meadow_wolf t36))       OK(78pv)                  OK(78pv)                  78%   100%   OK(82pv)                  OK(96pv)
-humain/humain_imperial/guerrier/guerrier_rempa89  16  6   X:meadow_wolf t34))       X:meadow_wolf t46))       X:king_alderic t116))     X:king_alderic t116))     95%   100%   OK(94pv)                  OK(108pv)
-humain/humain_imperial/guerrier/guerrier_berse84  18  6   X:meadow_wolf t34))       X:meadow_wolf t46))       X:king_alderic t114))     X:king_alderic t114))     88%   100%   OK(104pv)                 OK(114pv)
-humain/humain_imperial/guerrier/guerrier_duell84  16  6   X:meadow_wolf t34))       X:meadow_wolf t46))       OK(103pv)                 OK(103pv)                 38%   100%   OK(84pv)                  OK(114pv)
-humain/humain_imperial/rodeur/rodeur_ombre    67  18  5   X:meadow_wolf t19))       X:meadow_wolf t27))       OK(86pv)                  OK(86pv)                  28%   100%   OK(67pv)                  OK(97pv)
-humain/humain_imperial/rodeur/rodeur_traqueur 67  18  5   X:meadow_wolf t19))       X:meadow_wolf t27))       OK(86pv)                  OK(86pv)                  13%   100%   OK(67pv)                  OK(97pv)
-humain/humain_imperial/rodeur/rodeur_charmeur 67  16  5   X:meadow_wolf t28))       X:meadow_wolf t40))       OK(86pv)                  OK(86pv)                  8%    100%   OK(67pv)                  OK(97pv)
-humain/humain_imperial/clerc/clerc_aube       73  16  5   X:meadow_wolf t30))       X:meadow_wolf t42))       OK(92pv)                  OK(92pv)                  95%   100%   OK(96pv)                  OK(110pv)
-humain/humain_imperial/clerc/clerc_inquisiteur73  14  5   X:meadow_wolf t30))       X:meadow_wolf t38))       OK(92pv)                  OK(92pv)                  8%    100%   OK(73pv)                  OK(103pv)
-humain/humain_imperial/clerc/clerc_tombes     73  16  5   X:meadow_wolf t30))       X:meadow_wolf t42))       OK(92pv)                  OK(92pv)                  78%   100%   OK(96pv)                  OK(110pv)
-humain/humain_imperial/occultiste/occultiste_a67  23  3   X:meadow_wolf t26))       X:meadow_wolf t38))       X:king_alderic t90))      X:king_alderic t90))      100%  100%   OK(61pv)                  OK(91pv)
-humain/humain_imperial/occultiste/occultiste_s67  23  3   X:meadow_wolf t26))       X:meadow_wolf t38))       X:king_alderic t90))      X:king_alderic t90))      100%  100%   OK(90pv)                  OK(104pv)
-humain/humain_imperial/occultiste/occultiste_a67  21  3   X:meadow_wolf t26))       X:meadow_wolf t38))       OK(86pv)                  OK(86pv)                  88%   100%   OK(67pv)                  OK(97pv)
-humain/humain_nordique/magicien/magicien_feu  59  21  3   X:meadow_wolf t24))       X:meadow_wolf t36))       OK(78pv)                  OK(78pv)                  78%   100%   OK(59pv)                  OK(89pv)
-humain/humain_nordique/magicien/magicien_teneb59  19  3   X:meadow_wolf t24))       X:meadow_wolf t34))       OK(78pv)                  OK(78pv)                  90%   100%   OK(82pv)                  OK(96pv)
-humain/humain_nordique/magicien/magicien_foudr59  19  3   X:meadow_wolf t24))       X:meadow_wolf t34))       OK(78pv)                  OK(78pv)                  20%   100%   OK(59pv)                  OK(89pv)
-humain/humain_nordique/magicien/magicien_givre64  21  3   X:meadow_wolf t24))       X:meadow_wolf t36))       OK(83pv)                  OK(83pv)                  95%   100%   OK(87pv)                  OK(101pv)
-humain/humain_nordique/guerrier/guerrier_rempa94  18  6   X:meadow_wolf t36))       X:meadow_wolf t48))       X:king_alderic t118))     X:king_alderic t118))     100%  100%   OK(99pv)                  OK(122pv)
-humain/humain_nordique/guerrier/guerrier_berse84  20  6   X:meadow_wolf t34))       X:meadow_wolf t50))       X:king_alderic t114))     X:king_alderic t114))     100%  100%   OK(79pv)                  OK(114pv)
-humain/humain_nordique/guerrier/guerrier_duell84  18  6   X:meadow_wolf t34))       X:meadow_wolf t46))       OK(103pv)                 OK(103pv)                 70%   100%   OK(84pv)                  OK(114pv)
-humain/humain_nordique/rodeur/rodeur_ombre    67  18  5   X:meadow_wolf t19))       X:meadow_wolf t27))       OK(86pv)                  OK(86pv)                  33%   100%   OK(67pv)                  OK(97pv)
-humain/humain_nordique/rodeur/rodeur_traqueur 67  18  5   X:meadow_wolf t19))       X:meadow_wolf t27))       OK(86pv)                  OK(86pv)                  13%   100%   OK(67pv)                  OK(97pv)
-humain/humain_nordique/rodeur/rodeur_charmeur 67  16  5   X:meadow_wolf t28))       X:meadow_wolf t40))       OK(86pv)                  OK(86pv)                  5%    100%   OK(67pv)                  OK(97pv)
-humain/humain_nordique/clerc/clerc_aube       78  16  5   X:meadow_wolf t32))       X:meadow_wolf t44))       OK(97pv)                  OK(97pv)                  100%  100%   OK(101pv)                 OK(115pv)
-humain/humain_nordique/clerc/clerc_inquisiteur73  14  5   X:meadow_wolf t30))       X:meadow_wolf t38))       OK(92pv)                  OK(92pv)                  3%    100%   OK(73pv)                  OK(103pv)
-humain/humain_nordique/clerc/clerc_tombes     73  16  5   X:meadow_wolf t30))       X:meadow_wolf t42))       OK(92pv)                  OK(92pv)                  65%   100%   OK(96pv)                  OK(110pv)
-humain/humain_nordique/occultiste/occultiste_a67  21  3   X:meadow_wolf t26))       X:meadow_wolf t38))       X:king_alderic t90))      X:king_alderic t90))      85%   100%   OK(85pv)                  OK(91pv)
-humain/humain_nordique/occultiste/occultiste_s72  21  3   X:meadow_wolf t26))       X:meadow_wolf t38))       X:king_alderic t92))      X:king_alderic t92))      100%  100%   OK(95pv)                  OK(109pv)
-humain/humain_nordique/occultiste/occultiste_a67  19  3   X:meadow_wolf t26))       X:meadow_wolf t36))       OK(86pv)                  OK(86pv)                  48%   100%   OK(67pv)                  OK(97pv)
-humain/humain_cotier/magicien/magicien_feu    59  21  4   X:meadow_wolf t24))       X:meadow_wolf t36))       OK(78pv)                  OK(78pv)                  90%   98%    OK(59pv)                  OK(89pv)
-humain/humain_cotier/magicien/magicien_tenebre59  19  4   X:meadow_wolf t24))       X:meadow_wolf t34))       OK(78pv)                  OK(78pv)                  85%   98%    OK(82pv)                  OK(96pv)
-humain/humain_cotier/magicien/magicien_foudre 59  19  4   X:meadow_wolf t24))       X:meadow_wolf t34))       OK(78pv)                  OK(78pv)                  65%   100%   OK(59pv)                  OK(89pv)
-humain/humain_cotier/magicien/magicien_givre  59  21  4   X:meadow_wolf t24))       X:meadow_wolf t36))       OK(78pv)                  OK(78pv)                  95%   100%   OK(82pv)                  OK(96pv)
-humain/humain_cotier/guerrier/guerrier_rempart89  16  7   X:meadow_wolf t40))       X:meadow_wolf t56))       OK(108pv)                 OK(108pv)                 98%   100%   OK(112pv)                 OK(126pv)
-humain/humain_cotier/guerrier/guerrier_berserk84  18  7   X:meadow_wolf t38))       X:meadow_wolf t54))       OK(103pv)                 OK(103pv)                 100%  100%   OK(84pv)                  OK(114pv)
-humain/humain_cotier/guerrier/guerrier_duellis84  16  7   X:meadow_wolf t38))       X:meadow_wolf t54))       OK(103pv)                 OK(103pv)                 95%   100%   OK(84pv)                  OK(114pv)
-humain/humain_cotier/rodeur/rodeur_ombre      67  20  6   X:meadow_wolf t19))       X:meadow_wolf t29))       OK(86pv)                  OK(86pv)                  3%    98%    OK(67pv)                  OK(97pv)
-humain/humain_cotier/rodeur/rodeur_traqueur   67  20  6   X:meadow_wolf t19))       X:meadow_wolf t29))       OK(86pv)                  OK(86pv)                  0%    90%    OK(67pv)                  OK(97pv)
-humain/humain_cotier/rodeur/rodeur_charmeur   67  18  5   X:meadow_wolf t19))       X:meadow_wolf t27))       OK(86pv)                  OK(86pv)                  8%    100%   OK(67pv)                  OK(97pv)
-humain/humain_cotier/clerc/clerc_aube         73  16  6   X:meadow_wolf t30))       X:meadow_wolf t42))       OK(92pv)                  OK(92pv)                  100%  100%   OK(96pv)                  OK(110pv)
-humain/humain_cotier/clerc/clerc_inquisiteur  73  14  6   X:meadow_wolf t30))       X:meadow_wolf t38))       OK(92pv)                  OK(92pv)                  18%   100%   OK(73pv)                  OK(103pv)
-humain/humain_cotier/clerc/clerc_tombes       73  16  6   X:meadow_wolf t30))       X:meadow_wolf t42))       OK(92pv)                  OK(92pv)                  88%   100%   OK(96pv)                  OK(110pv)
-humain/humain_cotier/occultiste/occultiste_aby67  21  4   X:meadow_wolf t26))       X:meadow_wolf t38))       OK(86pv)                  OK(86pv)                  88%   100%   OK(67pv)                  OK(97pv)
-humain/humain_cotier/occultiste/occultiste_san67  21  4   X:meadow_wolf t26))       X:meadow_wolf t38))       OK(86pv)                  OK(86pv)                  100%  100%   OK(90pv)                  OK(104pv)
-humain/humain_cotier/occultiste/occultiste_ast67  21  4   X:meadow_wolf t26))       X:meadow_wolf t38))       OK(86pv)                  OK(86pv)                  88%   100%   OK(67pv)                  OK(97pv)
-elfe/elfe_solaire/magicien/magicien_feu       54  23  3   X:meadow_wolf t22))       X:meadow_wolf t34))       X:king_alderic t86))      X:king_alderic t86))      90%   100%   OK(72pv)                  OK(78pv)
-elfe/elfe_solaire/magicien/magicien_tenebres  54  21  3   X:meadow_wolf t22))       X:meadow_wolf t34))       OK(73pv)                  OK(73pv)                  90%   100%   OK(77pv)                  OK(91pv)
-elfe/elfe_solaire/magicien/magicien_foudre    54  21  4   X:meadow_wolf t22))       X:meadow_wolf t34))       OK(73pv)                  OK(73pv)                  83%   95%    OK(54pv)                  OK(84pv)
-elfe/elfe_solaire/magicien/magicien_givre     59  23  3   X:meadow_wolf t24))       X:meadow_wolf t36))       X:king_alderic t86))      X:king_alderic t86))      98%   100%   OK(81pv)                  OK(96pv)
-elfe/elfe_solaire/guerrier/guerrier_rempart   89  14  6   X:meadow_wolf t34))       X:meadow_wolf t42))       X:king_alderic t116))     X:king_alderic t116))     73%   100%   OK(94pv)                  OK(108pv)
-elfe/elfe_solaire/guerrier/guerrier_berserker 79  18  6   X:meadow_wolf t32))       X:meadow_wolf t44))       X:king_alderic t112))     X:king_alderic t112))     85%   100%   OK(99pv)                  OK(109pv)
-elfe/elfe_solaire/guerrier/guerrier_duelliste 79  16  7   X:meadow_wolf t38))       X:meadow_wolf t54))       OK(98pv)                  OK(98pv)                  90%   100%   OK(79pv)                  OK(109pv)
-elfe/elfe_solaire/rodeur/rodeur_ombre         62  20  6   X:meadow_wolf t19))       X:meadow_wolf t29))       OK(81pv)                  OK(81pv)                  3%    85%    OK(62pv)                  OK(92pv)
-elfe/elfe_solaire/rodeur/rodeur_traqueur      62  18  5   X:meadow_wolf t19))       X:meadow_wolf t27))       OK(81pv)                  OK(81pv)                  10%   100%   OK(62pv)                  OK(92pv)
-elfe/elfe_solaire/rodeur/rodeur_charmeur      62  18  5   X:meadow_wolf t19))       X:meadow_wolf t27))       OK(81pv)                  OK(81pv)                  3%    100%   OK(62pv)                  OK(92pv)
-elfe/elfe_solaire/clerc/clerc_aube            73  14  5   X:meadow_wolf t30))       X:meadow_wolf t38))       OK(92pv)                  OK(92pv)                  93%   100%   OK(96pv)                  OK(110pv)
-elfe/elfe_solaire/clerc/clerc_inquisiteur     68  14  5   X:meadow_wolf t28))       X:meadow_wolf t36))       OK(87pv)                  OK(87pv)                  8%    100%   OK(68pv)                  OK(98pv)
-elfe/elfe_solaire/clerc/clerc_tombes          68  14  5   X:meadow_wolf t28))       X:meadow_wolf t36))       OK(87pv)                  OK(87pv)                  18%   100%   OK(91pv)                  OK(105pv)
-elfe/elfe_solaire/occultiste/occultiste_abysse62  25  3   X:meadow_wolf t24))       X:meadow_wolf t36))       X:king_alderic t88))      X:king_alderic t88))      93%   100%   OK(56pv)                  OK(92pv)
-elfe/elfe_solaire/occultiste/occultiste_sang  67  25  3   X:meadow_wolf t26))       X:meadow_wolf t38))       X:king_alderic t90))      X:king_alderic t90))      100%  100%   OK(90pv)                  OK(104pv)
-elfe/elfe_solaire/occultiste/occultiste_astres62  23  3   X:meadow_wolf t24))       X:meadow_wolf t36))       OK(81pv)                  OK(81pv)                  95%   100%   OK(62pv)                  OK(92pv)
-elfe/elfe_sylvain/magicien/magicien_feu       54  21  4   X:meadow_wolf t15))       X:meadow_wolf t25))       OK(73pv)                  OK(73pv)                  10%   100%   OK(54pv)                  OK(84pv)
-elfe/elfe_sylvain/magicien/magicien_tenebres  54  19  4   X:meadow_wolf t15))       X:meadow_wolf t23))       OK(73pv)                  OK(73pv)                  0%    95%    OK(77pv)                  OK(91pv)
-elfe/elfe_sylvain/magicien/magicien_foudre    54  19  4   X:meadow_wolf t15))       X:meadow_wolf t23))       OK(73pv)                  OK(73pv)                  3%    98%    OK(54pv)                  OK(84pv)
-elfe/elfe_sylvain/magicien/magicien_givre     59  21  4   X:meadow_wolf t17))       X:meadow_wolf t25))       OK(78pv)                  OK(78pv)                  18%   100%   OK(82pv)                  OK(96pv)
-elfe/elfe_sylvain/guerrier/guerrier_rempart   89  14  7   X:meadow_wolf t25))       X:meadow_wolf t33))       OK(108pv)                 OK(108pv)                 8%    98%    OK(112pv)                 OK(126pv)
-elfe/elfe_sylvain/guerrier/guerrier_berserker 79  18  7   X:meadow_wolf t23))       X:meadow_wolf t33))       OK(98pv)                  OK(98pv)                  63%   100%   OK(79pv)                  OK(109pv)
-elfe/elfe_sylvain/guerrier/guerrier_duelliste 79  16  7   X:meadow_wolf t23))       X:meadow_wolf t33))       OK(98pv)                  OK(98pv)                  23%   100%   OK(79pv)                  OK(109pv)
-elfe/elfe_sylvain/rodeur/rodeur_ombre         62  22  6   X:piege trap_thorns)      X:piege trap_rune)        OK(81pv)                  OK(81pv)                  10%   100%   OK(62pv)                  OK(92pv)
-elfe/elfe_sylvain/rodeur/rodeur_traqueur      62  22  6   X:piege trap_thorns)      X:piege trap_rune)        OK(81pv)                  OK(81pv)                  15%   95%    OK(62pv)                  OK(92pv)
-elfe/elfe_sylvain/rodeur/rodeur_charmeur      62  20  6   X:meadow_wolf t19))       X:meadow_wolf t29))       OK(81pv)                  OK(81pv)                  0%    93%    OK(62pv)                  OK(92pv)
-elfe/elfe_sylvain/clerc/clerc_aube            73  16  6   X:meadow_wolf t21))       X:meadow_wolf t29))       OK(92pv)                  OK(92pv)                  8%    100%   OK(96pv)                  OK(110pv)
-elfe/elfe_sylvain/clerc/clerc_inquisiteur     68  14  6   X:meadow_wolf t19))       X:meadow_wolf t25))       OK(87pv)                  OK(87pv)                  0%    90%    OK(68pv)                  OK(98pv)
-elfe/elfe_sylvain/clerc/clerc_tombes          68  16  6   X:meadow_wolf t19))       X:meadow_wolf t27))       OK(87pv)                  OK(87pv)                  5%    100%   OK(91pv)                  OK(105pv)
-elfe/elfe_sylvain/occultiste/occultiste_abysse62  23  4   X:meadow_wolf t17))       X:meadow_wolf t25))       OK(81pv)                  OK(81pv)                  55%   100%   OK(62pv)                  OK(92pv)
-elfe/elfe_sylvain/occultiste/occultiste_sang  67  23  4   X:meadow_wolf t19))       X:meadow_wolf t27))       OK(86pv)                  OK(86pv)                  68%   100%   OK(90pv)                  OK(104pv)
-elfe/elfe_sylvain/occultiste/occultiste_astres62  21  4   X:meadow_wolf t17))       X:meadow_wolf t25))       OK(81pv)                  OK(81pv)                  15%   100%   OK(62pv)                  OK(92pv)
-elfe/elfe_noir/magicien/magicien_feu          54  23  4   X:meadow_wolf t22))       X:meadow_wolf t34))       OK(73pv)                  OK(73pv)                  93%   100%   OK(54pv)                  OK(84pv)
-elfe/elfe_noir/magicien/magicien_tenebres     54  21  4   X:meadow_wolf t22))       X:meadow_wolf t34))       OK(73pv)                  OK(73pv)                  88%   100%   OK(77pv)                  OK(91pv)
-elfe/elfe_noir/magicien/magicien_foudre       54  21  4   X:meadow_wolf t15))       X:meadow_wolf t25))       OK(73pv)                  OK(73pv)                  18%   100%   OK(54pv)                  OK(84pv)
-elfe/elfe_noir/magicien/magicien_givre        59  23  4   X:meadow_wolf t24))       X:meadow_wolf t36))       OK(78pv)                  OK(78pv)                  95%   100%   OK(82pv)                  OK(96pv)
-elfe/elfe_noir/guerrier/guerrier_rempart      89  14  7   X:meadow_wolf t40))       X:meadow_wolf t52))       OK(108pv)                 OK(108pv)                 100%  100%   OK(112pv)                 OK(126pv)
-elfe/elfe_noir/guerrier/guerrier_berserker    79  18  7   X:meadow_wolf t38))       X:meadow_wolf t54))       OK(98pv)                  OK(98pv)                  100%  100%   OK(79pv)                  OK(109pv)
-elfe/elfe_noir/guerrier/guerrier_duelliste    79  16  7   X:meadow_wolf t23))       X:meadow_wolf t33))       OK(98pv)                  OK(98pv)                  30%   100%   OK(79pv)                  OK(109pv)
-elfe/elfe_noir/rodeur/rodeur_ombre            62  22  6   X:piege trap_thorns)      X:piege trap_rune)        OK(81pv)                  OK(81pv)                  18%   98%    OK(62pv)                  OK(92pv)
-elfe/elfe_noir/rodeur/rodeur_traqueur         62  20  6   X:meadow_wolf t19))       X:meadow_wolf t29))       OK(81pv)                  OK(81pv)                  0%    100%   OK(62pv)                  OK(92pv)
-elfe/elfe_noir/rodeur/rodeur_charmeur         62  20  6   X:meadow_wolf t19))       X:meadow_wolf t29))       OK(81pv)                  OK(81pv)                  0%    95%    OK(62pv)                  OK(92pv)
-elfe/elfe_noir/clerc/clerc_aube               73  14  6   X:meadow_wolf t30))       X:meadow_wolf t38))       OK(92pv)                  OK(92pv)                  98%   100%   OK(96pv)                  OK(110pv)
-elfe/elfe_noir/clerc/clerc_inquisiteur        68  14  6   X:meadow_wolf t28))       X:meadow_wolf t36))       OK(87pv)                  OK(87pv)                  18%   100%   OK(68pv)                  OK(98pv)
-elfe/elfe_noir/clerc/clerc_tombes             68  14  6   X:meadow_wolf t28))       X:meadow_wolf t36))       OK(87pv)                  OK(87pv)                  40%   100%   OK(91pv)                  OK(105pv)
-elfe/elfe_noir/occultiste/occultiste_abysse   62  21  4   X:meadow_wolf t24))       X:meadow_wolf t36))       OK(81pv)                  OK(81pv)                  80%   100%   OK(62pv)                  OK(92pv)
-elfe/elfe_noir/occultiste/occultiste_sang     67  21  4   X:meadow_wolf t26))       X:meadow_wolf t38))       OK(86pv)                  OK(86pv)                  95%   100%   OK(90pv)                  OK(104pv)
-elfe/elfe_noir/occultiste/occultiste_astres   62  21  4   X:meadow_wolf t24))       X:meadow_wolf t36))       OK(81pv)                  OK(81pv)                  83%   100%   OK(62pv)                  OK(92pv)
-orc/orc_steppes/magicien/magicien_feu         64  19  3   X:meadow_wolf t24))       X:meadow_wolf t20))       X:king_alderic t88))      X:king_alderic t88))      53%   38%    OK(76pv)                  OK(88pv)
-orc/orc_steppes/magicien/magicien_tenebres    64  19  3   X:meadow_wolf t24))       X:meadow_wolf t20))       OK(83pv)                  OK(83pv)                  88%   85%    OK(87pv)                  OK(101pv)
-orc/orc_steppes/magicien/magicien_foudre      64  19  4   X:meadow_wolf t24))       X:meadow_wolf t20))       OK(83pv)                  OK(83pv)                  50%   23%    OK(64pv)                  OK(94pv)
-orc/orc_steppes/magicien/magicien_givre       69  19  3   X:meadow_wolf t26))       X:meadow_wolf t22))       X:king_alderic t90))      X:king_alderic t90))      85%   95%    OK(90pv)                  OK(88pv)
-orc/orc_steppes/guerrier/guerrier_rempart     99  20  6   X:meadow_wolf t38))       X:meadow_wolf t36))       X:king_alderic t120))     X:king_alderic t120))     100%  100%   OK(104pv)                 OK(126pv)
-orc/orc_steppes/guerrier/guerrier_berserker   89  24  6   X:meadow_wolf t34))       X:meadow_wolf t34))       X:king_alderic t116))     X:king_alderic t116))     100%  100%   OK(89pv)                  OK(124pv)
-orc/orc_steppes/guerrier/guerrier_duelliste   89  22  7   X:meadow_wolf t40))       X:meadow_wolf t40))       OK(108pv)                 OK(108pv)                 100%  100%   OK(89pv)                  OK(119pv)
-orc/orc_steppes/rodeur/rodeur_ombre           72  20  6   X:meadow_wolf t21))       X:meadow_wolf t19))       OK(91pv)                  OK(91pv)                  0%    55%    OK(72pv)                  OK(102pv)
-orc/orc_steppes/rodeur/rodeur_traqueur        72  18  5   X:meadow_wolf t21))       X:meadow_wolf t17))       OK(91pv)                  OK(91pv)                  23%   18%    OK(72pv)                  OK(102pv)
-orc/orc_steppes/rodeur/rodeur_charmeur        72  18  5   X:meadow_wolf t21))       X:meadow_wolf t17))       OK(91pv)                  OK(91pv)                  8%    15%    OK(72pv)                  OK(102pv)
-orc/orc_steppes/clerc/clerc_aube              83  14  5   X:meadow_wolf t34))       X:meadow_wolf t24))       OK(102pv)                 OK(102pv)                 98%   100%   OK(106pv)                 OK(120pv)
-orc/orc_steppes/clerc/clerc_inquisiteur       78  14  5   X:meadow_wolf t32))       X:meadow_wolf t22))       OK(97pv)                  OK(97pv)                  15%   45%    OK(78pv)                  OK(108pv)
-orc/orc_steppes/clerc/clerc_tombes            78  14  5   X:meadow_wolf t32))       X:meadow_wolf t22))       OK(97pv)                  OK(97pv)                  20%   88%    OK(101pv)                 OK(115pv)
-orc/orc_steppes/occultiste/occultiste_abysse  72  17  3   X:meadow_wolf t26))       X:meadow_wolf t20))       X:king_alderic t92))      X:king_alderic t92))      23%   38%    OK(84pv)                  OK(90pv)
-orc/orc_steppes/occultiste/occultiste_sang    77  17  3   X:meadow_wolf t28))       X:meadow_wolf t22))       X:king_alderic t92))      X:king_alderic t92))      68%   75%    OK(100pv)                 OK(114pv)
-orc/orc_steppes/occultiste/occultiste_astres  72  17  3   X:meadow_wolf t26))       X:meadow_wolf t20))       OK(91pv)                  OK(91pv)                  25%   35%    OK(72pv)                  OK(102pv)
-orc/orc_fer/magicien/magicien_feu             69  19  3   X:meadow_wolf t26))       X:meadow_wolf t22))       X:meadow_wolf t66))       X:meadow_wolf t86))       28%   80%    OK(82pv)                  OK(87pv)
-orc/orc_fer/magicien/magicien_tenebres        69  19  3   X:meadow_wolf t26))       X:meadow_wolf t22))       X:meadow_wolf t66))       X:meadow_wolf t86))       78%   100%   OK(84pv)                  OK(106pv)
-orc/orc_fer/magicien/magicien_foudre          69  19  3   X:meadow_wolf t26))       X:meadow_wolf t22))       OK(88pv)                  OK(88pv)                  33%   60%    OK(69pv)                  OK(99pv)
-orc/orc_fer/magicien/magicien_givre           74  19  3   X:meadow_wolf t26))       X:meadow_wolf t22))       X:meadow_wolf t70))       X:meadow_wolf t90))       88%   100%   OK(89pv)                  OK(88pv)
-orc/orc_fer/guerrier/guerrier_rempart         104 18  6   X:meadow_wolf t40))       X:meadow_wolf t34))       X:meadow_wolf t134))      X:meadow_wolf t164))      100%  100%   OK(109pv)                 OK(132pv)
-orc/orc_fer/guerrier/guerrier_berserker       94  22  6   X:meadow_wolf t36))       X:meadow_wolf t34))       X:meadow_wolf t124))      X:meadow_wolf t154))      100%  100%   OK(103pv)                 OK(102pv)
-orc/orc_fer/guerrier/guerrier_duelliste       94  20  6   X:meadow_wolf t36))       X:meadow_wolf t34))       OK(113pv)                 OK(113pv)                 95%   100%   OK(94pv)                  OK(124pv)
-orc/orc_fer/rodeur/rodeur_ombre               77  18  5   X:meadow_wolf t21))       X:meadow_wolf t17))       OK(96pv)                  OK(96pv)                  28%   35%    OK(77pv)                  OK(107pv)
-orc/orc_fer/rodeur/rodeur_traqueur            77  16  5   X:meadow_wolf t32))       X:meadow_wolf t26))       OK(96pv)                  OK(96pv)                  30%   43%    OK(77pv)                  OK(107pv)
-orc/orc_fer/rodeur/rodeur_charmeur            77  16  5   X:meadow_wolf t32))       X:meadow_wolf t26))       OK(96pv)                  OK(96pv)                  5%    15%    OK(77pv)                  OK(107pv)
-orc/orc_fer/clerc/clerc_aube                  88  14  5   X:meadow_wolf t34))       X:meadow_wolf t26))       X:king_alderic t116))     X:king_alderic t116))     95%   100%   OK(111pv)                 OK(125pv)
-orc/orc_fer/clerc/clerc_inquisiteur           83  14  5   X:meadow_wolf t34))       X:meadow_wolf t24))       X:king_alderic t114))     X:king_alderic t114))     5%    90%    OK(93pv)                  OK(103pv)
-orc/orc_fer/clerc/clerc_tombes                83  14  5   X:meadow_wolf t34))       X:meadow_wolf t24))       X:king_alderic t114))     X:king_alderic t114))     15%   100%   OK(88pv)                  OK(112pv)
-orc/orc_fer/occultiste/occultiste_abysse      77  19  3   X:meadow_wolf t28))       X:meadow_wolf t24))       X:meadow_wolf t72))       X:meadow_wolf t92))       43%   88%    OK(90pv)                  OK(95pv)
-orc/orc_fer/occultiste/occultiste_sang        82  19  3   X:meadow_wolf t28))       X:meadow_wolf t24))       X:meadow_wolf t76))       X:meadow_wolf t96))       90%   100%   OK(105pv)                 OK(119pv)
-orc/orc_fer/occultiste/occultiste_astres      77  19  3   X:meadow_wolf t28))       X:meadow_wolf t24))       X:meadow_wolf t72))       X:meadow_wolf t92))       33%   98%    OK(90pv)                  OK(101pv)
-orc/orc_cendres/magicien/magicien_feu         64  19  3   X:meadow_wolf t24))       X:meadow_wolf t20))       X:meadow_wolf t64))       X:meadow_wolf t84))       28%   80%    OK(77pv)                  OK(94pv)
-orc/orc_cendres/magicien/magicien_tenebres    64  19  3   X:meadow_wolf t24))       X:meadow_wolf t20))       X:meadow_wolf t64))       X:meadow_wolf t84))       68%   100%   OK(79pv)                  OK(101pv)
-orc/orc_cendres/magicien/magicien_foudre      64  19  3   X:meadow_wolf t24))       X:meadow_wolf t20))       OK(83pv)                  OK(83pv)                  48%   38%    OK(64pv)                  OK(94pv)
-orc/orc_cendres/magicien/magicien_givre       69  19  3   X:meadow_wolf t26))       X:meadow_wolf t22))       X:meadow_wolf t66))       X:meadow_wolf t86))       85%   100%   OK(84pv)                  OK(88pv)
-orc/orc_cendres/guerrier/guerrier_rempart     99  22  6   X:meadow_wolf t38))       X:meadow_wolf t36))       X:meadow_wolf t130))      X:meadow_wolf t160))      100%  100%   OK(99pv)                  OK(126pv)
-orc/orc_cendres/guerrier/guerrier_berserker   89  24  6   X:meadow_wolf t34))       X:meadow_wolf t34))       X:meadow_wolf t120))      X:meadow_wolf t150))      100%  100%   OK(103pv)                 OK(102pv)
-orc/orc_cendres/guerrier/guerrier_duelliste   89  22  6   X:meadow_wolf t34))       X:meadow_wolf t34))       OK(108pv)                 OK(108pv)                 100%  100%   OK(89pv)                  OK(119pv)
-orc/orc_cendres/rodeur/rodeur_ombre           72  18  5   X:meadow_wolf t21))       X:meadow_wolf t17))       OK(91pv)                  OK(91pv)                  55%   13%    OK(72pv)                  OK(102pv)
-orc/orc_cendres/rodeur/rodeur_traqueur        72  16  5   X:meadow_wolf t30))       X:meadow_wolf t24))       OK(91pv)                  OK(91pv)                  30%   20%    OK(72pv)                  OK(102pv)
-orc/orc_cendres/rodeur/rodeur_charmeur        72  16  5   X:meadow_wolf t30))       X:meadow_wolf t24))       OK(91pv)                  OK(91pv)                  18%   5%     OK(72pv)                  OK(102pv)
-orc/orc_cendres/clerc/clerc_aube              83  16  5   X:meadow_wolf t34))       X:meadow_wolf t28))       X:king_alderic t114))     X:king_alderic t118))     100%  100%   OK(106pv)                 OK(120pv)
-orc/orc_cendres/clerc/clerc_inquisiteur       78  14  5   X:meadow_wolf t32))       X:meadow_wolf t22))       X:king_alderic t112))     X:king_alderic t112))     3%    93%    OK(88pv)                  OK(98pv)
-orc/orc_cendres/clerc/clerc_tombes            78  16  5   X:meadow_wolf t32))       X:meadow_wolf t26))       X:king_alderic t112))     X:king_alderic t116))     80%   100%   OK(83pv)                  OK(115pv)
-orc/orc_cendres/occultiste/occultiste_abysse  72  17  3   X:meadow_wolf t26))       X:meadow_wolf t20))       X:meadow_wolf t68))       X:meadow_wolf t88))       20%   68%    OK(85pv)                  OK(84pv)
-orc/orc_cendres/occultiste/occultiste_sang    77  17  3   X:meadow_wolf t28))       X:meadow_wolf t22))       X:meadow_wolf t72))       X:meadow_wolf t92))       57%   100%   OK(100pv)                 OK(114pv)
-orc/orc_cendres/occultiste/occultiste_astres  72  17  3   X:meadow_wolf t26))       X:meadow_wolf t20))       X:meadow_wolf t68))       X:meadow_wolf t88))       8%    65%    OK(79pv)                  OK(96pv)
-squelette/squelette_chevalier/magicien/magicie64  21  3   X:meadow_wolf t24))       X:meadow_wolf t22))       X:meadow_wolf t64))       X:meadow_wolf t84))       78%   95%    OK(58pv)                  OK(94pv)
-squelette/squelette_chevalier/magicien/magicie64  21  3   X:meadow_wolf t24))       X:meadow_wolf t22))       X:king_alderic t88))      X:king_alderic t92))      93%   100%   OK(87pv)                  OK(101pv)
-squelette/squelette_chevalier/magicien/magicie64  21  3   X:meadow_wolf t24))       X:meadow_wolf t22))       OK(83pv)                  OK(83pv)                  70%   70%    OK(64pv)                  OK(94pv)
-squelette/squelette_chevalier/magicien/magicie69  21  3   X:meadow_wolf t26))       X:meadow_wolf t24))       X:meadow_wolf t66))       X:meadow_wolf t86))       100%  100%   OK(84pv)                  OK(88pv)
-squelette/squelette_chevalier/guerrier/guerrie99  18  6   X:meadow_wolf t38))       X:meadow_wolf t32))       X:meadow_wolf t130))      X:meadow_wolf t160))      100%  100%   OK(99pv)                  OK(127pv)
-squelette/squelette_chevalier/guerrier/guerrie89  20  6   X:meadow_wolf t34))       X:meadow_wolf t34))       X:meadow_wolf t120))      X:meadow_wolf t150))      98%   100%   OK(96pv)                  OK(101pv)
-squelette/squelette_chevalier/guerrier/guerrie89  18  6   X:meadow_wolf t34))       X:meadow_wolf t30))       OK(108pv)                 OK(108pv)                 83%   98%    OK(89pv)                  OK(119pv)
-squelette/squelette_chevalier/rodeur/rodeur_om72  18  5   X:meadow_wolf t21))       X:meadow_wolf t17))       OK(91pv)                  OK(91pv)                  33%   18%    OK(72pv)                  OK(102pv)
-squelette/squelette_chevalier/rodeur/rodeur_tr72  16  5   X:meadow_wolf t30))       X:meadow_wolf t24))       OK(91pv)                  OK(91pv)                  38%   25%    OK(72pv)                  OK(102pv)
-squelette/squelette_chevalier/rodeur/rodeur_ch72  16  5   X:meadow_wolf t30))       X:meadow_wolf t24))       OK(91pv)                  OK(91pv)                  18%   5%     OK(72pv)                  OK(102pv)
-squelette/squelette_chevalier/clerc/clerc_aube83  16  5   X:meadow_wolf t34))       X:meadow_wolf t28))       X:king_alderic t114))     X:king_alderic t118))     100%  100%   OK(106pv)                 OK(120pv)
-squelette/squelette_chevalier/clerc/clerc_inqu78  16  5   X:meadow_wolf t32))       X:meadow_wolf t26))       X:king_alderic t112))     X:king_alderic t112))     28%   100%   OK(93pv)                  OK(98pv)
-squelette/squelette_chevalier/clerc/clerc_tomb78  16  5   X:meadow_wolf t32))       X:meadow_wolf t26))       X:king_alderic t112))     X:king_alderic t116))     83%   100%   OK(83pv)                  OK(115pv)
-squelette/squelette_chevalier/occultiste/occul72  17  3   X:meadow_wolf t26))       X:meadow_wolf t20))       X:meadow_wolf t68))       X:meadow_wolf t88))       15%   85%    OK(85pv)                  OK(96pv)
-squelette/squelette_chevalier/occultiste/occul77  17  3   X:meadow_wolf t28))       X:meadow_wolf t22))       X:meadow_wolf t72))       X:meadow_wolf t92))       57%   100%   OK(100pv)                 OK(114pv)
-squelette/squelette_chevalier/occultiste/occul72  15  3   X:meadow_wolf t26))       X:meadow_wolf t16))       X:king_alderic t92))      X:king_alderic t92))      0%    57%    OK(78pv)                  OK(84pv)
-squelette/squelette_erudit/magicien/magicien_f59  25  3   X:meadow_wolf t24))       X:meadow_wolf t20))       X:king_alderic t86))      X:king_alderic t86))      93%   98%    OK(53pv)                  OK(83pv)
-squelette/squelette_erudit/magicien/magicien_t59  23  3   X:meadow_wolf t24))       X:meadow_wolf t20))       X:king_alderic t86))      X:king_alderic t86))      100%  95%    OK(80pv)                  OK(96pv)
-squelette/squelette_erudit/magicien/magicien_f59  23  3   X:meadow_wolf t24))       X:meadow_wolf t20))       OK(78pv)                  OK(78pv)                  80%   80%    OK(59pv)                  OK(89pv)
-squelette/squelette_erudit/magicien/magicien_g64  25  3   X:meadow_wolf t24))       X:meadow_wolf t22))       X:king_alderic t88))      X:king_alderic t88))      100%  100%   OK(86pv)                  OK(83pv)
-squelette/squelette_erudit/guerrier/guerrier_r94  14  6   X:meadow_wolf t36))       X:meadow_wolf t26))       X:king_alderic t118))     X:king_alderic t118))     63%   100%   OK(99pv)                  OK(123pv)
-squelette/squelette_erudit/guerrier/guerrier_b84  18  6   X:meadow_wolf t34))       X:meadow_wolf t28))       X:king_alderic t114))     X:king_alderic t114))     88%   100%   OK(104pv)                 OK(114pv)
-squelette/squelette_erudit/guerrier/guerrier_d84  16  6   X:meadow_wolf t34))       X:meadow_wolf t28))       OK(103pv)                 OK(103pv)                 55%   93%    OK(84pv)                  OK(114pv)
-squelette/squelette_erudit/rodeur/rodeur_ombre67  18  5   X:meadow_wolf t19))       X:meadow_wolf t17))       OK(86pv)                  OK(86pv)                  33%   30%    OK(67pv)                  OK(97pv)
-squelette/squelette_erudit/rodeur/rodeur_traqu67  16  5   X:meadow_wolf t28))       X:meadow_wolf t24))       OK(86pv)                  OK(86pv)                  45%   30%    OK(67pv)                  OK(97pv)
-squelette/squelette_erudit/rodeur/rodeur_charm67  16  5   X:meadow_wolf t28))       X:meadow_wolf t24))       OK(86pv)                  OK(86pv)                  18%   10%    OK(67pv)                  OK(97pv)
-squelette/squelette_erudit/clerc/clerc_aube   78  18  5   X:meadow_wolf t32))       X:meadow_wolf t26))       OK(97pv)                  OK(108pv)                 100%  100%   OK(101pv)                 OK(115pv)
-squelette/squelette_erudit/clerc/clerc_inquisi73  18  5   X:meadow_wolf t30))       X:meadow_wolf t24))       OK(92pv)                  OK(92pv)                  90%   100%   OK(73pv)                  OK(103pv)
-squelette/squelette_erudit/clerc/clerc_tombes 73  18  5   X:meadow_wolf t30))       X:meadow_wolf t24))       OK(92pv)                  OK(103pv)                 100%  100%   OK(96pv)                  OK(110pv)
-squelette/squelette_erudit/occultiste/occultis67  17  3   X:meadow_wolf t26))       X:meadow_wolf t18))       X:king_alderic t90))      X:king_alderic t90))      13%   78%    OK(79pv)                  OK(85pv)
-squelette/squelette_erudit/occultiste/occultis72  17  3   X:meadow_wolf t26))       X:meadow_wolf t20))       X:king_alderic t92))      X:king_alderic t92))      65%   100%   OK(95pv)                  OK(109pv)
-squelette/squelette_erudit/occultiste/occultis67  15  3   X:meadow_wolf t26))       X:meadow_wolf t14))       X:king_alderic t90))      X:king_alderic t90))      3%    40%    OK(73pv)                  OK(79pv)
-squelette/squelette_spectre/magicien/magicien_59  23  4   X:meadow_wolf t24))       X:meadow_wolf t20))       OK(78pv)                  OK(78pv)                  93%   53%    OK(59pv)                  OK(89pv)
-squelette/squelette_spectre/magicien/magicien_59  21  4   X:meadow_wolf t24))       X:meadow_wolf t20))       OK(78pv)                  OK(78pv)                  98%   55%    OK(82pv)                  OK(96pv)
-squelette/squelette_spectre/magicien/magicien_59  21  4   X:meadow_wolf t24))       X:meadow_wolf t20))       OK(78pv)                  OK(78pv)                  80%   38%    OK(59pv)                  OK(89pv)
-squelette/squelette_spectre/magicien/magicien_64  23  4   X:meadow_wolf t24))       X:meadow_wolf t22))       OK(83pv)                  OK(83pv)                  100%  75%    OK(87pv)                  OK(101pv)
-squelette/squelette_spectre/guerrier/guerrier_94  14  7   X:meadow_wolf t42))       X:meadow_wolf t34))       OK(113pv)                 OK(113pv)                 100%  88%    OK(117pv)                 OK(131pv)
-squelette/squelette_spectre/guerrier/guerrier_84  18  7   X:meadow_wolf t38))       X:meadow_wolf t34))       OK(103pv)                 OK(103pv)                 100%  85%    OK(84pv)                  OK(114pv)
-squelette/squelette_spectre/guerrier/guerrier_84  16  7   X:meadow_wolf t38))       X:meadow_wolf t34))       OK(103pv)                 OK(103pv)                 93%   75%    OK(84pv)                  OK(114pv)
-squelette/squelette_spectre/rodeur/rodeur_ombr67  20  6   X:meadow_wolf t19))       X:meadow_wolf t19))       OK(86pv)                  OK(86pv)                  3%    53%    OK(67pv)                  OK(97pv)
-squelette/squelette_spectre/rodeur/rodeur_traq67  20  6   X:meadow_wolf t19))       X:meadow_wolf t19))       OK(86pv)                  OK(86pv)                  3%    50%    OK(67pv)                  OK(97pv)
-squelette/squelette_spectre/rodeur/rodeur_char67  18  5   X:meadow_wolf t19))       X:meadow_wolf t17))       OK(86pv)                  OK(86pv)                  15%   10%    OK(67pv)                  OK(97pv)
-squelette/squelette_spectre/clerc/clerc_aube  78  16  6   X:meadow_wolf t32))       X:meadow_wolf t26))       OK(97pv)                  OK(97pv)                  100%  75%    OK(101pv)                 OK(115pv)
-squelette/squelette_spectre/clerc/clerc_inquis73  16  6   X:meadow_wolf t30))       X:meadow_wolf t24))       OK(92pv)                  OK(92pv)                  80%   43%    OK(73pv)                  OK(103pv)
-squelette/squelette_spectre/clerc/clerc_tombes73  16  6   X:meadow_wolf t30))       X:meadow_wolf t24))       OK(92pv)                  OK(92pv)                  100%  38%    OK(96pv)                  OK(110pv)
-squelette/squelette_spectre/occultiste/occulti67  17  4   X:meadow_wolf t26))       X:meadow_wolf t18))       OK(86pv)                  OK(86pv)                  20%   3%     OK(67pv)                  OK(97pv)
-squelette/squelette_spectre/occultiste/occulti72  17  4   X:meadow_wolf t26))       X:meadow_wolf t20))       OK(91pv)                  OK(91pv)                  83%   23%    OK(95pv)                  OK(109pv)
-squelette/squelette_spectre/occultiste/occulti67  15  4   X:meadow_wolf t26))       X:meadow_wolf t14))       OK(86pv)                  OK(86pv)                  8%    0%     OK(67pv)                  OK(97pv)
-nain/nain_profondeurs/magicien/magicien_feu   69  19  3   X:meadow_wolf t26))       X:meadow_wolf t36))       X:king_alderic t90))      X:king_alderic t90))      33%   100%   OK(81pv)                  OK(93pv)
-nain/nain_profondeurs/magicien/magicien_tenebr69  19  3   X:meadow_wolf t26))       X:meadow_wolf t36))       X:king_alderic t90))      X:king_alderic t94))      90%   100%   OK(84pv)                  OK(106pv)
-nain/nain_profondeurs/magicien/magicien_foudre69  19  3   X:meadow_wolf t26))       X:meadow_wolf t36))       OK(88pv)                  OK(88pv)                  28%   100%   OK(69pv)                  OK(99pv)
-nain/nain_profondeurs/magicien/magicien_givre 69  19  3   X:meadow_wolf t26))       X:meadow_wolf t36))       X:king_alderic t90))      X:king_alderic t94))      90%   100%   OK(90pv)                  OK(88pv)
-nain/nain_profondeurs/guerrier/guerrier_rempar99  18  6   X:meadow_wolf t38))       X:meadow_wolf t50))       X:meadow_wolf t130))      X:meadow_wolf t220))      98%   100%   OK(99pv)                  OK(127pv)
-nain/nain_profondeurs/guerrier/guerrier_berser94  20  6   X:meadow_wolf t36))       X:meadow_wolf t52))       X:meadow_wolf t124))      X:meadow_wolf t214))      100%  100%   OK(101pv)                 OK(106pv)
-nain/nain_profondeurs/guerrier/guerrier_duelli94  18  6   X:meadow_wolf t36))       X:meadow_wolf t48))       OK(113pv)                 OK(113pv)                 83%   100%   OK(94pv)                  OK(124pv)
-nain/nain_profondeurs/rodeur/rodeur_ombre     77  16  5   X:meadow_wolf t32))       X:meadow_wolf t44))       OK(96pv)                  OK(96pv)                  70%   100%   OK(77pv)                  OK(107pv)
-nain/nain_profondeurs/rodeur/rodeur_traqueur  77  16  5   X:meadow_wolf t32))       X:meadow_wolf t44))       OK(96pv)                  OK(96pv)                  35%   100%   OK(77pv)                  OK(107pv)
-nain/nain_profondeurs/rodeur/rodeur_charmeur  77  14  4   X:meadow_wolf t28))       X:meadow_wolf t32))       OK(96pv)                  OK(96pv)                  3%    90%    OK(77pv)                  OK(107pv)
-nain/nain_profondeurs/clerc/clerc_aube        83  18  5   X:meadow_wolf t34))       X:meadow_wolf t44))       OK(102pv)                 OK(113pv)                 100%  100%   OK(106pv)                 OK(120pv)
-nain/nain_profondeurs/clerc/clerc_inquisiteur 83  16  5   X:meadow_wolf t34))       X:meadow_wolf t44))       X:king_alderic t114))     X:king_alderic t114))     28%   100%   OK(98pv)                  OK(103pv)
-nain/nain_profondeurs/clerc/clerc_tombes      83  18  5   X:meadow_wolf t34))       X:meadow_wolf t44))       OK(102pv)                 OK(113pv)                 100%  100%   OK(106pv)                 OK(120pv)
-nain/nain_profondeurs/occultiste/occultiste_ab77  19  3   X:meadow_wolf t28))       X:meadow_wolf t38))       X:meadow_wolf t72))       X:meadow_wolf t132))      45%   100%   OK(90pv)                  OK(107pv)
-nain/nain_profondeurs/occultiste/occultiste_sa77  19  3   X:meadow_wolf t28))       X:meadow_wolf t38))       X:meadow_wolf t72))       X:meadow_wolf t132))      93%   100%   OK(100pv)                 OK(114pv)
-nain/nain_profondeurs/occultiste/occultiste_as77  19  3   X:meadow_wolf t28))       X:meadow_wolf t38))       X:king_alderic t92))      X:king_alderic t92))      35%   100%   OK(89pv)                  OK(95pv)
-nain/nain_forges/magicien/magicien_feu        64  21  3   X:meadow_wolf t24))       X:meadow_wolf t36))       X:meadow_wolf t64))       X:meadow_wolf t124))      75%   100%   OK(58pv)                  OK(94pv)
-nain/nain_forges/magicien/magicien_tenebres   64  19  3   X:meadow_wolf t24))       X:meadow_wolf t34))       X:meadow_wolf t64))       X:meadow_wolf t124))      80%   98%    OK(79pv)                  OK(101pv)
-nain/nain_forges/magicien/magicien_foudre     64  19  3   X:meadow_wolf t24))       X:meadow_wolf t34))       OK(83pv)                  OK(83pv)                  28%   100%   OK(64pv)                  OK(94pv)
-nain/nain_forges/magicien/magicien_givre      64  21  3   X:meadow_wolf t24))       X:meadow_wolf t36))       X:meadow_wolf t64))       X:meadow_wolf t124))      98%   100%   OK(79pv)                  OK(83pv)
-nain/nain_forges/guerrier/guerrier_rempart    94  20  6   X:meadow_wolf t36))       X:meadow_wolf t52))       X:meadow_wolf t124))      X:meadow_wolf t214))      100%  100%   OK(94pv)                  OK(121pv)
-nain/nain_forges/guerrier/guerrier_berserker  89  22  6   X:meadow_wolf t34))       X:meadow_wolf t50))       X:meadow_wolf t120))      X:meadow_wolf t210))      100%  100%   OK(98pv)                  OK(97pv)
-nain/nain_forges/guerrier/guerrier_duelliste  89  20  6   X:meadow_wolf t34))       X:meadow_wolf t50))       OK(108pv)                 OK(108pv)                 90%   100%   OK(89pv)                  OK(119pv)
-nain/nain_forges/rodeur/rodeur_ombre          72  16  5   X:meadow_wolf t30))       X:meadow_wolf t42))       OK(91pv)                  OK(91pv)                  63%   100%   OK(72pv)                  OK(102pv)
-nain/nain_forges/rodeur/rodeur_traqueur       72  16  5   X:meadow_wolf t30))       X:meadow_wolf t42))       OK(91pv)                  OK(91pv)                  15%   100%   OK(72pv)                  OK(102pv)
-nain/nain_forges/rodeur/rodeur_charmeur       72  14  4   X:meadow_wolf t26))       X:meadow_wolf t30))       OK(91pv)                  OK(91pv)                  0%    95%    OK(72pv)                  OK(102pv)
-nain/nain_forges/clerc/clerc_aube             78  16  5   X:meadow_wolf t32))       X:meadow_wolf t44))       X:king_alderic t112))     X:king_alderic t116))     100%  100%   OK(101pv)                 OK(115pv)
-nain/nain_forges/clerc/clerc_inquisiteur      78  14  5   X:meadow_wolf t32))       X:meadow_wolf t40))       X:king_alderic t112))     X:king_alderic t112))     0%    100%   OK(88pv)                  OK(98pv)
-nain/nain_forges/clerc/clerc_tombes           78  16  5   X:meadow_wolf t32))       X:meadow_wolf t44))       X:king_alderic t112))     X:king_alderic t116))     78%   100%   OK(83pv)                  OK(115pv)
-nain/nain_forges/occultiste/occultiste_abysse 72  21  3   X:meadow_wolf t26))       X:meadow_wolf t38))       X:meadow_wolf t68))       X:meadow_wolf t128))      68%   100%   OK(69pv)                  OK(97pv)
-nain/nain_forges/occultiste/occultiste_sang   72  21  3   X:meadow_wolf t26))       X:meadow_wolf t38))       X:meadow_wolf t68))       X:meadow_wolf t128))      100%  100%   OK(95pv)                  OK(109pv)
-nain/nain_forges/occultiste/occultiste_astres 72  19  3   X:meadow_wolf t26))       X:meadow_wolf t36))       X:meadow_wolf t68))       X:meadow_wolf t128))      28%   100%   OK(85pv)                  OK(96pv)
+humain/humain_imperial/magicien/magicien_feu  59  21  3   X:meadow_wolf t38))       X:meadow_wolf t54))       OK(92pv)                  OK(106pv)                 98%   100%   OK(92pv)                  OK(106pv)
+humain/humain_imperial/magicien/magicien_teneb59  21  3   X:meadow_wolf t38))       X:meadow_wolf t54))       OK(92pv)                  OK(106pv)                 100%  100%   OK(92pv)                  OK(106pv)
+humain/humain_imperial/magicien/magicien_foudr59  21  3   X:meadow_wolf t38))       X:meadow_wolf t54))       OK(92pv)                  OK(106pv)                 100%  100%   OK(92pv)                  OK(106pv)
+humain/humain_imperial/magicien/magicien_givre59  21  3   X:meadow_wolf t38))       X:meadow_wolf t54))       OK(92pv)                  OK(106pv)                 100%  100%   OK(92pv)                  OK(106pv)
+humain/humain_imperial/guerrier/guerrier_rempa89  16  6   X:meadow_wolf t64))       X:meadow_wolf t90))       X:king_alderic t122))     X:king_alderic t128))     100%  100%   OK(122pv)                 OK(136pv)
+humain/humain_imperial/guerrier/guerrier_berse84  18  6   X:meadow_wolf t62))       X:meadow_wolf t88))       X:king_alderic t120))     X:king_alderic t126))     100%  100%   OK(97pv)                  OK(116pv)
+humain/humain_imperial/guerrier/guerrier_duell84  16  6   X:meadow_wolf t62))       X:meadow_wolf t88))       OK(117pv)                 OK(131pv)                 100%  100%   OK(117pv)                 OK(131pv)
+humain/humain_imperial/rodeur/rodeur_ombre    67  18  5   X:meadow_wolf t29))       X:meadow_wolf t41))       OK(100pv)                 OK(114pv)                 98%   100%   OK(100pv)                 OK(114pv)
+humain/humain_imperial/rodeur/rodeur_traqueur 67  18  5   X:meadow_wolf t29))       X:meadow_wolf t41))       OK(100pv)                 OK(114pv)                 100%  100%   OK(100pv)                 OK(114pv)
+humain/humain_imperial/rodeur/rodeur_charmeur 67  16  5   X:meadow_wolf t46))       X:meadow_wolf t66))       OK(100pv)                 OK(114pv)                 100%  100%   OK(100pv)                 OK(114pv)
+humain/humain_imperial/clerc/clerc_aube       73  16  5   X:meadow_wolf t48))       X:meadow_wolf t68))       OK(106pv)                 OK(120pv)                 100%  100%   OK(106pv)                 OK(120pv)
+humain/humain_imperial/clerc/clerc_inquisiteur73  14  5   X:meadow_wolf t48))       X:meadow_wolf t64))       OK(106pv)                 OK(120pv)                 100%  100%   OK(106pv)                 OK(120pv)
+humain/humain_imperial/clerc/clerc_tombes     73  16  5   X:meadow_wolf t48))       X:meadow_wolf t68))       OK(106pv)                 OK(120pv)                 100%  100%   OK(106pv)                 OK(120pv)
+humain/humain_imperial/occultiste/occultiste_a67  23  3   X:meadow_wolf t40))       X:meadow_wolf t58))       X:king_alderic t94))      X:king_alderic t98))      100%  100%   OK(76pv)                  OK(96pv)
+humain/humain_imperial/occultiste/occultiste_s67  23  3   X:meadow_wolf t40))       X:meadow_wolf t58))       X:king_alderic t94))      X:king_alderic t98))      100%  100%   OK(100pv)                 OK(114pv)
+humain/humain_imperial/occultiste/occultiste_a67  21  3   X:meadow_wolf t40))       X:meadow_wolf t56))       OK(100pv)                 OK(114pv)                 100%  100%   OK(100pv)                 OK(114pv)
+humain/humain_nordique/magicien/magicien_feu  59  21  3   X:meadow_wolf t38))       X:meadow_wolf t54))       OK(92pv)                  OK(106pv)                 100%  100%   OK(92pv)                  OK(106pv)
+humain/humain_nordique/magicien/magicien_teneb59  19  3   X:meadow_wolf t38))       X:meadow_wolf t54))       OK(92pv)                  OK(106pv)                 98%   100%   OK(92pv)                  OK(106pv)
+humain/humain_nordique/magicien/magicien_foudr59  19  3   X:meadow_wolf t38))       X:meadow_wolf t54))       OK(92pv)                  OK(106pv)                 100%  100%   OK(92pv)                  OK(106pv)
+humain/humain_nordique/magicien/magicien_givre64  21  3   X:meadow_wolf t40))       X:meadow_wolf t54))       OK(97pv)                  OK(111pv)                 100%  100%   OK(97pv)                  OK(111pv)
+humain/humain_nordique/guerrier/guerrier_rempa94  18  6   X:meadow_wolf t66))       X:meadow_wolf t92))       X:king_alderic t124))     X:king_alderic t130))     100%  100%   OK(127pv)                 OK(141pv)
+humain/humain_nordique/guerrier/guerrier_berse84  20  6   X:meadow_wolf t62))       X:meadow_wolf t88))       X:king_alderic t120))     X:king_alderic t126))     100%  100%   OK(97pv)                  OK(116pv)
+humain/humain_nordique/guerrier/guerrier_duell84  18  6   X:meadow_wolf t62))       X:meadow_wolf t88))       OK(117pv)                 OK(131pv)                 100%  100%   OK(117pv)                 OK(131pv)
+humain/humain_nordique/rodeur/rodeur_ombre    67  18  5   X:meadow_wolf t29))       X:meadow_wolf t41))       OK(100pv)                 OK(114pv)                 100%  100%   OK(100pv)                 OK(114pv)
+humain/humain_nordique/rodeur/rodeur_traqueur 67  18  5   X:meadow_wolf t29))       X:meadow_wolf t41))       OK(100pv)                 OK(114pv)                 100%  100%   OK(100pv)                 OK(114pv)
+humain/humain_nordique/rodeur/rodeur_charmeur 67  16  5   X:meadow_wolf t46))       X:meadow_wolf t66))       OK(100pv)                 OK(114pv)                 93%   100%   OK(100pv)                 OK(114pv)
+humain/humain_nordique/clerc/clerc_aube       78  16  5   X:meadow_wolf t50))       X:meadow_wolf t70))       OK(111pv)                 OK(125pv)                 100%  100%   OK(111pv)                 OK(125pv)
+humain/humain_nordique/clerc/clerc_inquisiteur73  14  5   X:meadow_wolf t48))       X:meadow_wolf t64))       OK(106pv)                 OK(120pv)                 95%   100%   OK(106pv)                 OK(120pv)
+humain/humain_nordique/clerc/clerc_tombes     73  16  5   X:meadow_wolf t48))       X:meadow_wolf t68))       OK(106pv)                 OK(120pv)                 100%  100%   OK(106pv)                 OK(120pv)
+humain/humain_nordique/occultiste/occultiste_a67  21  3   X:meadow_wolf t40))       X:meadow_wolf t56))       X:king_alderic t94))      X:king_alderic t98))      98%   100%   OK(100pv)                 OK(90pv)
+humain/humain_nordique/occultiste/occultiste_s72  21  3   X:meadow_wolf t42))       X:meadow_wolf t58))       X:king_alderic t96))      X:king_alderic t100))     100%  100%   OK(105pv)                 OK(119pv)
+humain/humain_nordique/occultiste/occultiste_a67  19  3   X:meadow_wolf t40))       X:meadow_wolf t56))       OK(100pv)                 OK(114pv)                 100%  100%   OK(100pv)                 OK(114pv)
+humain/humain_cotier/magicien/magicien_feu    59  21  4   X:meadow_wolf t44))       X:meadow_wolf t64))       OK(92pv)                  OK(106pv)                 93%   100%   OK(92pv)                  OK(106pv)
+humain/humain_cotier/magicien/magicien_tenebre59  19  4   X:meadow_wolf t44))       X:meadow_wolf t64))       OK(92pv)                  OK(106pv)                 100%  100%   OK(92pv)                  OK(106pv)
+humain/humain_cotier/magicien/magicien_foudre 59  19  4   X:meadow_wolf t44))       X:meadow_wolf t64))       OK(92pv)                  OK(106pv)                 95%   100%   OK(92pv)                  OK(106pv)
+humain/humain_cotier/magicien/magicien_givre  59  21  4   X:meadow_wolf t44))       X:meadow_wolf t64))       OK(92pv)                  OK(106pv)                 100%  100%   OK(92pv)                  OK(106pv)
+humain/humain_cotier/guerrier/guerrier_rempart89  16  7   X:meadow_wolf t64))       X:meadow_wolf t90))       OK(122pv)                 OK(136pv)                 100%  100%   OK(122pv)                 OK(136pv)
+humain/humain_cotier/guerrier/guerrier_berserk84  18  7   X:meadow_wolf t62))       X:meadow_wolf t88))       OK(117pv)                 OK(131pv)                 100%  100%   OK(117pv)                 OK(131pv)
+humain/humain_cotier/guerrier/guerrier_duellis84  16  7   X:meadow_wolf t62))       X:meadow_wolf t88))       OK(117pv)                 OK(131pv)                 100%  100%   OK(117pv)                 OK(131pv)
+humain/humain_cotier/rodeur/rodeur_ombre      67  20  6   X:meadow_wolf t33))       X:meadow_wolf t47))       OK(100pv)                 OK(114pv)                 0%    3%     OK(100pv)                 OK(114pv)
+humain/humain_cotier/rodeur/rodeur_traqueur   67  20  6   X:meadow_wolf t33))       X:meadow_wolf t47))       OK(100pv)                 OK(114pv)                 0%    0%     OK(100pv)                 OK(114pv)
+humain/humain_cotier/rodeur/rodeur_charmeur   67  18  5   X:meadow_wolf t29))       X:meadow_wolf t41))       OK(100pv)                 OK(114pv)                 98%   100%   OK(100pv)                 OK(114pv)
+humain/humain_cotier/clerc/clerc_aube         73  16  6   X:meadow_wolf t58))       X:meadow_wolf t84))       OK(106pv)                 OK(120pv)                 100%  100%   OK(106pv)                 OK(120pv)
+humain/humain_cotier/clerc/clerc_inquisiteur  73  14  6   X:meadow_wolf t58))       X:meadow_wolf t80))       OK(106pv)                 OK(120pv)                 100%  100%   OK(106pv)                 OK(120pv)
+humain/humain_cotier/clerc/clerc_tombes       73  16  6   X:meadow_wolf t58))       X:meadow_wolf t84))       OK(106pv)                 OK(120pv)                 100%  100%   OK(106pv)                 OK(120pv)
+humain/humain_cotier/occultiste/occultiste_aby67  21  4   X:meadow_wolf t46))       X:meadow_wolf t66))       OK(100pv)                 OK(114pv)                 100%  100%   OK(100pv)                 OK(114pv)
+humain/humain_cotier/occultiste/occultiste_san67  21  4   X:meadow_wolf t46))       X:meadow_wolf t66))       OK(100pv)                 OK(114pv)                 100%  100%   OK(100pv)                 OK(114pv)
+humain/humain_cotier/occultiste/occultiste_ast67  21  4   X:meadow_wolf t46))       X:meadow_wolf t66))       OK(100pv)                 OK(114pv)                 100%  100%   OK(100pv)                 OK(114pv)
+elfe/elfe_solaire/magicien/magicien_feu       54  23  3   X:meadow_wolf t36))       X:meadow_wolf t54))       X:king_alderic t90))      X:king_alderic t94))      100%  100%   OK(63pv)                  OK(77pv)
+elfe/elfe_solaire/magicien/magicien_tenebres  54  21  3   X:meadow_wolf t36))       X:meadow_wolf t52))       OK(87pv)                  OK(101pv)                 100%  100%   OK(87pv)                  OK(101pv)
+elfe/elfe_solaire/magicien/magicien_foudre    54  21  4   X:meadow_wolf t42))       X:meadow_wolf t62))       OK(87pv)                  OK(101pv)                 98%   100%   OK(87pv)                  OK(101pv)
+elfe/elfe_solaire/magicien/magicien_givre     59  23  3   X:meadow_wolf t38))       X:meadow_wolf t56))       X:king_alderic t92))      X:king_alderic t96))      100%  100%   OK(80pv)                  OK(106pv)
+elfe/elfe_solaire/guerrier/guerrier_rempart   89  14  6   X:meadow_wolf t64))       X:meadow_wolf t86))       X:king_alderic t122))     X:king_alderic t128))     100%  100%   OK(122pv)                 OK(136pv)
+elfe/elfe_solaire/guerrier/guerrier_berserker 79  18  6   X:meadow_wolf t60))       X:meadow_wolf t86))       X:king_alderic t118))     X:king_alderic t124))     100%  100%   OK(92pv)                  OK(111pv)
+elfe/elfe_solaire/guerrier/guerrier_duelliste 79  16  7   X:meadow_wolf t60))       X:meadow_wolf t86))       OK(112pv)                 OK(126pv)                 100%  100%   OK(112pv)                 OK(126pv)
+elfe/elfe_solaire/rodeur/rodeur_ombre         62  20  6   X:meadow_wolf t31))       X:meadow_wolf t45))       OK(95pv)                  OK(109pv)                 3%    5%     OK(95pv)                  OK(109pv)
+elfe/elfe_solaire/rodeur/rodeur_traqueur      62  18  5   X:meadow_wolf t29))       X:meadow_wolf t41))       OK(95pv)                  OK(109pv)                 95%   100%   OK(95pv)                  OK(109pv)
+elfe/elfe_solaire/rodeur/rodeur_charmeur      62  18  5   X:meadow_wolf t29))       X:meadow_wolf t41))       OK(95pv)                  OK(109pv)                 98%   100%   OK(95pv)                  OK(109pv)
+elfe/elfe_solaire/clerc/clerc_aube            73  14  5   X:meadow_wolf t48))       X:meadow_wolf t64))       OK(106pv)                 OK(120pv)                 100%  100%   OK(106pv)                 OK(120pv)
+elfe/elfe_solaire/clerc/clerc_inquisiteur     68  14  5   X:meadow_wolf t46))       X:meadow_wolf t62))       OK(101pv)                 OK(115pv)                 100%  100%   OK(101pv)                 OK(115pv)
+elfe/elfe_solaire/clerc/clerc_tombes          68  14  5   X:meadow_wolf t46))       X:meadow_wolf t62))       OK(101pv)                 OK(115pv)                 100%  100%   OK(101pv)                 OK(115pv)
+elfe/elfe_solaire/occultiste/occultiste_abysse62  25  3   X:meadow_wolf t38))       X:meadow_wolf t56))       X:king_alderic t92))      X:king_alderic t98))      100%  100%   OK(71pv)                  OK(91pv)
+elfe/elfe_solaire/occultiste/occultiste_sang  67  25  3   X:meadow_wolf t40))       X:meadow_wolf t58))       X:king_alderic t94))      X:king_alderic t98))      100%  100%   OK(100pv)                 OK(114pv)
+elfe/elfe_solaire/occultiste/occultiste_astres62  23  3   X:meadow_wolf t38))       X:meadow_wolf t56))       OK(95pv)                  OK(109pv)                 100%  100%   OK(95pv)                  OK(109pv)
+elfe/elfe_sylvain/magicien/magicien_feu       54  21  4   X:meadow_wolf t27))       X:meadow_wolf t39))       OK(87pv)                  OK(101pv)                 98%   100%   OK(87pv)                  OK(101pv)
+elfe/elfe_sylvain/magicien/magicien_tenebres  54  19  4   X:meadow_wolf t27))       X:meadow_wolf t39))       OK(87pv)                  OK(101pv)                 95%   100%   OK(87pv)                  OK(101pv)
+elfe/elfe_sylvain/magicien/magicien_foudre    54  19  4   X:meadow_wolf t27))       X:meadow_wolf t39))       OK(87pv)                  OK(101pv)                 100%  100%   OK(87pv)                  OK(101pv)
+elfe/elfe_sylvain/magicien/magicien_givre     59  21  4   X:meadow_wolf t27))       X:meadow_wolf t39))       OK(92pv)                  OK(106pv)                 100%  100%   OK(92pv)                  OK(106pv)
+elfe/elfe_sylvain/guerrier/guerrier_rempart   89  14  7   X:meadow_wolf t37))       X:meadow_wolf t49))       OK(122pv)                 OK(136pv)                 100%  100%   OK(122pv)                 OK(136pv)
+elfe/elfe_sylvain/guerrier/guerrier_berserker 79  18  7   X:meadow_wolf t35))       X:meadow_wolf t49))       OK(112pv)                 OK(126pv)                 100%  100%   OK(112pv)                 OK(126pv)
+elfe/elfe_sylvain/guerrier/guerrier_duelliste 79  16  7   X:meadow_wolf t35))       X:meadow_wolf t49))       OK(112pv)                 OK(126pv)                 100%  100%   OK(112pv)                 OK(126pv)
+elfe/elfe_sylvain/rodeur/rodeur_ombre         62  22  6   X:forest_spider t19))     X:king_alderic t15))      OK(95pv)                  OK(109pv)                 3%    23%    OK(95pv)                  OK(109pv)
+elfe/elfe_sylvain/rodeur/rodeur_traqueur      62  22  6   X:forest_spider t19))     X:king_alderic t15))      OK(95pv)                  OK(109pv)                 0%    3%     OK(95pv)                  OK(109pv)
+elfe/elfe_sylvain/rodeur/rodeur_charmeur      62  20  6   X:meadow_wolf t31))       X:meadow_wolf t45))       OK(95pv)                  OK(109pv)                 0%    0%     OK(95pv)                  OK(109pv)
+elfe/elfe_sylvain/clerc/clerc_aube            73  16  6   X:meadow_wolf t33))       X:meadow_wolf t49))       OK(106pv)                 OK(120pv)                 100%  100%   OK(106pv)                 OK(120pv)
+elfe/elfe_sylvain/clerc/clerc_inquisiteur     68  14  6   X:meadow_wolf t33))       X:meadow_wolf t45))       OK(101pv)                 OK(115pv)                 98%   100%   OK(101pv)                 OK(115pv)
+elfe/elfe_sylvain/clerc/clerc_tombes          68  16  6   X:meadow_wolf t33))       X:meadow_wolf t47))       OK(101pv)                 OK(115pv)                 100%  100%   OK(101pv)                 OK(115pv)
+elfe/elfe_sylvain/occultiste/occultiste_abysse62  23  4   X:meadow_wolf t29))       X:meadow_wolf t41))       OK(95pv)                  OK(109pv)                 100%  100%   OK(95pv)                  OK(109pv)
+elfe/elfe_sylvain/occultiste/occultiste_sang  67  23  4   X:meadow_wolf t29))       X:meadow_wolf t43))       OK(100pv)                 OK(114pv)                 100%  100%   OK(100pv)                 OK(114pv)
+elfe/elfe_sylvain/occultiste/occultiste_astres62  21  4   X:meadow_wolf t29))       X:meadow_wolf t41))       OK(95pv)                  OK(109pv)                 98%   100%   OK(95pv)                  OK(109pv)
+elfe/elfe_noir/magicien/magicien_feu          54  23  4   X:meadow_wolf t42))       X:meadow_wolf t64))       OK(87pv)                  OK(101pv)                 98%   100%   OK(87pv)                  OK(101pv)
+elfe/elfe_noir/magicien/magicien_tenebres     54  21  4   X:meadow_wolf t42))       X:meadow_wolf t62))       OK(87pv)                  OK(101pv)                 100%  100%   OK(87pv)                  OK(101pv)
+elfe/elfe_noir/magicien/magicien_foudre       54  21  4   X:meadow_wolf t27))       X:meadow_wolf t39))       OK(87pv)                  OK(101pv)                 98%   98%    OK(87pv)                  OK(101pv)
+elfe/elfe_noir/magicien/magicien_givre        59  23  4   X:meadow_wolf t44))       X:meadow_wolf t66))       OK(92pv)                  OK(106pv)                 100%  100%   OK(92pv)                  OK(106pv)
+elfe/elfe_noir/guerrier/guerrier_rempart      89  14  7   X:meadow_wolf t64))       X:meadow_wolf t86))       OK(122pv)                 OK(136pv)                 100%  100%   OK(122pv)                 OK(136pv)
+elfe/elfe_noir/guerrier/guerrier_berserker    79  18  7   X:meadow_wolf t60))       X:meadow_wolf t86))       OK(112pv)                 OK(126pv)                 100%  100%   OK(112pv)                 OK(126pv)
+elfe/elfe_noir/guerrier/guerrier_duelliste    79  16  7   X:meadow_wolf t35))       X:meadow_wolf t49))       OK(112pv)                 OK(126pv)                 100%  100%   OK(112pv)                 OK(126pv)
+elfe/elfe_noir/rodeur/rodeur_ombre            62  22  6   X:forest_spider t19))     X:king_alderic t15))      OK(95pv)                  OK(109pv)                 5%    15%    OK(95pv)                  OK(109pv)
+elfe/elfe_noir/rodeur/rodeur_traqueur         62  20  6   X:meadow_wolf t31))       X:meadow_wolf t45))       OK(95pv)                  OK(109pv)                 0%    0%     OK(95pv)                  OK(109pv)
+elfe/elfe_noir/rodeur/rodeur_charmeur         62  20  6   X:meadow_wolf t31))       X:meadow_wolf t45))       OK(95pv)                  OK(109pv)                 0%    0%     OK(95pv)                  OK(109pv)
+elfe/elfe_noir/clerc/clerc_aube               73  14  6   X:meadow_wolf t58))       X:meadow_wolf t80))       OK(106pv)                 OK(120pv)                 100%  100%   OK(106pv)                 OK(120pv)
+elfe/elfe_noir/clerc/clerc_inquisiteur        68  14  6   X:meadow_wolf t56))       X:meadow_wolf t78))       OK(101pv)                 OK(115pv)                 100%  100%   OK(101pv)                 OK(115pv)
+elfe/elfe_noir/clerc/clerc_tombes             68  14  6   X:meadow_wolf t56))       X:meadow_wolf t78))       OK(101pv)                 OK(115pv)                 100%  100%   OK(101pv)                 OK(115pv)
+elfe/elfe_noir/occultiste/occultiste_abysse   62  21  4   X:meadow_wolf t44))       X:meadow_wolf t64))       OK(95pv)                  OK(109pv)                 100%  100%   OK(95pv)                  OK(109pv)
+elfe/elfe_noir/occultiste/occultiste_sang     67  21  4   X:meadow_wolf t46))       X:meadow_wolf t66))       OK(100pv)                 OK(114pv)                 100%  100%   OK(100pv)                 OK(114pv)
+elfe/elfe_noir/occultiste/occultiste_astres   62  21  4   X:meadow_wolf t44))       X:meadow_wolf t64))       OK(95pv)                  OK(109pv)                 100%  100%   OK(95pv)                  OK(109pv)
+orc/orc_steppes/magicien/magicien_feu         64  19  3   X:meadow_wolf t28))       X:meadow_wolf t26))       X:king_alderic t90))      X:king_alderic t94))      98%   98%    OK(87pv)                  OK(77pv)
+orc/orc_steppes/magicien/magicien_tenebres    64  19  3   X:meadow_wolf t28))       X:meadow_wolf t26))       OK(87pv)                  OK(101pv)                 100%  100%   OK(87pv)                  OK(101pv)
+orc/orc_steppes/magicien/magicien_foudre      64  19  4   X:meadow_wolf t32))       X:meadow_wolf t32))       OK(87pv)                  OK(101pv)                 95%   88%    OK(87pv)                  OK(101pv)
+orc/orc_steppes/magicien/magicien_givre       69  19  3   X:meadow_wolf t30))       X:meadow_wolf t28))       X:king_alderic t92))      X:king_alderic t96))      98%   100%   OK(79pv)                  OK(106pv)
+orc/orc_steppes/guerrier/guerrier_rempart     99  20  6   X:meadow_wolf t52))       X:meadow_wolf t54))       X:king_alderic t122))     X:king_alderic t128))     100%  100%   OK(122pv)                 OK(136pv)
+orc/orc_steppes/guerrier/guerrier_berserker   89  24  6   X:meadow_wolf t48))       X:meadow_wolf t52))       X:king_alderic t118))     X:king_alderic t124))     100%  100%   OK(97pv)                  OK(116pv)
+orc/orc_steppes/guerrier/guerrier_duelliste   89  22  7   X:meadow_wolf t48))       X:meadow_wolf t52))       OK(112pv)                 OK(126pv)                 100%  100%   OK(112pv)                 OK(126pv)
+orc/orc_steppes/rodeur/rodeur_ombre           72  20  6   X:meadow_wolf t25))       X:meadow_wolf t25))       OK(95pv)                  OK(109pv)                 0%    5%     OK(95pv)                  OK(109pv)
+orc/orc_steppes/rodeur/rodeur_traqueur        72  18  5   X:meadow_wolf t23))       X:meadow_wolf t23))       OK(95pv)                  OK(109pv)                 98%   75%    OK(95pv)                  OK(109pv)
+orc/orc_steppes/rodeur/rodeur_charmeur        72  18  5   X:meadow_wolf t23))       X:meadow_wolf t23))       OK(95pv)                  OK(109pv)                 95%   75%    OK(95pv)                  OK(109pv)
+orc/orc_steppes/clerc/clerc_aube              83  14  5   X:meadow_wolf t38))       X:meadow_wolf t34))       OK(106pv)                 OK(120pv)                 100%  100%   OK(106pv)                 OK(120pv)
+orc/orc_steppes/clerc/clerc_inquisiteur       78  14  5   X:meadow_wolf t36))       X:meadow_wolf t32))       OK(101pv)                 OK(115pv)                 98%   98%    OK(101pv)                 OK(115pv)
+orc/orc_steppes/clerc/clerc_tombes            78  14  5   X:meadow_wolf t36))       X:meadow_wolf t32))       OK(101pv)                 OK(115pv)                 100%  100%   OK(101pv)                 OK(115pv)
+orc/orc_steppes/occultiste/occultiste_abysse  72  17  3   X:meadow_wolf t30))       X:meadow_wolf t28))       X:king_alderic t92))      X:king_alderic t98))      100%  95%    OK(89pv)                  OK(85pv)
+orc/orc_steppes/occultiste/occultiste_sang    77  17  3   X:meadow_wolf t32))       X:meadow_wolf t30))       X:king_alderic t94))      X:king_alderic t98))      100%  100%   OK(100pv)                 OK(114pv)
+orc/orc_steppes/occultiste/occultiste_astres  72  17  3   X:meadow_wolf t30))       X:meadow_wolf t28))       OK(95pv)                  OK(109pv)                 98%   95%    OK(95pv)                  OK(109pv)
+orc/orc_fer/magicien/magicien_feu             69  19  3   X:meadow_wolf t30))       X:meadow_wolf t28))       X:meadow_wolf t100))      X:meadow_wolf t130))      93%   100%   OK(92pv)                  OK(82pv)
+orc/orc_fer/magicien/magicien_tenebres        69  19  3   X:meadow_wolf t30))       X:meadow_wolf t28))       X:meadow_wolf t100))      X:meadow_wolf t130))      98%   98%    OK(92pv)                  OK(106pv)
+orc/orc_fer/magicien/magicien_foudre          69  19  3   X:meadow_wolf t30))       X:meadow_wolf t28))       OK(92pv)                  OK(106pv)                 95%   95%    OK(92pv)                  OK(106pv)
+orc/orc_fer/magicien/magicien_givre           74  19  3   X:meadow_wolf t30))       X:meadow_wolf t30))       X:meadow_wolf t104))      X:meadow_wolf t134))      100%  100%   OK(84pv)                  OK(111pv)
+orc/orc_fer/guerrier/guerrier_rempart         104 18  6   X:meadow_wolf t54))       X:meadow_wolf t56))       X:meadow_wolf t134))      X:meadow_wolf t164))      100%  100%   OK(127pv)                 OK(141pv)
+orc/orc_fer/guerrier/guerrier_berserker       94  22  6   X:meadow_wolf t50))       X:meadow_wolf t54))       X:meadow_wolf t124))      X:meadow_wolf t154))      100%  100%   OK(102pv)                 OK(121pv)
+orc/orc_fer/guerrier/guerrier_duelliste       94  20  6   X:meadow_wolf t50))       X:meadow_wolf t52))       OK(117pv)                 OK(131pv)                 100%  100%   OK(117pv)                 OK(131pv)
+orc/orc_fer/rodeur/rodeur_ombre               77  18  5   X:meadow_wolf t23))       X:meadow_wolf t23))       OK(100pv)                 OK(114pv)                 100%  88%    OK(100pv)                 OK(114pv)
+orc/orc_fer/rodeur/rodeur_traqueur            77  16  5   X:meadow_wolf t36))       X:meadow_wolf t36))       OK(100pv)                 OK(114pv)                 98%   95%    OK(100pv)                 OK(114pv)
+orc/orc_fer/rodeur/rodeur_charmeur            77  16  5   X:meadow_wolf t36))       X:meadow_wolf t36))       OK(100pv)                 OK(114pv)                 95%   90%    OK(100pv)                 OK(114pv)
+orc/orc_fer/clerc/clerc_aube                  88  14  5   X:meadow_wolf t40))       X:meadow_wolf t36))       X:king_alderic t118))     X:king_alderic t122))     100%  100%   OK(111pv)                 OK(125pv)
+orc/orc_fer/clerc/clerc_inquisiteur           83  14  5   X:meadow_wolf t38))       X:meadow_wolf t34))       X:king_alderic t116))     X:king_alderic t120))     98%   100%   OK(106pv)                 OK(95pv)
+orc/orc_fer/clerc/clerc_tombes                83  14  5   X:meadow_wolf t38))       X:meadow_wolf t34))       X:king_alderic t116))     X:king_alderic t120))     100%  100%   OK(106pv)                 OK(120pv)
+orc/orc_fer/occultiste/occultiste_abysse      77  19  3   X:meadow_wolf t32))       X:meadow_wolf t30))       X:meadow_wolf t108))      X:meadow_wolf t138))      98%   100%   OK(100pv)                 OK(90pv)
+orc/orc_fer/occultiste/occultiste_sang        82  19  3   X:meadow_wolf t32))       X:meadow_wolf t32))       X:meadow_wolf t112))      X:meadow_wolf t142))      100%  100%   OK(105pv)                 OK(119pv)
+orc/orc_fer/occultiste/occultiste_astres      77  19  3   X:meadow_wolf t32))       X:meadow_wolf t30))       X:meadow_wolf t108))      X:meadow_wolf t138))      93%   100%   OK(94pv)                  OK(114pv)
+orc/orc_cendres/magicien/magicien_feu         64  19  3   X:meadow_wolf t28))       X:meadow_wolf t26))       X:meadow_wolf t94))       X:meadow_wolf t124))      98%   100%   OK(87pv)                  OK(77pv)
+orc/orc_cendres/magicien/magicien_tenebres    64  19  3   X:meadow_wolf t28))       X:meadow_wolf t26))       X:meadow_wolf t94))       X:meadow_wolf t124))      100%  98%    OK(87pv)                  OK(101pv)
+orc/orc_cendres/magicien/magicien_foudre      64  19  3   X:meadow_wolf t28))       X:meadow_wolf t26))       OK(87pv)                  OK(101pv)                 93%   90%    OK(87pv)                  OK(101pv)
+orc/orc_cendres/magicien/magicien_givre       69  19  3   X:meadow_wolf t30))       X:meadow_wolf t28))       X:meadow_wolf t100))      X:meadow_wolf t130))      100%  100%   OK(79pv)                  OK(106pv)
+orc/orc_cendres/guerrier/guerrier_rempart     99  22  6   X:meadow_wolf t52))       X:meadow_wolf t56))       X:meadow_wolf t130))      X:meadow_wolf t160))      100%  100%   OK(122pv)                 OK(136pv)
+orc/orc_cendres/guerrier/guerrier_berserker   89  24  6   X:meadow_wolf t48))       X:meadow_wolf t52))       X:meadow_wolf t120))      X:meadow_wolf t150))      100%  100%   OK(97pv)                  OK(116pv)
+orc/orc_cendres/guerrier/guerrier_duelliste   89  22  6   X:meadow_wolf t48))       X:meadow_wolf t52))       OK(112pv)                 OK(126pv)                 100%  100%   OK(112pv)                 OK(126pv)
+orc/orc_cendres/rodeur/rodeur_ombre           72  18  5   X:meadow_wolf t23))       X:meadow_wolf t23))       OK(95pv)                  OK(109pv)                 100%  95%    OK(95pv)                  OK(109pv)
+orc/orc_cendres/rodeur/rodeur_traqueur        72  16  5   X:meadow_wolf t34))       X:meadow_wolf t34))       OK(95pv)                  OK(109pv)                 95%   90%    OK(95pv)                  OK(109pv)
+orc/orc_cendres/rodeur/rodeur_charmeur        72  16  5   X:meadow_wolf t34))       X:meadow_wolf t34))       OK(95pv)                  OK(109pv)                 88%   85%    OK(95pv)                  OK(109pv)
+orc/orc_cendres/clerc/clerc_aube              83  16  5   X:meadow_wolf t38))       X:meadow_wolf t38))       X:king_alderic t116))     X:king_alderic t120))     100%  100%   OK(106pv)                 OK(120pv)
+orc/orc_cendres/clerc/clerc_inquisiteur       78  14  5   X:meadow_wolf t36))       X:meadow_wolf t32))       X:king_alderic t114))     X:king_alderic t118))     83%   100%   OK(101pv)                 OK(90pv)
+orc/orc_cendres/clerc/clerc_tombes            78  16  5   X:meadow_wolf t36))       X:meadow_wolf t36))       X:king_alderic t114))     X:king_alderic t118))     100%  100%   OK(101pv)                 OK(115pv)
+orc/orc_cendres/occultiste/occultiste_abysse  72  17  3   X:meadow_wolf t30))       X:meadow_wolf t28))       X:meadow_wolf t102))      X:meadow_wolf t132))      90%   100%   OK(89pv)                  OK(85pv)
+orc/orc_cendres/occultiste/occultiste_sang    77  17  3   X:meadow_wolf t32))       X:meadow_wolf t30))       X:meadow_wolf t108))      X:meadow_wolf t138))      100%  100%   OK(100pv)                 OK(114pv)
+orc/orc_cendres/occultiste/occultiste_astres  72  17  3   X:meadow_wolf t30))       X:meadow_wolf t28))       X:meadow_wolf t102))      X:meadow_wolf t132))      80%   100%   OK(89pv)                  OK(109pv)
+squelette/squelette_chevalier/magicien/magicie64  21  3   X:meadow_wolf t24))       X:meadow_wolf t22))       X:meadow_wolf t64))       X:meadow_wolf t84))       90%   93%    OK(95pv)                  OK(116pv)
+squelette/squelette_chevalier/magicien/magicie64  21  3   X:meadow_wolf t24))       X:meadow_wolf t22))       X:king_alderic t82))      X:king_alderic t86))      98%   100%   OK(105pv)                 OK(119pv)
+squelette/squelette_chevalier/magicien/magicie64  21  3   X:meadow_wolf t24))       X:meadow_wolf t22))       OK(105pv)                 OK(119pv)                 95%   70%    OK(105pv)                 OK(119pv)
+squelette/squelette_chevalier/magicien/magicie69  21  3   X:meadow_wolf t26))       X:meadow_wolf t24))       X:meadow_wolf t66))       X:meadow_wolf t86))       100%  100%   OK(98pv)                  OK(124pv)
+squelette/squelette_chevalier/guerrier/guerrie99  18  6   X:meadow_wolf t38))       X:meadow_wolf t32))       X:meadow_wolf t130))      X:meadow_wolf t160))      100%  100%   OK(140pv)                 OK(154pv)
+squelette/squelette_chevalier/guerrier/guerrie89  20  6   X:meadow_wolf t34))       X:meadow_wolf t34))       X:meadow_wolf t120))      X:meadow_wolf t150))      100%  100%   OK(130pv)                 OK(120pv)
+squelette/squelette_chevalier/guerrier/guerrie89  18  6   X:meadow_wolf t34))       X:meadow_wolf t30))       OK(130pv)                 OK(144pv)                 100%  98%    OK(130pv)                 OK(144pv)
+squelette/squelette_chevalier/rodeur/rodeur_om72  18  5   X:meadow_wolf t21))       X:meadow_wolf t17))       OK(113pv)                 OK(127pv)                 100%  23%    OK(113pv)                 OK(127pv)
+squelette/squelette_chevalier/rodeur/rodeur_tr72  16  5   X:meadow_wolf t30))       X:meadow_wolf t24))       OK(113pv)                 OK(127pv)                 85%   20%    OK(113pv)                 OK(127pv)
+squelette/squelette_chevalier/rodeur/rodeur_ch72  16  5   X:meadow_wolf t30))       X:meadow_wolf t24))       OK(113pv)                 OK(127pv)                 65%   15%    OK(113pv)                 OK(127pv)
+squelette/squelette_chevalier/clerc/clerc_aube83  16  5   X:meadow_wolf t34))       X:meadow_wolf t28))       X:king_alderic t102))     X:king_alderic t106))     100%  100%   OK(124pv)                 OK(138pv)
+squelette/squelette_chevalier/clerc/clerc_inqu78  16  5   X:meadow_wolf t32))       X:meadow_wolf t26))       X:king_alderic t100))     X:king_alderic t106))     95%   95%    OK(107pv)                 OK(127pv)
+squelette/squelette_chevalier/clerc/clerc_tomb78  16  5   X:meadow_wolf t32))       X:meadow_wolf t26))       X:king_alderic t100))     X:king_alderic t106))     100%  100%   OK(119pv)                 OK(133pv)
+squelette/squelette_chevalier/occultiste/occul72  17  3   X:meadow_wolf t26))       X:meadow_wolf t20))       X:meadow_wolf t68))       X:meadow_wolf t88))       90%   68%    OK(96pv)                  OK(117pv)
+squelette/squelette_chevalier/occultiste/occul77  17  3   X:meadow_wolf t28))       X:meadow_wolf t22))       X:meadow_wolf t72))       X:meadow_wolf t92))       98%   100%   OK(118pv)                 OK(132pv)
+squelette/squelette_chevalier/occultiste/occul72  15  3   X:meadow_wolf t26))       X:meadow_wolf t16))       X:king_alderic t84))      X:king_alderic t88))      35%   60%    OK(89pv)                  OK(110pv)
+squelette/squelette_erudit/magicien/magicien_f59  25  3   X:meadow_wolf t24))       X:meadow_wolf t20))       X:king_alderic t80))      X:king_alderic t84))      88%   95%    OK(97pv)                  OK(88pv)
+squelette/squelette_erudit/magicien/magicien_t59  23  3   X:meadow_wolf t24))       X:meadow_wolf t20))       X:king_alderic t80))      X:king_alderic t84))      95%   100%   OK(100pv)                 OK(114pv)
+squelette/squelette_erudit/magicien/magicien_f59  23  3   X:meadow_wolf t24))       X:meadow_wolf t20))       OK(100pv)                 OK(114pv)                 93%   88%    OK(100pv)                 OK(114pv)
+squelette/squelette_erudit/magicien/magicien_g64  25  3   X:meadow_wolf t24))       X:meadow_wolf t22))       X:king_alderic t82))      X:king_alderic t86))      100%  100%   OK(94pv)                  OK(119pv)
+squelette/squelette_erudit/guerrier/guerrier_r94  14  6   X:meadow_wolf t36))       X:meadow_wolf t26))       X:king_alderic t106))     X:king_alderic t110))     100%  100%   OK(135pv)                 OK(149pv)
+squelette/squelette_erudit/guerrier/guerrier_b84  18  6   X:meadow_wolf t34))       X:meadow_wolf t28))       X:king_alderic t102))     X:king_alderic t108))     100%  100%   OK(125pv)                 OK(115pv)
+squelette/squelette_erudit/guerrier/guerrier_d84  16  6   X:meadow_wolf t34))       X:meadow_wolf t28))       OK(125pv)                 OK(139pv)                 93%   95%    OK(125pv)                 OK(139pv)
+squelette/squelette_erudit/rodeur/rodeur_ombre67  18  5   X:meadow_wolf t19))       X:meadow_wolf t17))       OK(108pv)                 OK(122pv)                 100%  10%    OK(108pv)                 OK(122pv)
+squelette/squelette_erudit/rodeur/rodeur_traqu67  16  5   X:meadow_wolf t28))       X:meadow_wolf t24))       OK(108pv)                 OK(122pv)                 80%   20%    OK(108pv)                 OK(122pv)
+squelette/squelette_erudit/rodeur/rodeur_charm67  16  5   X:meadow_wolf t28))       X:meadow_wolf t24))       OK(108pv)                 OK(122pv)                 65%   5%     OK(108pv)                 OK(122pv)
+squelette/squelette_erudit/clerc/clerc_aube   78  18  5   X:meadow_wolf t32))       X:meadow_wolf t26))       OK(119pv)                 OK(133pv)                 100%  100%   OK(119pv)                 OK(133pv)
+squelette/squelette_erudit/clerc/clerc_inquisi73  18  5   X:meadow_wolf t30))       X:meadow_wolf t24))       OK(114pv)                 OK(128pv)                 100%  100%   OK(114pv)                 OK(128pv)
+squelette/squelette_erudit/clerc/clerc_tombes 73  18  5   X:meadow_wolf t30))       X:meadow_wolf t24))       OK(114pv)                 OK(128pv)                 98%   100%   OK(114pv)                 OK(128pv)
+squelette/squelette_erudit/occultiste/occultis67  17  3   X:meadow_wolf t26))       X:meadow_wolf t18))       X:king_alderic t84))      X:king_alderic t88))      80%   78%    OK(91pv)                  OK(112pv)
+squelette/squelette_erudit/occultiste/occultis72  17  3   X:meadow_wolf t26))       X:meadow_wolf t20))       X:king_alderic t84))      X:king_alderic t88))      98%   98%    OK(113pv)                 OK(127pv)
+squelette/squelette_erudit/occultiste/occultis67  15  3   X:meadow_wolf t26))       X:meadow_wolf t14))       X:king_alderic t84))      X:king_alderic t88))      30%   48%    OK(84pv)                  OK(105pv)
+squelette/squelette_spectre/magicien/magicien_59  23  4   X:meadow_wolf t24))       X:meadow_wolf t20))       OK(100pv)                 OK(114pv)                 90%   43%    OK(100pv)                 OK(114pv)
+squelette/squelette_spectre/magicien/magicien_59  21  4   X:meadow_wolf t24))       X:meadow_wolf t20))       OK(100pv)                 OK(114pv)                 93%   48%    OK(100pv)                 OK(114pv)
+squelette/squelette_spectre/magicien/magicien_59  21  4   X:meadow_wolf t24))       X:meadow_wolf t20))       OK(100pv)                 OK(114pv)                 93%   50%    OK(100pv)                 OK(114pv)
+squelette/squelette_spectre/magicien/magicien_64  23  4   X:meadow_wolf t24))       X:meadow_wolf t22))       OK(105pv)                 OK(119pv)                 98%   75%    OK(105pv)                 OK(119pv)
+squelette/squelette_spectre/guerrier/guerrier_94  14  7   X:meadow_wolf t42))       X:meadow_wolf t34))       OK(135pv)                 OK(149pv)                 100%  90%    OK(135pv)                 OK(149pv)
+squelette/squelette_spectre/guerrier/guerrier_84  18  7   X:meadow_wolf t38))       X:meadow_wolf t34))       OK(125pv)                 OK(139pv)                 100%  95%    OK(125pv)                 OK(139pv)
+squelette/squelette_spectre/guerrier/guerrier_84  16  7   X:meadow_wolf t38))       X:meadow_wolf t34))       OK(125pv)                 OK(139pv)                 95%   80%    OK(125pv)                 OK(139pv)
+squelette/squelette_spectre/rodeur/rodeur_ombr67  20  6   X:meadow_wolf t19))       X:meadow_wolf t19))       OK(108pv)                 OK(122pv)                 0%    5%     OK(108pv)                 OK(122pv)
+squelette/squelette_spectre/rodeur/rodeur_traq67  20  6   X:meadow_wolf t19))       X:meadow_wolf t19))       OK(108pv)                 OK(122pv)                 0%    0%     OK(108pv)                 OK(122pv)
+squelette/squelette_spectre/rodeur/rodeur_char67  18  5   X:meadow_wolf t19))       X:meadow_wolf t17))       OK(108pv)                 OK(122pv)                 83%   3%     OK(108pv)                 OK(122pv)
+squelette/squelette_spectre/clerc/clerc_aube  78  16  6   X:meadow_wolf t32))       X:meadow_wolf t26))       OK(119pv)                 OK(133pv)                 100%  78%    OK(119pv)                 OK(133pv)
+squelette/squelette_spectre/clerc/clerc_inquis73  16  6   X:meadow_wolf t30))       X:meadow_wolf t24))       OK(114pv)                 OK(128pv)                 100%  33%    OK(114pv)                 OK(128pv)
+squelette/squelette_spectre/clerc/clerc_tombes73  16  6   X:meadow_wolf t30))       X:meadow_wolf t24))       OK(114pv)                 OK(128pv)                 100%  68%    OK(114pv)                 OK(128pv)
+squelette/squelette_spectre/occultiste/occulti67  17  4   X:meadow_wolf t26))       X:meadow_wolf t18))       OK(108pv)                 OK(122pv)                 88%   5%     OK(108pv)                 OK(122pv)
+squelette/squelette_spectre/occultiste/occulti72  17  4   X:meadow_wolf t26))       X:meadow_wolf t20))       OK(113pv)                 OK(127pv)                 100%  13%    OK(113pv)                 OK(127pv)
+squelette/squelette_spectre/occultiste/occulti67  15  4   X:meadow_wolf t26))       X:meadow_wolf t14))       OK(108pv)                 OK(122pv)                 73%   3%     OK(108pv)                 OK(122pv)
+nain/nain_profondeurs/magicien/magicien_feu   69  19  3   X:meadow_wolf t40))       X:meadow_wolf t56))       X:king_alderic t94))      X:king_alderic t100))     100%  100%   OK(102pv)                 OK(92pv)
+nain/nain_profondeurs/magicien/magicien_tenebr69  19  3   X:meadow_wolf t40))       X:meadow_wolf t56))       X:king_alderic t94))      X:king_alderic t100))     100%  100%   OK(102pv)                 OK(116pv)
+nain/nain_profondeurs/magicien/magicien_foudre69  19  3   X:meadow_wolf t40))       X:meadow_wolf t56))       OK(102pv)                 OK(116pv)                 100%  100%   OK(102pv)                 OK(116pv)
+nain/nain_profondeurs/magicien/magicien_givre 69  19  3   X:meadow_wolf t40))       X:meadow_wolf t56))       X:king_alderic t94))      X:king_alderic t100))     100%  100%   OK(102pv)                 OK(116pv)
+nain/nain_profondeurs/guerrier/guerrier_rempar99  18  6   X:meadow_wolf t68))       X:meadow_wolf t94))       X:meadow_wolf t170))      X:meadow_wolf t260))      100%  100%   OK(132pv)                 OK(146pv)
+nain/nain_profondeurs/guerrier/guerrier_berser94  20  6   X:meadow_wolf t66))       X:meadow_wolf t92))       X:meadow_wolf t164))      X:meadow_wolf t254))      100%  100%   OK(107pv)                 OK(126pv)
+nain/nain_profondeurs/guerrier/guerrier_duelli94  18  6   X:meadow_wolf t66))       X:meadow_wolf t92))       OK(127pv)                 OK(141pv)                 100%  100%   OK(127pv)                 OK(141pv)
+nain/nain_profondeurs/rodeur/rodeur_ombre     77  16  5   X:meadow_wolf t50))       X:meadow_wolf t70))       OK(110pv)                 OK(124pv)                 100%  100%   OK(110pv)                 OK(124pv)
+nain/nain_profondeurs/rodeur/rodeur_traqueur  77  16  5   X:meadow_wolf t50))       X:meadow_wolf t70))       OK(110pv)                 OK(124pv)                 100%  100%   OK(110pv)                 OK(124pv)
+nain/nain_profondeurs/rodeur/rodeur_charmeur  77  14  4   X:meadow_wolf t50))       X:meadow_wolf t66))       OK(110pv)                 OK(124pv)                 63%   100%   OK(110pv)                 OK(124pv)
+nain/nain_profondeurs/clerc/clerc_aube        83  18  5   X:meadow_wolf t52))       X:meadow_wolf t72))       OK(116pv)                 OK(130pv)                 100%  100%   OK(116pv)                 OK(130pv)
+nain/nain_profondeurs/clerc/clerc_inquisiteur 83  16  5   X:meadow_wolf t52))       X:meadow_wolf t72))       X:king_alderic t120))     X:king_alderic t124))     100%  100%   OK(116pv)                 OK(110pv)
+nain/nain_profondeurs/clerc/clerc_tombes      83  18  5   X:meadow_wolf t52))       X:meadow_wolf t72))       OK(116pv)                 OK(130pv)                 100%  100%   OK(116pv)                 OK(130pv)
+nain/nain_profondeurs/occultiste/occultiste_ab77  19  3   X:meadow_wolf t42))       X:meadow_wolf t58))       X:meadow_wolf t148))      X:meadow_wolf t238))      100%  100%   OK(110pv)                 OK(100pv)
+nain/nain_profondeurs/occultiste/occultiste_sa77  19  3   X:meadow_wolf t42))       X:meadow_wolf t58))       X:meadow_wolf t148))      X:meadow_wolf t238))      100%  100%   OK(110pv)                 OK(124pv)
+nain/nain_profondeurs/occultiste/occultiste_as77  19  3   X:meadow_wolf t42))       X:meadow_wolf t58))       X:king_alderic t98))      X:king_alderic t102))     100%  100%   OK(104pv)                 OK(124pv)
+nain/nain_forges/magicien/magicien_feu        64  21  3   X:meadow_wolf t40))       X:meadow_wolf t54))       X:meadow_wolf t134))      X:meadow_wolf t224))      100%  100%   OK(97pv)                  OK(87pv)
+nain/nain_forges/magicien/magicien_tenebres   64  19  3   X:meadow_wolf t40))       X:meadow_wolf t54))       X:meadow_wolf t134))      X:meadow_wolf t224))      98%   100%   OK(97pv)                  OK(111pv)
+nain/nain_forges/magicien/magicien_foudre     64  19  3   X:meadow_wolf t40))       X:meadow_wolf t54))       OK(97pv)                  OK(111pv)                 95%   100%   OK(97pv)                  OK(111pv)
+nain/nain_forges/magicien/magicien_givre      64  21  3   X:meadow_wolf t40))       X:meadow_wolf t54))       X:meadow_wolf t134))      X:meadow_wolf t224))      100%  100%   OK(85pv)                  OK(111pv)
+nain/nain_forges/guerrier/guerrier_rempart    94  20  6   X:meadow_wolf t66))       X:meadow_wolf t92))       X:meadow_wolf t164))      X:meadow_wolf t254))      100%  100%   OK(127pv)                 OK(141pv)
+nain/nain_forges/guerrier/guerrier_berserker  89  22  6   X:meadow_wolf t64))       X:meadow_wolf t92))       X:meadow_wolf t160))      X:meadow_wolf t250))      100%  100%   OK(107pv)                 OK(126pv)
+nain/nain_forges/guerrier/guerrier_duelliste  89  20  6   X:meadow_wolf t64))       X:meadow_wolf t90))       OK(122pv)                 OK(136pv)                 100%  100%   OK(122pv)                 OK(136pv)
+nain/nain_forges/rodeur/rodeur_ombre          72  16  5   X:meadow_wolf t48))       X:meadow_wolf t68))       OK(105pv)                 OK(119pv)                 100%  100%   OK(105pv)                 OK(119pv)
+nain/nain_forges/rodeur/rodeur_traqueur       72  16  5   X:meadow_wolf t48))       X:meadow_wolf t68))       OK(105pv)                 OK(119pv)                 95%   100%   OK(105pv)                 OK(119pv)
+nain/nain_forges/rodeur/rodeur_charmeur       72  14  4   X:meadow_wolf t48))       X:meadow_wolf t64))       OK(105pv)                 OK(119pv)                 78%   98%    OK(105pv)                 OK(119pv)
+nain/nain_forges/clerc/clerc_aube             78  16  5   X:meadow_wolf t50))       X:meadow_wolf t70))       X:king_alderic t118))     X:king_alderic t122))     100%  100%   OK(111pv)                 OK(125pv)
+nain/nain_forges/clerc/clerc_inquisiteur      78  14  5   X:meadow_wolf t50))       X:meadow_wolf t66))       X:king_alderic t118))     X:king_alderic t122))     100%  100%   OK(111pv)                 OK(100pv)
+nain/nain_forges/clerc/clerc_tombes           78  16  5   X:meadow_wolf t50))       X:meadow_wolf t70))       X:king_alderic t118))     X:king_alderic t122))     100%  100%   OK(111pv)                 OK(125pv)
+nain/nain_forges/occultiste/occultiste_abysse 72  21  3   X:meadow_wolf t42))       X:meadow_wolf t58))       X:meadow_wolf t142))      X:meadow_wolf t232))      100%  100%   OK(105pv)                 OK(95pv)
+nain/nain_forges/occultiste/occultiste_sang   72  21  3   X:meadow_wolf t42))       X:meadow_wolf t58))       X:meadow_wolf t142))      X:meadow_wolf t232))      100%  100%   OK(105pv)                 OK(119pv)
+nain/nain_forges/occultiste/occultiste_astres 72  19  3   X:meadow_wolf t42))       X:meadow_wolf t58))       X:meadow_wolf t142))      X:meadow_wolf t232))      100%  100%   OK(99pv)                  OK(119pv)
 
 === Par classe ===
-magicien                      d2full 0/56 · 2v2min 34/56 · rand min 71% · rand full 90% · d19min 56/56 · d19full 56/56
-guerrier                      d2full 0/42 · 2v2min 22/42 · rand min 86% · rand full 99% · d19min 42/42 · d19full 42/42
-rodeur                        d2full 0/42 · 2v2min 42/42 · rand min 18% · rand full 66% · d19min 42/42 · d19full 42/42
-clerc                         d2full 0/42 · 2v2min 29/42 · rand min 59% · rand full 94% · d19min 42/42 · d19full 42/42
-occultiste                    d2full 0/42 · 2v2min 16/42 · rand min 59% · rand full 85% · d19min 42/42 · d19full 42/42
+magicien                      d2full 0/56 · 2v2min 34/56 · rand min 98% · rand full 95% · d19min 56/56 · d19full 56/56
+guerrier                      d2full 0/42 · 2v2min 22/42 · rand min 100% · rand full 99% · d19min 42/42 · d19full 42/42
+rodeur                        d2full 0/42 · 2v2min 42/42 · rand min 66% · rand full 56% · d19min 42/42 · d19full 42/42
+clerc                         d2full 0/42 · 2v2min 29/42 · rand min 99% · rand full 97% · d19min 42/42 · d19full 42/42
+occultiste                    d2full 0/42 · 2v2min 16/42 · rand min 94% · rand full 90% · d19min 42/42 · d19full 42/42
 
 === Par sous-classe ===
-magicien_feu                  d2full 0/14 · 2v2min 6/14 · rand min 66% · rand full 89% · d19min 14/14 · d19full 14/14
-magicien_tenebres             d2full 0/14 · 2v2min 8/14 · rand min 82% · rand full 95% · d19min 14/14 · d19full 14/14
-magicien_foudre               d2full 0/14 · 2v2min 14/14 · rand min 49% · rand full 79% · d19min 14/14 · d19full 14/14
-magicien_givre                d2full 0/14 · 2v2min 6/14 · rand min 88% · rand full 98% · d19min 14/14 · d19full 14/14
-guerrier_rempart              d2full 0/14 · 2v2min 4/14 · rand min 88% · rand full 99% · d19min 14/14 · d19full 14/14
-guerrier_berserker            d2full 0/14 · 2v2min 4/14 · rand min 94% · rand full 99% · d19min 14/14 · d19full 14/14
-guerrier_duelliste            d2full 0/14 · 2v2min 14/14 · rand min 75% · rand full 98% · d19min 14/14 · d19full 14/14
-rodeur_ombre                  d2full 0/14 · 2v2min 14/14 · rand min 27% · rand full 70% · d19min 14/14 · d19full 14/14
-rodeur_traqueur               d2full 0/14 · 2v2min 14/14 · rand min 19% · rand full 69% · d19min 14/14 · d19full 14/14
-rodeur_charmeur               d2full 0/14 · 2v2min 14/14 · rand min 8% · rand full 60% · d19min 14/14 · d19full 14/14
-clerc_aube                    d2full 0/14 · 2v2min 10/14 · rand min 92% · rand full 98% · d19min 14/14 · d19full 14/14
-clerc_inquisiteur             d2full 0/14 · 2v2min 9/14 · rand min 22% · rand full 90% · d19min 14/14 · d19full 14/14
-clerc_tombes                  d2full 0/14 · 2v2min 10/14 · rand min 62% · rand full 95% · d19min 14/14 · d19full 14/14
-occultiste_abysse             d2full 0/14 · 2v2min 4/14 · rand min 53% · rand full 83% · d19min 14/14 · d19full 14/14
-occultiste_sang               d2full 0/14 · 2v2min 4/14 · rand min 84% · rand full 93% · d19min 14/14 · d19full 14/14
-occultiste_astres             d2full 0/14 · 2v2min 8/14 · rand min 40% · rand full 78% · d19min 14/14 · d19full 14/14
+magicien_feu                  d2full 0/14 · 2v2min 6/14 · rand min 96% · rand full 95% · d19min 14/14 · d19full 14/14
+magicien_tenebres             d2full 0/14 · 2v2min 8/14 · rand min 98% · rand full 96% · d19min 14/14 · d19full 14/14
+magicien_foudre               d2full 0/14 · 2v2min 14/14 · rand min 96% · rand full 91% · d19min 14/14 · d19full 14/14
+magicien_givre                d2full 0/14 · 2v2min 6/14 · rand min 100% · rand full 98% · d19min 14/14 · d19full 14/14
+guerrier_rempart              d2full 0/14 · 2v2min 4/14 · rand min 100% · rand full 99% · d19min 14/14 · d19full 14/14
+guerrier_berserker            d2full 0/14 · 2v2min 4/14 · rand min 100% · rand full 100% · d19min 14/14 · d19full 14/14
+guerrier_duelliste            d2full 0/14 · 2v2min 14/14 · rand min 99% · rand full 98% · d19min 14/14 · d19full 14/14
+rodeur_ombre                  d2full 0/14 · 2v2min 14/14 · rand min 58% · rand full 48% · d19min 14/14 · d19full 14/14
+rodeur_traqueur               d2full 0/14 · 2v2min 14/14 · rand min 68% · rand full 57% · d19min 14/14 · d19full 14/14
+rodeur_charmeur               d2full 0/14 · 2v2min 14/14 · rand min 73% · rand full 62% · d19min 14/14 · d19full 14/14
+clerc_aube                    d2full 0/14 · 2v2min 10/14 · rand min 100% · rand full 98% · d19min 14/14 · d19full 14/14
+clerc_inquisiteur             d2full 0/14 · 2v2min 9/14 · rand min 98% · rand full 95% · d19min 14/14 · d19full 14/14
+clerc_tombes                  d2full 0/14 · 2v2min 10/14 · rand min 100% · rand full 98% · d19min 14/14 · d19full 14/14
+occultiste_abysse             d2full 0/14 · 2v2min 4/14 · rand min 96% · rand full 89% · d19min 14/14 · d19full 14/14
+occultiste_sang               d2full 0/14 · 2v2min 4/14 · rand min 100% · rand full 94% · d19min 14/14 · d19full 14/14
+occultiste_astres             d2full 0/14 · 2v2min 8/14 · rand min 86% · rand full 86% · d19min 14/14 · d19full 14/14
 
 === Par race ===
-humain                        d2full 0/48 · 2v2min 40/48 · rand min 67% · rand full 100% · d19min 48/48 · d19full 48/48
-elfe                          d2full 0/48 · 2v2min 42/48 · rand min 48% · rand full 99% · d19min 48/48 · d19full 48/48
-orc                           d2full 0/48 · 2v2min 20/48 · rand min 55% · rand full 73% · d19min 48/48 · d19full 48/48
-squelette                     d2full 0/48 · 2v2min 29/48 · rand min 65% · rand full 68% · d19min 48/48 · d19full 48/48
-nain                          d2full 0/32 · 2v2min 12/32 · rand min 64% · rand full 99% · d19min 32/32 · d19full 32/32
+humain                        d2full 0/48 · 2v2min 40/48 · rand min 95% · rand full 96% · d19min 48/48 · d19full 48/48
+elfe                          d2full 0/48 · 2v2min 42/48 · rand min 85% · rand full 86% · d19min 48/48 · d19full 48/48
+orc                           d2full 0/48 · 2v2min 20/48 · rand min 95% · rand full 95% · d19min 48/48 · d19full 48/48
+squelette                     d2full 0/48 · 2v2min 29/48 · rand min 87% · rand full 66% · d19min 48/48 · d19full 48/48
+nain                          d2full 0/32 · 2v2min 12/32 · rand min 98% · rand full 100% · d19min 32/32 · d19full 32/32
 
 === Builds qui ECHOUENT meme en full d19 (trop faibles — a buffer) ===
 aucun
@@ -268,292 +268,292 @@ aucun
 aucun
 
 === Builds qui GAGNENT en minimal 2v2 (malchance uniforme) ===
-  humain/humain_imperial/magicien/magicien_feu  hp=59 atk=21 def=3  hpLeft=78
-  humain/humain_imperial/magicien/magicien_tenebres  hp=59 atk=21 def=3  hpLeft=78
-  humain/humain_imperial/magicien/magicien_foudre  hp=59 atk=21 def=3  hpLeft=78
-  humain/humain_imperial/magicien/magicien_givre  hp=59 atk=21 def=3  hpLeft=78
-  humain/humain_imperial/guerrier/guerrier_duelliste  hp=84 atk=16 def=6  hpLeft=103
-  humain/humain_imperial/rodeur/rodeur_ombre  hp=67 atk=18 def=5  hpLeft=86
-  humain/humain_imperial/rodeur/rodeur_traqueur  hp=67 atk=18 def=5  hpLeft=86
-  humain/humain_imperial/rodeur/rodeur_charmeur  hp=67 atk=16 def=5  hpLeft=86
-  humain/humain_imperial/clerc/clerc_aube  hp=73 atk=16 def=5  hpLeft=92
-  humain/humain_imperial/clerc/clerc_inquisiteur  hp=73 atk=14 def=5  hpLeft=92
-  humain/humain_imperial/clerc/clerc_tombes  hp=73 atk=16 def=5  hpLeft=92
-  humain/humain_imperial/occultiste/occultiste_astres  hp=67 atk=21 def=3  hpLeft=86
-  humain/humain_nordique/magicien/magicien_feu  hp=59 atk=21 def=3  hpLeft=78
-  humain/humain_nordique/magicien/magicien_tenebres  hp=59 atk=19 def=3  hpLeft=78
-  humain/humain_nordique/magicien/magicien_foudre  hp=59 atk=19 def=3  hpLeft=78
-  humain/humain_nordique/magicien/magicien_givre  hp=64 atk=21 def=3  hpLeft=83
-  humain/humain_nordique/guerrier/guerrier_duelliste  hp=84 atk=18 def=6  hpLeft=103
-  humain/humain_nordique/rodeur/rodeur_ombre  hp=67 atk=18 def=5  hpLeft=86
-  humain/humain_nordique/rodeur/rodeur_traqueur  hp=67 atk=18 def=5  hpLeft=86
-  humain/humain_nordique/rodeur/rodeur_charmeur  hp=67 atk=16 def=5  hpLeft=86
-  humain/humain_nordique/clerc/clerc_aube  hp=78 atk=16 def=5  hpLeft=97
-  humain/humain_nordique/clerc/clerc_inquisiteur  hp=73 atk=14 def=5  hpLeft=92
-  humain/humain_nordique/clerc/clerc_tombes  hp=73 atk=16 def=5  hpLeft=92
-  humain/humain_nordique/occultiste/occultiste_astres  hp=67 atk=19 def=3  hpLeft=86
-  humain/humain_cotier/magicien/magicien_feu  hp=59 atk=21 def=4  hpLeft=78
-  humain/humain_cotier/magicien/magicien_tenebres  hp=59 atk=19 def=4  hpLeft=78
-  humain/humain_cotier/magicien/magicien_foudre  hp=59 atk=19 def=4  hpLeft=78
-  humain/humain_cotier/magicien/magicien_givre  hp=59 atk=21 def=4  hpLeft=78
-  humain/humain_cotier/guerrier/guerrier_rempart  hp=89 atk=16 def=7  hpLeft=108
-  humain/humain_cotier/guerrier/guerrier_berserker  hp=84 atk=18 def=7  hpLeft=103
-  humain/humain_cotier/guerrier/guerrier_duelliste  hp=84 atk=16 def=7  hpLeft=103
-  humain/humain_cotier/rodeur/rodeur_ombre  hp=67 atk=20 def=6  hpLeft=86
-  humain/humain_cotier/rodeur/rodeur_traqueur  hp=67 atk=20 def=6  hpLeft=86
-  humain/humain_cotier/rodeur/rodeur_charmeur  hp=67 atk=18 def=5  hpLeft=86
-  humain/humain_cotier/clerc/clerc_aube  hp=73 atk=16 def=6  hpLeft=92
-  humain/humain_cotier/clerc/clerc_inquisiteur  hp=73 atk=14 def=6  hpLeft=92
-  humain/humain_cotier/clerc/clerc_tombes  hp=73 atk=16 def=6  hpLeft=92
-  humain/humain_cotier/occultiste/occultiste_abysse  hp=67 atk=21 def=4  hpLeft=86
-  humain/humain_cotier/occultiste/occultiste_sang  hp=67 atk=21 def=4  hpLeft=86
-  humain/humain_cotier/occultiste/occultiste_astres  hp=67 atk=21 def=4  hpLeft=86
-  elfe/elfe_solaire/magicien/magicien_tenebres  hp=54 atk=21 def=3  hpLeft=73
-  elfe/elfe_solaire/magicien/magicien_foudre  hp=54 atk=21 def=4  hpLeft=73
-  elfe/elfe_solaire/guerrier/guerrier_duelliste  hp=79 atk=16 def=7  hpLeft=98
-  elfe/elfe_solaire/rodeur/rodeur_ombre  hp=62 atk=20 def=6  hpLeft=81
-  elfe/elfe_solaire/rodeur/rodeur_traqueur  hp=62 atk=18 def=5  hpLeft=81
-  elfe/elfe_solaire/rodeur/rodeur_charmeur  hp=62 atk=18 def=5  hpLeft=81
-  elfe/elfe_solaire/clerc/clerc_aube  hp=73 atk=14 def=5  hpLeft=92
-  elfe/elfe_solaire/clerc/clerc_inquisiteur  hp=68 atk=14 def=5  hpLeft=87
-  elfe/elfe_solaire/clerc/clerc_tombes  hp=68 atk=14 def=5  hpLeft=87
-  elfe/elfe_solaire/occultiste/occultiste_astres  hp=62 atk=23 def=3  hpLeft=81
-  elfe/elfe_sylvain/magicien/magicien_feu  hp=54 atk=21 def=4  hpLeft=73
-  elfe/elfe_sylvain/magicien/magicien_tenebres  hp=54 atk=19 def=4  hpLeft=73
-  elfe/elfe_sylvain/magicien/magicien_foudre  hp=54 atk=19 def=4  hpLeft=73
-  elfe/elfe_sylvain/magicien/magicien_givre  hp=59 atk=21 def=4  hpLeft=78
-  elfe/elfe_sylvain/guerrier/guerrier_rempart  hp=89 atk=14 def=7  hpLeft=108
-  elfe/elfe_sylvain/guerrier/guerrier_berserker  hp=79 atk=18 def=7  hpLeft=98
-  elfe/elfe_sylvain/guerrier/guerrier_duelliste  hp=79 atk=16 def=7  hpLeft=98
-  elfe/elfe_sylvain/rodeur/rodeur_ombre  hp=62 atk=22 def=6  hpLeft=81
-  elfe/elfe_sylvain/rodeur/rodeur_traqueur  hp=62 atk=22 def=6  hpLeft=81
-  elfe/elfe_sylvain/rodeur/rodeur_charmeur  hp=62 atk=20 def=6  hpLeft=81
-  elfe/elfe_sylvain/clerc/clerc_aube  hp=73 atk=16 def=6  hpLeft=92
-  elfe/elfe_sylvain/clerc/clerc_inquisiteur  hp=68 atk=14 def=6  hpLeft=87
-  elfe/elfe_sylvain/clerc/clerc_tombes  hp=68 atk=16 def=6  hpLeft=87
-  elfe/elfe_sylvain/occultiste/occultiste_abysse  hp=62 atk=23 def=4  hpLeft=81
-  elfe/elfe_sylvain/occultiste/occultiste_sang  hp=67 atk=23 def=4  hpLeft=86
-  elfe/elfe_sylvain/occultiste/occultiste_astres  hp=62 atk=21 def=4  hpLeft=81
-  elfe/elfe_noir/magicien/magicien_feu  hp=54 atk=23 def=4  hpLeft=73
-  elfe/elfe_noir/magicien/magicien_tenebres  hp=54 atk=21 def=4  hpLeft=73
-  elfe/elfe_noir/magicien/magicien_foudre  hp=54 atk=21 def=4  hpLeft=73
-  elfe/elfe_noir/magicien/magicien_givre  hp=59 atk=23 def=4  hpLeft=78
-  elfe/elfe_noir/guerrier/guerrier_rempart  hp=89 atk=14 def=7  hpLeft=108
-  elfe/elfe_noir/guerrier/guerrier_berserker  hp=79 atk=18 def=7  hpLeft=98
-  elfe/elfe_noir/guerrier/guerrier_duelliste  hp=79 atk=16 def=7  hpLeft=98
-  elfe/elfe_noir/rodeur/rodeur_ombre  hp=62 atk=22 def=6  hpLeft=81
-  elfe/elfe_noir/rodeur/rodeur_traqueur  hp=62 atk=20 def=6  hpLeft=81
-  elfe/elfe_noir/rodeur/rodeur_charmeur  hp=62 atk=20 def=6  hpLeft=81
-  elfe/elfe_noir/clerc/clerc_aube  hp=73 atk=14 def=6  hpLeft=92
-  elfe/elfe_noir/clerc/clerc_inquisiteur  hp=68 atk=14 def=6  hpLeft=87
-  elfe/elfe_noir/clerc/clerc_tombes  hp=68 atk=14 def=6  hpLeft=87
-  elfe/elfe_noir/occultiste/occultiste_abysse  hp=62 atk=21 def=4  hpLeft=81
-  elfe/elfe_noir/occultiste/occultiste_sang  hp=67 atk=21 def=4  hpLeft=86
-  elfe/elfe_noir/occultiste/occultiste_astres  hp=62 atk=21 def=4  hpLeft=81
-  orc/orc_steppes/magicien/magicien_tenebres  hp=64 atk=19 def=3  hpLeft=83
-  orc/orc_steppes/magicien/magicien_foudre  hp=64 atk=19 def=4  hpLeft=83
-  orc/orc_steppes/guerrier/guerrier_duelliste  hp=89 atk=22 def=7  hpLeft=108
-  orc/orc_steppes/rodeur/rodeur_ombre  hp=72 atk=20 def=6  hpLeft=91
-  orc/orc_steppes/rodeur/rodeur_traqueur  hp=72 atk=18 def=5  hpLeft=91
-  orc/orc_steppes/rodeur/rodeur_charmeur  hp=72 atk=18 def=5  hpLeft=91
-  orc/orc_steppes/clerc/clerc_aube  hp=83 atk=14 def=5  hpLeft=102
-  orc/orc_steppes/clerc/clerc_inquisiteur  hp=78 atk=14 def=5  hpLeft=97
-  orc/orc_steppes/clerc/clerc_tombes  hp=78 atk=14 def=5  hpLeft=97
-  orc/orc_steppes/occultiste/occultiste_astres  hp=72 atk=17 def=3  hpLeft=91
-  orc/orc_fer/magicien/magicien_foudre  hp=69 atk=19 def=3  hpLeft=88
-  orc/orc_fer/guerrier/guerrier_duelliste  hp=94 atk=20 def=6  hpLeft=113
-  orc/orc_fer/rodeur/rodeur_ombre  hp=77 atk=18 def=5  hpLeft=96
-  orc/orc_fer/rodeur/rodeur_traqueur  hp=77 atk=16 def=5  hpLeft=96
-  orc/orc_fer/rodeur/rodeur_charmeur  hp=77 atk=16 def=5  hpLeft=96
-  orc/orc_cendres/magicien/magicien_foudre  hp=64 atk=19 def=3  hpLeft=83
-  orc/orc_cendres/guerrier/guerrier_duelliste  hp=89 atk=22 def=6  hpLeft=108
-  orc/orc_cendres/rodeur/rodeur_ombre  hp=72 atk=18 def=5  hpLeft=91
-  orc/orc_cendres/rodeur/rodeur_traqueur  hp=72 atk=16 def=5  hpLeft=91
-  orc/orc_cendres/rodeur/rodeur_charmeur  hp=72 atk=16 def=5  hpLeft=91
-  squelette/squelette_chevalier/magicien/magicien_foudre  hp=64 atk=21 def=3  hpLeft=83
-  squelette/squelette_chevalier/guerrier/guerrier_duelliste  hp=89 atk=18 def=6  hpLeft=108
-  squelette/squelette_chevalier/rodeur/rodeur_ombre  hp=72 atk=18 def=5  hpLeft=91
-  squelette/squelette_chevalier/rodeur/rodeur_traqueur  hp=72 atk=16 def=5  hpLeft=91
-  squelette/squelette_chevalier/rodeur/rodeur_charmeur  hp=72 atk=16 def=5  hpLeft=91
-  squelette/squelette_erudit/magicien/magicien_foudre  hp=59 atk=23 def=3  hpLeft=78
-  squelette/squelette_erudit/guerrier/guerrier_duelliste  hp=84 atk=16 def=6  hpLeft=103
-  squelette/squelette_erudit/rodeur/rodeur_ombre  hp=67 atk=18 def=5  hpLeft=86
-  squelette/squelette_erudit/rodeur/rodeur_traqueur  hp=67 atk=16 def=5  hpLeft=86
-  squelette/squelette_erudit/rodeur/rodeur_charmeur  hp=67 atk=16 def=5  hpLeft=86
-  squelette/squelette_erudit/clerc/clerc_aube  hp=78 atk=18 def=5  hpLeft=97
-  squelette/squelette_erudit/clerc/clerc_inquisiteur  hp=73 atk=18 def=5  hpLeft=92
-  squelette/squelette_erudit/clerc/clerc_tombes  hp=73 atk=18 def=5  hpLeft=92
-  squelette/squelette_spectre/magicien/magicien_feu  hp=59 atk=23 def=4  hpLeft=78
-  squelette/squelette_spectre/magicien/magicien_tenebres  hp=59 atk=21 def=4  hpLeft=78
-  squelette/squelette_spectre/magicien/magicien_foudre  hp=59 atk=21 def=4  hpLeft=78
-  squelette/squelette_spectre/magicien/magicien_givre  hp=64 atk=23 def=4  hpLeft=83
-  squelette/squelette_spectre/guerrier/guerrier_rempart  hp=94 atk=14 def=7  hpLeft=113
-  squelette/squelette_spectre/guerrier/guerrier_berserker  hp=84 atk=18 def=7  hpLeft=103
-  squelette/squelette_spectre/guerrier/guerrier_duelliste  hp=84 atk=16 def=7  hpLeft=103
-  squelette/squelette_spectre/rodeur/rodeur_ombre  hp=67 atk=20 def=6  hpLeft=86
-  squelette/squelette_spectre/rodeur/rodeur_traqueur  hp=67 atk=20 def=6  hpLeft=86
-  squelette/squelette_spectre/rodeur/rodeur_charmeur  hp=67 atk=18 def=5  hpLeft=86
-  squelette/squelette_spectre/clerc/clerc_aube  hp=78 atk=16 def=6  hpLeft=97
-  squelette/squelette_spectre/clerc/clerc_inquisiteur  hp=73 atk=16 def=6  hpLeft=92
-  squelette/squelette_spectre/clerc/clerc_tombes  hp=73 atk=16 def=6  hpLeft=92
-  squelette/squelette_spectre/occultiste/occultiste_abysse  hp=67 atk=17 def=4  hpLeft=86
-  squelette/squelette_spectre/occultiste/occultiste_sang  hp=72 atk=17 def=4  hpLeft=91
-  squelette/squelette_spectre/occultiste/occultiste_astres  hp=67 atk=15 def=4  hpLeft=86
-  nain/nain_profondeurs/magicien/magicien_foudre  hp=69 atk=19 def=3  hpLeft=88
-  nain/nain_profondeurs/guerrier/guerrier_duelliste  hp=94 atk=18 def=6  hpLeft=113
-  nain/nain_profondeurs/rodeur/rodeur_ombre  hp=77 atk=16 def=5  hpLeft=96
-  nain/nain_profondeurs/rodeur/rodeur_traqueur  hp=77 atk=16 def=5  hpLeft=96
-  nain/nain_profondeurs/rodeur/rodeur_charmeur  hp=77 atk=14 def=4  hpLeft=96
-  nain/nain_profondeurs/clerc/clerc_aube  hp=83 atk=18 def=5  hpLeft=102
-  nain/nain_profondeurs/clerc/clerc_tombes  hp=83 atk=18 def=5  hpLeft=102
-  nain/nain_forges/magicien/magicien_foudre  hp=64 atk=19 def=3  hpLeft=83
-  nain/nain_forges/guerrier/guerrier_duelliste  hp=89 atk=20 def=6  hpLeft=108
-  nain/nain_forges/rodeur/rodeur_ombre  hp=72 atk=16 def=5  hpLeft=91
-  nain/nain_forges/rodeur/rodeur_traqueur  hp=72 atk=16 def=5  hpLeft=91
-  nain/nain_forges/rodeur/rodeur_charmeur  hp=72 atk=14 def=4  hpLeft=91
+  humain/humain_imperial/magicien/magicien_feu  hp=59 atk=21 def=3  hpLeft=92
+  humain/humain_imperial/magicien/magicien_tenebres  hp=59 atk=21 def=3  hpLeft=92
+  humain/humain_imperial/magicien/magicien_foudre  hp=59 atk=21 def=3  hpLeft=92
+  humain/humain_imperial/magicien/magicien_givre  hp=59 atk=21 def=3  hpLeft=92
+  humain/humain_imperial/guerrier/guerrier_duelliste  hp=84 atk=16 def=6  hpLeft=117
+  humain/humain_imperial/rodeur/rodeur_ombre  hp=67 atk=18 def=5  hpLeft=100
+  humain/humain_imperial/rodeur/rodeur_traqueur  hp=67 atk=18 def=5  hpLeft=100
+  humain/humain_imperial/rodeur/rodeur_charmeur  hp=67 atk=16 def=5  hpLeft=100
+  humain/humain_imperial/clerc/clerc_aube  hp=73 atk=16 def=5  hpLeft=106
+  humain/humain_imperial/clerc/clerc_inquisiteur  hp=73 atk=14 def=5  hpLeft=106
+  humain/humain_imperial/clerc/clerc_tombes  hp=73 atk=16 def=5  hpLeft=106
+  humain/humain_imperial/occultiste/occultiste_astres  hp=67 atk=21 def=3  hpLeft=100
+  humain/humain_nordique/magicien/magicien_feu  hp=59 atk=21 def=3  hpLeft=92
+  humain/humain_nordique/magicien/magicien_tenebres  hp=59 atk=19 def=3  hpLeft=92
+  humain/humain_nordique/magicien/magicien_foudre  hp=59 atk=19 def=3  hpLeft=92
+  humain/humain_nordique/magicien/magicien_givre  hp=64 atk=21 def=3  hpLeft=97
+  humain/humain_nordique/guerrier/guerrier_duelliste  hp=84 atk=18 def=6  hpLeft=117
+  humain/humain_nordique/rodeur/rodeur_ombre  hp=67 atk=18 def=5  hpLeft=100
+  humain/humain_nordique/rodeur/rodeur_traqueur  hp=67 atk=18 def=5  hpLeft=100
+  humain/humain_nordique/rodeur/rodeur_charmeur  hp=67 atk=16 def=5  hpLeft=100
+  humain/humain_nordique/clerc/clerc_aube  hp=78 atk=16 def=5  hpLeft=111
+  humain/humain_nordique/clerc/clerc_inquisiteur  hp=73 atk=14 def=5  hpLeft=106
+  humain/humain_nordique/clerc/clerc_tombes  hp=73 atk=16 def=5  hpLeft=106
+  humain/humain_nordique/occultiste/occultiste_astres  hp=67 atk=19 def=3  hpLeft=100
+  humain/humain_cotier/magicien/magicien_feu  hp=59 atk=21 def=4  hpLeft=92
+  humain/humain_cotier/magicien/magicien_tenebres  hp=59 atk=19 def=4  hpLeft=92
+  humain/humain_cotier/magicien/magicien_foudre  hp=59 atk=19 def=4  hpLeft=92
+  humain/humain_cotier/magicien/magicien_givre  hp=59 atk=21 def=4  hpLeft=92
+  humain/humain_cotier/guerrier/guerrier_rempart  hp=89 atk=16 def=7  hpLeft=122
+  humain/humain_cotier/guerrier/guerrier_berserker  hp=84 atk=18 def=7  hpLeft=117
+  humain/humain_cotier/guerrier/guerrier_duelliste  hp=84 atk=16 def=7  hpLeft=117
+  humain/humain_cotier/rodeur/rodeur_ombre  hp=67 atk=20 def=6  hpLeft=100
+  humain/humain_cotier/rodeur/rodeur_traqueur  hp=67 atk=20 def=6  hpLeft=100
+  humain/humain_cotier/rodeur/rodeur_charmeur  hp=67 atk=18 def=5  hpLeft=100
+  humain/humain_cotier/clerc/clerc_aube  hp=73 atk=16 def=6  hpLeft=106
+  humain/humain_cotier/clerc/clerc_inquisiteur  hp=73 atk=14 def=6  hpLeft=106
+  humain/humain_cotier/clerc/clerc_tombes  hp=73 atk=16 def=6  hpLeft=106
+  humain/humain_cotier/occultiste/occultiste_abysse  hp=67 atk=21 def=4  hpLeft=100
+  humain/humain_cotier/occultiste/occultiste_sang  hp=67 atk=21 def=4  hpLeft=100
+  humain/humain_cotier/occultiste/occultiste_astres  hp=67 atk=21 def=4  hpLeft=100
+  elfe/elfe_solaire/magicien/magicien_tenebres  hp=54 atk=21 def=3  hpLeft=87
+  elfe/elfe_solaire/magicien/magicien_foudre  hp=54 atk=21 def=4  hpLeft=87
+  elfe/elfe_solaire/guerrier/guerrier_duelliste  hp=79 atk=16 def=7  hpLeft=112
+  elfe/elfe_solaire/rodeur/rodeur_ombre  hp=62 atk=20 def=6  hpLeft=95
+  elfe/elfe_solaire/rodeur/rodeur_traqueur  hp=62 atk=18 def=5  hpLeft=95
+  elfe/elfe_solaire/rodeur/rodeur_charmeur  hp=62 atk=18 def=5  hpLeft=95
+  elfe/elfe_solaire/clerc/clerc_aube  hp=73 atk=14 def=5  hpLeft=106
+  elfe/elfe_solaire/clerc/clerc_inquisiteur  hp=68 atk=14 def=5  hpLeft=101
+  elfe/elfe_solaire/clerc/clerc_tombes  hp=68 atk=14 def=5  hpLeft=101
+  elfe/elfe_solaire/occultiste/occultiste_astres  hp=62 atk=23 def=3  hpLeft=95
+  elfe/elfe_sylvain/magicien/magicien_feu  hp=54 atk=21 def=4  hpLeft=87
+  elfe/elfe_sylvain/magicien/magicien_tenebres  hp=54 atk=19 def=4  hpLeft=87
+  elfe/elfe_sylvain/magicien/magicien_foudre  hp=54 atk=19 def=4  hpLeft=87
+  elfe/elfe_sylvain/magicien/magicien_givre  hp=59 atk=21 def=4  hpLeft=92
+  elfe/elfe_sylvain/guerrier/guerrier_rempart  hp=89 atk=14 def=7  hpLeft=122
+  elfe/elfe_sylvain/guerrier/guerrier_berserker  hp=79 atk=18 def=7  hpLeft=112
+  elfe/elfe_sylvain/guerrier/guerrier_duelliste  hp=79 atk=16 def=7  hpLeft=112
+  elfe/elfe_sylvain/rodeur/rodeur_ombre  hp=62 atk=22 def=6  hpLeft=95
+  elfe/elfe_sylvain/rodeur/rodeur_traqueur  hp=62 atk=22 def=6  hpLeft=95
+  elfe/elfe_sylvain/rodeur/rodeur_charmeur  hp=62 atk=20 def=6  hpLeft=95
+  elfe/elfe_sylvain/clerc/clerc_aube  hp=73 atk=16 def=6  hpLeft=106
+  elfe/elfe_sylvain/clerc/clerc_inquisiteur  hp=68 atk=14 def=6  hpLeft=101
+  elfe/elfe_sylvain/clerc/clerc_tombes  hp=68 atk=16 def=6  hpLeft=101
+  elfe/elfe_sylvain/occultiste/occultiste_abysse  hp=62 atk=23 def=4  hpLeft=95
+  elfe/elfe_sylvain/occultiste/occultiste_sang  hp=67 atk=23 def=4  hpLeft=100
+  elfe/elfe_sylvain/occultiste/occultiste_astres  hp=62 atk=21 def=4  hpLeft=95
+  elfe/elfe_noir/magicien/magicien_feu  hp=54 atk=23 def=4  hpLeft=87
+  elfe/elfe_noir/magicien/magicien_tenebres  hp=54 atk=21 def=4  hpLeft=87
+  elfe/elfe_noir/magicien/magicien_foudre  hp=54 atk=21 def=4  hpLeft=87
+  elfe/elfe_noir/magicien/magicien_givre  hp=59 atk=23 def=4  hpLeft=92
+  elfe/elfe_noir/guerrier/guerrier_rempart  hp=89 atk=14 def=7  hpLeft=122
+  elfe/elfe_noir/guerrier/guerrier_berserker  hp=79 atk=18 def=7  hpLeft=112
+  elfe/elfe_noir/guerrier/guerrier_duelliste  hp=79 atk=16 def=7  hpLeft=112
+  elfe/elfe_noir/rodeur/rodeur_ombre  hp=62 atk=22 def=6  hpLeft=95
+  elfe/elfe_noir/rodeur/rodeur_traqueur  hp=62 atk=20 def=6  hpLeft=95
+  elfe/elfe_noir/rodeur/rodeur_charmeur  hp=62 atk=20 def=6  hpLeft=95
+  elfe/elfe_noir/clerc/clerc_aube  hp=73 atk=14 def=6  hpLeft=106
+  elfe/elfe_noir/clerc/clerc_inquisiteur  hp=68 atk=14 def=6  hpLeft=101
+  elfe/elfe_noir/clerc/clerc_tombes  hp=68 atk=14 def=6  hpLeft=101
+  elfe/elfe_noir/occultiste/occultiste_abysse  hp=62 atk=21 def=4  hpLeft=95
+  elfe/elfe_noir/occultiste/occultiste_sang  hp=67 atk=21 def=4  hpLeft=100
+  elfe/elfe_noir/occultiste/occultiste_astres  hp=62 atk=21 def=4  hpLeft=95
+  orc/orc_steppes/magicien/magicien_tenebres  hp=64 atk=19 def=3  hpLeft=87
+  orc/orc_steppes/magicien/magicien_foudre  hp=64 atk=19 def=4  hpLeft=87
+  orc/orc_steppes/guerrier/guerrier_duelliste  hp=89 atk=22 def=7  hpLeft=112
+  orc/orc_steppes/rodeur/rodeur_ombre  hp=72 atk=20 def=6  hpLeft=95
+  orc/orc_steppes/rodeur/rodeur_traqueur  hp=72 atk=18 def=5  hpLeft=95
+  orc/orc_steppes/rodeur/rodeur_charmeur  hp=72 atk=18 def=5  hpLeft=95
+  orc/orc_steppes/clerc/clerc_aube  hp=83 atk=14 def=5  hpLeft=106
+  orc/orc_steppes/clerc/clerc_inquisiteur  hp=78 atk=14 def=5  hpLeft=101
+  orc/orc_steppes/clerc/clerc_tombes  hp=78 atk=14 def=5  hpLeft=101
+  orc/orc_steppes/occultiste/occultiste_astres  hp=72 atk=17 def=3  hpLeft=95
+  orc/orc_fer/magicien/magicien_foudre  hp=69 atk=19 def=3  hpLeft=92
+  orc/orc_fer/guerrier/guerrier_duelliste  hp=94 atk=20 def=6  hpLeft=117
+  orc/orc_fer/rodeur/rodeur_ombre  hp=77 atk=18 def=5  hpLeft=100
+  orc/orc_fer/rodeur/rodeur_traqueur  hp=77 atk=16 def=5  hpLeft=100
+  orc/orc_fer/rodeur/rodeur_charmeur  hp=77 atk=16 def=5  hpLeft=100
+  orc/orc_cendres/magicien/magicien_foudre  hp=64 atk=19 def=3  hpLeft=87
+  orc/orc_cendres/guerrier/guerrier_duelliste  hp=89 atk=22 def=6  hpLeft=112
+  orc/orc_cendres/rodeur/rodeur_ombre  hp=72 atk=18 def=5  hpLeft=95
+  orc/orc_cendres/rodeur/rodeur_traqueur  hp=72 atk=16 def=5  hpLeft=95
+  orc/orc_cendres/rodeur/rodeur_charmeur  hp=72 atk=16 def=5  hpLeft=95
+  squelette/squelette_chevalier/magicien/magicien_foudre  hp=64 atk=21 def=3  hpLeft=105
+  squelette/squelette_chevalier/guerrier/guerrier_duelliste  hp=89 atk=18 def=6  hpLeft=130
+  squelette/squelette_chevalier/rodeur/rodeur_ombre  hp=72 atk=18 def=5  hpLeft=113
+  squelette/squelette_chevalier/rodeur/rodeur_traqueur  hp=72 atk=16 def=5  hpLeft=113
+  squelette/squelette_chevalier/rodeur/rodeur_charmeur  hp=72 atk=16 def=5  hpLeft=113
+  squelette/squelette_erudit/magicien/magicien_foudre  hp=59 atk=23 def=3  hpLeft=100
+  squelette/squelette_erudit/guerrier/guerrier_duelliste  hp=84 atk=16 def=6  hpLeft=125
+  squelette/squelette_erudit/rodeur/rodeur_ombre  hp=67 atk=18 def=5  hpLeft=108
+  squelette/squelette_erudit/rodeur/rodeur_traqueur  hp=67 atk=16 def=5  hpLeft=108
+  squelette/squelette_erudit/rodeur/rodeur_charmeur  hp=67 atk=16 def=5  hpLeft=108
+  squelette/squelette_erudit/clerc/clerc_aube  hp=78 atk=18 def=5  hpLeft=119
+  squelette/squelette_erudit/clerc/clerc_inquisiteur  hp=73 atk=18 def=5  hpLeft=114
+  squelette/squelette_erudit/clerc/clerc_tombes  hp=73 atk=18 def=5  hpLeft=114
+  squelette/squelette_spectre/magicien/magicien_feu  hp=59 atk=23 def=4  hpLeft=100
+  squelette/squelette_spectre/magicien/magicien_tenebres  hp=59 atk=21 def=4  hpLeft=100
+  squelette/squelette_spectre/magicien/magicien_foudre  hp=59 atk=21 def=4  hpLeft=100
+  squelette/squelette_spectre/magicien/magicien_givre  hp=64 atk=23 def=4  hpLeft=105
+  squelette/squelette_spectre/guerrier/guerrier_rempart  hp=94 atk=14 def=7  hpLeft=135
+  squelette/squelette_spectre/guerrier/guerrier_berserker  hp=84 atk=18 def=7  hpLeft=125
+  squelette/squelette_spectre/guerrier/guerrier_duelliste  hp=84 atk=16 def=7  hpLeft=125
+  squelette/squelette_spectre/rodeur/rodeur_ombre  hp=67 atk=20 def=6  hpLeft=108
+  squelette/squelette_spectre/rodeur/rodeur_traqueur  hp=67 atk=20 def=6  hpLeft=108
+  squelette/squelette_spectre/rodeur/rodeur_charmeur  hp=67 atk=18 def=5  hpLeft=108
+  squelette/squelette_spectre/clerc/clerc_aube  hp=78 atk=16 def=6  hpLeft=119
+  squelette/squelette_spectre/clerc/clerc_inquisiteur  hp=73 atk=16 def=6  hpLeft=114
+  squelette/squelette_spectre/clerc/clerc_tombes  hp=73 atk=16 def=6  hpLeft=114
+  squelette/squelette_spectre/occultiste/occultiste_abysse  hp=67 atk=17 def=4  hpLeft=108
+  squelette/squelette_spectre/occultiste/occultiste_sang  hp=72 atk=17 def=4  hpLeft=113
+  squelette/squelette_spectre/occultiste/occultiste_astres  hp=67 atk=15 def=4  hpLeft=108
+  nain/nain_profondeurs/magicien/magicien_foudre  hp=69 atk=19 def=3  hpLeft=102
+  nain/nain_profondeurs/guerrier/guerrier_duelliste  hp=94 atk=18 def=6  hpLeft=127
+  nain/nain_profondeurs/rodeur/rodeur_ombre  hp=77 atk=16 def=5  hpLeft=110
+  nain/nain_profondeurs/rodeur/rodeur_traqueur  hp=77 atk=16 def=5  hpLeft=110
+  nain/nain_profondeurs/rodeur/rodeur_charmeur  hp=77 atk=14 def=4  hpLeft=110
+  nain/nain_profondeurs/clerc/clerc_aube  hp=83 atk=18 def=5  hpLeft=116
+  nain/nain_profondeurs/clerc/clerc_tombes  hp=83 atk=18 def=5  hpLeft=116
+  nain/nain_forges/magicien/magicien_foudre  hp=64 atk=19 def=3  hpLeft=97
+  nain/nain_forges/guerrier/guerrier_duelliste  hp=89 atk=20 def=6  hpLeft=122
+  nain/nain_forges/rodeur/rodeur_ombre  hp=72 atk=16 def=5  hpLeft=105
+  nain/nain_forges/rodeur/rodeur_traqueur  hp=72 atk=16 def=5  hpLeft=105
+  nain/nain_forges/rodeur/rodeur_charmeur  hp=72 atk=14 def=4  hpLeft=105
 
 === Builds qui GAGNENT en full 2v2 ===
 143/224
-  humain/humain_imperial/magicien/magicien_feu  hpLeft=78
-  humain/humain_imperial/magicien/magicien_tenebres  hpLeft=78
-  humain/humain_imperial/magicien/magicien_foudre  hpLeft=78
-  humain/humain_imperial/magicien/magicien_givre  hpLeft=78
-  humain/humain_imperial/guerrier/guerrier_duelliste  hpLeft=103
-  humain/humain_imperial/rodeur/rodeur_ombre  hpLeft=86
-  humain/humain_imperial/rodeur/rodeur_traqueur  hpLeft=86
-  humain/humain_imperial/rodeur/rodeur_charmeur  hpLeft=86
-  humain/humain_imperial/clerc/clerc_aube  hpLeft=92
-  humain/humain_imperial/clerc/clerc_inquisiteur  hpLeft=92
-  humain/humain_imperial/clerc/clerc_tombes  hpLeft=92
-  humain/humain_imperial/occultiste/occultiste_astres  hpLeft=86
-  humain/humain_nordique/magicien/magicien_feu  hpLeft=78
-  humain/humain_nordique/magicien/magicien_tenebres  hpLeft=78
-  humain/humain_nordique/magicien/magicien_foudre  hpLeft=78
-  humain/humain_nordique/magicien/magicien_givre  hpLeft=83
-  humain/humain_nordique/guerrier/guerrier_duelliste  hpLeft=103
-  humain/humain_nordique/rodeur/rodeur_ombre  hpLeft=86
-  humain/humain_nordique/rodeur/rodeur_traqueur  hpLeft=86
-  humain/humain_nordique/rodeur/rodeur_charmeur  hpLeft=86
-  humain/humain_nordique/clerc/clerc_aube  hpLeft=97
-  humain/humain_nordique/clerc/clerc_inquisiteur  hpLeft=92
-  humain/humain_nordique/clerc/clerc_tombes  hpLeft=92
-  humain/humain_nordique/occultiste/occultiste_astres  hpLeft=86
-  humain/humain_cotier/magicien/magicien_feu  hpLeft=78
-  humain/humain_cotier/magicien/magicien_tenebres  hpLeft=78
-  humain/humain_cotier/magicien/magicien_foudre  hpLeft=78
-  humain/humain_cotier/magicien/magicien_givre  hpLeft=78
-  humain/humain_cotier/guerrier/guerrier_rempart  hpLeft=108
-  humain/humain_cotier/guerrier/guerrier_berserker  hpLeft=103
-  humain/humain_cotier/guerrier/guerrier_duelliste  hpLeft=103
-  humain/humain_cotier/rodeur/rodeur_ombre  hpLeft=86
-  humain/humain_cotier/rodeur/rodeur_traqueur  hpLeft=86
-  humain/humain_cotier/rodeur/rodeur_charmeur  hpLeft=86
-  humain/humain_cotier/clerc/clerc_aube  hpLeft=92
-  humain/humain_cotier/clerc/clerc_inquisiteur  hpLeft=92
-  humain/humain_cotier/clerc/clerc_tombes  hpLeft=92
-  humain/humain_cotier/occultiste/occultiste_abysse  hpLeft=86
-  humain/humain_cotier/occultiste/occultiste_sang  hpLeft=86
-  humain/humain_cotier/occultiste/occultiste_astres  hpLeft=86
-  elfe/elfe_solaire/magicien/magicien_tenebres  hpLeft=73
-  elfe/elfe_solaire/magicien/magicien_foudre  hpLeft=73
-  elfe/elfe_solaire/guerrier/guerrier_duelliste  hpLeft=98
-  elfe/elfe_solaire/rodeur/rodeur_ombre  hpLeft=81
-  elfe/elfe_solaire/rodeur/rodeur_traqueur  hpLeft=81
-  elfe/elfe_solaire/rodeur/rodeur_charmeur  hpLeft=81
-  elfe/elfe_solaire/clerc/clerc_aube  hpLeft=92
-  elfe/elfe_solaire/clerc/clerc_inquisiteur  hpLeft=87
-  elfe/elfe_solaire/clerc/clerc_tombes  hpLeft=87
-  elfe/elfe_solaire/occultiste/occultiste_astres  hpLeft=81
-  elfe/elfe_sylvain/magicien/magicien_feu  hpLeft=73
-  elfe/elfe_sylvain/magicien/magicien_tenebres  hpLeft=73
-  elfe/elfe_sylvain/magicien/magicien_foudre  hpLeft=73
-  elfe/elfe_sylvain/magicien/magicien_givre  hpLeft=78
-  elfe/elfe_sylvain/guerrier/guerrier_rempart  hpLeft=108
-  elfe/elfe_sylvain/guerrier/guerrier_berserker  hpLeft=98
-  elfe/elfe_sylvain/guerrier/guerrier_duelliste  hpLeft=98
-  elfe/elfe_sylvain/rodeur/rodeur_ombre  hpLeft=81
-  elfe/elfe_sylvain/rodeur/rodeur_traqueur  hpLeft=81
-  elfe/elfe_sylvain/rodeur/rodeur_charmeur  hpLeft=81
-  elfe/elfe_sylvain/clerc/clerc_aube  hpLeft=92
-  elfe/elfe_sylvain/clerc/clerc_inquisiteur  hpLeft=87
-  elfe/elfe_sylvain/clerc/clerc_tombes  hpLeft=87
-  elfe/elfe_sylvain/occultiste/occultiste_abysse  hpLeft=81
-  elfe/elfe_sylvain/occultiste/occultiste_sang  hpLeft=86
-  elfe/elfe_sylvain/occultiste/occultiste_astres  hpLeft=81
-  elfe/elfe_noir/magicien/magicien_feu  hpLeft=73
-  elfe/elfe_noir/magicien/magicien_tenebres  hpLeft=73
-  elfe/elfe_noir/magicien/magicien_foudre  hpLeft=73
-  elfe/elfe_noir/magicien/magicien_givre  hpLeft=78
-  elfe/elfe_noir/guerrier/guerrier_rempart  hpLeft=108
-  elfe/elfe_noir/guerrier/guerrier_berserker  hpLeft=98
-  elfe/elfe_noir/guerrier/guerrier_duelliste  hpLeft=98
-  elfe/elfe_noir/rodeur/rodeur_ombre  hpLeft=81
-  elfe/elfe_noir/rodeur/rodeur_traqueur  hpLeft=81
-  elfe/elfe_noir/rodeur/rodeur_charmeur  hpLeft=81
-  elfe/elfe_noir/clerc/clerc_aube  hpLeft=92
-  elfe/elfe_noir/clerc/clerc_inquisiteur  hpLeft=87
-  elfe/elfe_noir/clerc/clerc_tombes  hpLeft=87
-  elfe/elfe_noir/occultiste/occultiste_abysse  hpLeft=81
-  elfe/elfe_noir/occultiste/occultiste_sang  hpLeft=86
-  elfe/elfe_noir/occultiste/occultiste_astres  hpLeft=81
-  orc/orc_steppes/magicien/magicien_tenebres  hpLeft=83
-  orc/orc_steppes/magicien/magicien_foudre  hpLeft=83
-  orc/orc_steppes/guerrier/guerrier_duelliste  hpLeft=108
-  orc/orc_steppes/rodeur/rodeur_ombre  hpLeft=91
-  orc/orc_steppes/rodeur/rodeur_traqueur  hpLeft=91
-  orc/orc_steppes/rodeur/rodeur_charmeur  hpLeft=91
-  orc/orc_steppes/clerc/clerc_aube  hpLeft=102
-  orc/orc_steppes/clerc/clerc_inquisiteur  hpLeft=97
-  orc/orc_steppes/clerc/clerc_tombes  hpLeft=97
-  orc/orc_steppes/occultiste/occultiste_astres  hpLeft=91
-  orc/orc_fer/magicien/magicien_foudre  hpLeft=88
-  orc/orc_fer/guerrier/guerrier_duelliste  hpLeft=113
-  orc/orc_fer/rodeur/rodeur_ombre  hpLeft=96
-  orc/orc_fer/rodeur/rodeur_traqueur  hpLeft=96
-  orc/orc_fer/rodeur/rodeur_charmeur  hpLeft=96
-  orc/orc_cendres/magicien/magicien_foudre  hpLeft=83
-  orc/orc_cendres/guerrier/guerrier_duelliste  hpLeft=108
-  orc/orc_cendres/rodeur/rodeur_ombre  hpLeft=91
-  orc/orc_cendres/rodeur/rodeur_traqueur  hpLeft=91
-  orc/orc_cendres/rodeur/rodeur_charmeur  hpLeft=91
-  squelette/squelette_chevalier/magicien/magicien_foudre  hpLeft=83
-  squelette/squelette_chevalier/guerrier/guerrier_duelliste  hpLeft=108
-  squelette/squelette_chevalier/rodeur/rodeur_ombre  hpLeft=91
-  squelette/squelette_chevalier/rodeur/rodeur_traqueur  hpLeft=91
-  squelette/squelette_chevalier/rodeur/rodeur_charmeur  hpLeft=91
-  squelette/squelette_erudit/magicien/magicien_foudre  hpLeft=78
-  squelette/squelette_erudit/guerrier/guerrier_duelliste  hpLeft=103
-  squelette/squelette_erudit/rodeur/rodeur_ombre  hpLeft=86
-  squelette/squelette_erudit/rodeur/rodeur_traqueur  hpLeft=86
-  squelette/squelette_erudit/rodeur/rodeur_charmeur  hpLeft=86
-  squelette/squelette_erudit/clerc/clerc_aube  hpLeft=108
-  squelette/squelette_erudit/clerc/clerc_inquisiteur  hpLeft=92
-  squelette/squelette_erudit/clerc/clerc_tombes  hpLeft=103
-  squelette/squelette_spectre/magicien/magicien_feu  hpLeft=78
-  squelette/squelette_spectre/magicien/magicien_tenebres  hpLeft=78
-  squelette/squelette_spectre/magicien/magicien_foudre  hpLeft=78
-  squelette/squelette_spectre/magicien/magicien_givre  hpLeft=83
-  squelette/squelette_spectre/guerrier/guerrier_rempart  hpLeft=113
-  squelette/squelette_spectre/guerrier/guerrier_berserker  hpLeft=103
-  squelette/squelette_spectre/guerrier/guerrier_duelliste  hpLeft=103
-  squelette/squelette_spectre/rodeur/rodeur_ombre  hpLeft=86
-  squelette/squelette_spectre/rodeur/rodeur_traqueur  hpLeft=86
-  squelette/squelette_spectre/rodeur/rodeur_charmeur  hpLeft=86
-  squelette/squelette_spectre/clerc/clerc_aube  hpLeft=97
-  squelette/squelette_spectre/clerc/clerc_inquisiteur  hpLeft=92
-  squelette/squelette_spectre/clerc/clerc_tombes  hpLeft=92
-  squelette/squelette_spectre/occultiste/occultiste_abysse  hpLeft=86
-  squelette/squelette_spectre/occultiste/occultiste_sang  hpLeft=91
-  squelette/squelette_spectre/occultiste/occultiste_astres  hpLeft=86
-  nain/nain_profondeurs/magicien/magicien_foudre  hpLeft=88
-  nain/nain_profondeurs/guerrier/guerrier_duelliste  hpLeft=113
-  nain/nain_profondeurs/rodeur/rodeur_ombre  hpLeft=96
-  nain/nain_profondeurs/rodeur/rodeur_traqueur  hpLeft=96
-  nain/nain_profondeurs/rodeur/rodeur_charmeur  hpLeft=96
-  nain/nain_profondeurs/clerc/clerc_aube  hpLeft=113
-  nain/nain_profondeurs/clerc/clerc_tombes  hpLeft=113
-  nain/nain_forges/magicien/magicien_foudre  hpLeft=83
-  nain/nain_forges/guerrier/guerrier_duelliste  hpLeft=108
-  nain/nain_forges/rodeur/rodeur_ombre  hpLeft=91
-  nain/nain_forges/rodeur/rodeur_traqueur  hpLeft=91
-  nain/nain_forges/rodeur/rodeur_charmeur  hpLeft=91
+  humain/humain_imperial/magicien/magicien_feu  hpLeft=106
+  humain/humain_imperial/magicien/magicien_tenebres  hpLeft=106
+  humain/humain_imperial/magicien/magicien_foudre  hpLeft=106
+  humain/humain_imperial/magicien/magicien_givre  hpLeft=106
+  humain/humain_imperial/guerrier/guerrier_duelliste  hpLeft=131
+  humain/humain_imperial/rodeur/rodeur_ombre  hpLeft=114
+  humain/humain_imperial/rodeur/rodeur_traqueur  hpLeft=114
+  humain/humain_imperial/rodeur/rodeur_charmeur  hpLeft=114
+  humain/humain_imperial/clerc/clerc_aube  hpLeft=120
+  humain/humain_imperial/clerc/clerc_inquisiteur  hpLeft=120
+  humain/humain_imperial/clerc/clerc_tombes  hpLeft=120
+  humain/humain_imperial/occultiste/occultiste_astres  hpLeft=114
+  humain/humain_nordique/magicien/magicien_feu  hpLeft=106
+  humain/humain_nordique/magicien/magicien_tenebres  hpLeft=106
+  humain/humain_nordique/magicien/magicien_foudre  hpLeft=106
+  humain/humain_nordique/magicien/magicien_givre  hpLeft=111
+  humain/humain_nordique/guerrier/guerrier_duelliste  hpLeft=131
+  humain/humain_nordique/rodeur/rodeur_ombre  hpLeft=114
+  humain/humain_nordique/rodeur/rodeur_traqueur  hpLeft=114
+  humain/humain_nordique/rodeur/rodeur_charmeur  hpLeft=114
+  humain/humain_nordique/clerc/clerc_aube  hpLeft=125
+  humain/humain_nordique/clerc/clerc_inquisiteur  hpLeft=120
+  humain/humain_nordique/clerc/clerc_tombes  hpLeft=120
+  humain/humain_nordique/occultiste/occultiste_astres  hpLeft=114
+  humain/humain_cotier/magicien/magicien_feu  hpLeft=106
+  humain/humain_cotier/magicien/magicien_tenebres  hpLeft=106
+  humain/humain_cotier/magicien/magicien_foudre  hpLeft=106
+  humain/humain_cotier/magicien/magicien_givre  hpLeft=106
+  humain/humain_cotier/guerrier/guerrier_rempart  hpLeft=136
+  humain/humain_cotier/guerrier/guerrier_berserker  hpLeft=131
+  humain/humain_cotier/guerrier/guerrier_duelliste  hpLeft=131
+  humain/humain_cotier/rodeur/rodeur_ombre  hpLeft=114
+  humain/humain_cotier/rodeur/rodeur_traqueur  hpLeft=114
+  humain/humain_cotier/rodeur/rodeur_charmeur  hpLeft=114
+  humain/humain_cotier/clerc/clerc_aube  hpLeft=120
+  humain/humain_cotier/clerc/clerc_inquisiteur  hpLeft=120
+  humain/humain_cotier/clerc/clerc_tombes  hpLeft=120
+  humain/humain_cotier/occultiste/occultiste_abysse  hpLeft=114
+  humain/humain_cotier/occultiste/occultiste_sang  hpLeft=114
+  humain/humain_cotier/occultiste/occultiste_astres  hpLeft=114
+  elfe/elfe_solaire/magicien/magicien_tenebres  hpLeft=101
+  elfe/elfe_solaire/magicien/magicien_foudre  hpLeft=101
+  elfe/elfe_solaire/guerrier/guerrier_duelliste  hpLeft=126
+  elfe/elfe_solaire/rodeur/rodeur_ombre  hpLeft=109
+  elfe/elfe_solaire/rodeur/rodeur_traqueur  hpLeft=109
+  elfe/elfe_solaire/rodeur/rodeur_charmeur  hpLeft=109
+  elfe/elfe_solaire/clerc/clerc_aube  hpLeft=120
+  elfe/elfe_solaire/clerc/clerc_inquisiteur  hpLeft=115
+  elfe/elfe_solaire/clerc/clerc_tombes  hpLeft=115
+  elfe/elfe_solaire/occultiste/occultiste_astres  hpLeft=109
+  elfe/elfe_sylvain/magicien/magicien_feu  hpLeft=101
+  elfe/elfe_sylvain/magicien/magicien_tenebres  hpLeft=101
+  elfe/elfe_sylvain/magicien/magicien_foudre  hpLeft=101
+  elfe/elfe_sylvain/magicien/magicien_givre  hpLeft=106
+  elfe/elfe_sylvain/guerrier/guerrier_rempart  hpLeft=136
+  elfe/elfe_sylvain/guerrier/guerrier_berserker  hpLeft=126
+  elfe/elfe_sylvain/guerrier/guerrier_duelliste  hpLeft=126
+  elfe/elfe_sylvain/rodeur/rodeur_ombre  hpLeft=109
+  elfe/elfe_sylvain/rodeur/rodeur_traqueur  hpLeft=109
+  elfe/elfe_sylvain/rodeur/rodeur_charmeur  hpLeft=109
+  elfe/elfe_sylvain/clerc/clerc_aube  hpLeft=120
+  elfe/elfe_sylvain/clerc/clerc_inquisiteur  hpLeft=115
+  elfe/elfe_sylvain/clerc/clerc_tombes  hpLeft=115
+  elfe/elfe_sylvain/occultiste/occultiste_abysse  hpLeft=109
+  elfe/elfe_sylvain/occultiste/occultiste_sang  hpLeft=114
+  elfe/elfe_sylvain/occultiste/occultiste_astres  hpLeft=109
+  elfe/elfe_noir/magicien/magicien_feu  hpLeft=101
+  elfe/elfe_noir/magicien/magicien_tenebres  hpLeft=101
+  elfe/elfe_noir/magicien/magicien_foudre  hpLeft=101
+  elfe/elfe_noir/magicien/magicien_givre  hpLeft=106
+  elfe/elfe_noir/guerrier/guerrier_rempart  hpLeft=136
+  elfe/elfe_noir/guerrier/guerrier_berserker  hpLeft=126
+  elfe/elfe_noir/guerrier/guerrier_duelliste  hpLeft=126
+  elfe/elfe_noir/rodeur/rodeur_ombre  hpLeft=109
+  elfe/elfe_noir/rodeur/rodeur_traqueur  hpLeft=109
+  elfe/elfe_noir/rodeur/rodeur_charmeur  hpLeft=109
+  elfe/elfe_noir/clerc/clerc_aube  hpLeft=120
+  elfe/elfe_noir/clerc/clerc_inquisiteur  hpLeft=115
+  elfe/elfe_noir/clerc/clerc_tombes  hpLeft=115
+  elfe/elfe_noir/occultiste/occultiste_abysse  hpLeft=109
+  elfe/elfe_noir/occultiste/occultiste_sang  hpLeft=114
+  elfe/elfe_noir/occultiste/occultiste_astres  hpLeft=109
+  orc/orc_steppes/magicien/magicien_tenebres  hpLeft=101
+  orc/orc_steppes/magicien/magicien_foudre  hpLeft=101
+  orc/orc_steppes/guerrier/guerrier_duelliste  hpLeft=126
+  orc/orc_steppes/rodeur/rodeur_ombre  hpLeft=109
+  orc/orc_steppes/rodeur/rodeur_traqueur  hpLeft=109
+  orc/orc_steppes/rodeur/rodeur_charmeur  hpLeft=109
+  orc/orc_steppes/clerc/clerc_aube  hpLeft=120
+  orc/orc_steppes/clerc/clerc_inquisiteur  hpLeft=115
+  orc/orc_steppes/clerc/clerc_tombes  hpLeft=115
+  orc/orc_steppes/occultiste/occultiste_astres  hpLeft=109
+  orc/orc_fer/magicien/magicien_foudre  hpLeft=106
+  orc/orc_fer/guerrier/guerrier_duelliste  hpLeft=131
+  orc/orc_fer/rodeur/rodeur_ombre  hpLeft=114
+  orc/orc_fer/rodeur/rodeur_traqueur  hpLeft=114
+  orc/orc_fer/rodeur/rodeur_charmeur  hpLeft=114
+  orc/orc_cendres/magicien/magicien_foudre  hpLeft=101
+  orc/orc_cendres/guerrier/guerrier_duelliste  hpLeft=126
+  orc/orc_cendres/rodeur/rodeur_ombre  hpLeft=109
+  orc/orc_cendres/rodeur/rodeur_traqueur  hpLeft=109
+  orc/orc_cendres/rodeur/rodeur_charmeur  hpLeft=109
+  squelette/squelette_chevalier/magicien/magicien_foudre  hpLeft=119
+  squelette/squelette_chevalier/guerrier/guerrier_duelliste  hpLeft=144
+  squelette/squelette_chevalier/rodeur/rodeur_ombre  hpLeft=127
+  squelette/squelette_chevalier/rodeur/rodeur_traqueur  hpLeft=127
+  squelette/squelette_chevalier/rodeur/rodeur_charmeur  hpLeft=127
+  squelette/squelette_erudit/magicien/magicien_foudre  hpLeft=114
+  squelette/squelette_erudit/guerrier/guerrier_duelliste  hpLeft=139
+  squelette/squelette_erudit/rodeur/rodeur_ombre  hpLeft=122
+  squelette/squelette_erudit/rodeur/rodeur_traqueur  hpLeft=122
+  squelette/squelette_erudit/rodeur/rodeur_charmeur  hpLeft=122
+  squelette/squelette_erudit/clerc/clerc_aube  hpLeft=133
+  squelette/squelette_erudit/clerc/clerc_inquisiteur  hpLeft=128
+  squelette/squelette_erudit/clerc/clerc_tombes  hpLeft=128
+  squelette/squelette_spectre/magicien/magicien_feu  hpLeft=114
+  squelette/squelette_spectre/magicien/magicien_tenebres  hpLeft=114
+  squelette/squelette_spectre/magicien/magicien_foudre  hpLeft=114
+  squelette/squelette_spectre/magicien/magicien_givre  hpLeft=119
+  squelette/squelette_spectre/guerrier/guerrier_rempart  hpLeft=149
+  squelette/squelette_spectre/guerrier/guerrier_berserker  hpLeft=139
+  squelette/squelette_spectre/guerrier/guerrier_duelliste  hpLeft=139
+  squelette/squelette_spectre/rodeur/rodeur_ombre  hpLeft=122
+  squelette/squelette_spectre/rodeur/rodeur_traqueur  hpLeft=122
+  squelette/squelette_spectre/rodeur/rodeur_charmeur  hpLeft=122
+  squelette/squelette_spectre/clerc/clerc_aube  hpLeft=133
+  squelette/squelette_spectre/clerc/clerc_inquisiteur  hpLeft=128
+  squelette/squelette_spectre/clerc/clerc_tombes  hpLeft=128
+  squelette/squelette_spectre/occultiste/occultiste_abysse  hpLeft=122
+  squelette/squelette_spectre/occultiste/occultiste_sang  hpLeft=127
+  squelette/squelette_spectre/occultiste/occultiste_astres  hpLeft=122
+  nain/nain_profondeurs/magicien/magicien_foudre  hpLeft=116
+  nain/nain_profondeurs/guerrier/guerrier_duelliste  hpLeft=141
+  nain/nain_profondeurs/rodeur/rodeur_ombre  hpLeft=124
+  nain/nain_profondeurs/rodeur/rodeur_traqueur  hpLeft=124
+  nain/nain_profondeurs/rodeur/rodeur_charmeur  hpLeft=124
+  nain/nain_profondeurs/clerc/clerc_aube  hpLeft=130
+  nain/nain_profondeurs/clerc/clerc_tombes  hpLeft=130
+  nain/nain_forges/magicien/magicien_foudre  hpLeft=111
+  nain/nain_forges/guerrier/guerrier_duelliste  hpLeft=136
+  nain/nain_forges/rodeur/rodeur_ombre  hpLeft=119
+  nain/nain_forges/rodeur/rodeur_traqueur  hpLeft=119
+  nain/nain_forges/rodeur/rodeur_charmeur  hpLeft=119
