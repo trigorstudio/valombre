@@ -188,7 +188,7 @@ export const ENEMIES: Record<string, EnemyDef> = {
     name: 'Roi Aldéric IV',
     title: 'Souverain de Valombre',
     zoneId: 'castle',
-    maxHp: 210,
+    maxHp: 500,
     attack: 25,
     defense: 9,
     speed: 14,

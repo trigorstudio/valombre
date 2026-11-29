@@ -577,8 +577,10 @@ const BustPortraitBase: React.FC<BustPortraitProps> = ({
 
   // artwork détouré généré (public/assets/portraits/) ; repli SVG si absent
   // joueur : variante de genre (femme/homme/neutre) puis repli sur le portrait générique de race
-  const artKeys =
-    kind === 'player'
+  const USE_GENERATED_ART = false; // repasser à true quand les portraits sont régénérés
+  const artKeys = !USE_GENERATED_ART
+    ? [undefined]
+    : kind === 'player'
       ? [
           `race_${race}_${gender === 'femme' ? 'femme' : gender === 'homme' ? 'homme' : 'neutre'}`,
           `race_${race}`,

@@ -11,9 +11,9 @@ foreach ($line in Get-Content $envFile) {
 }
 if (-not $key) { Write-Error "IMAGEROUTER_API_KEY vide dans .env" }
 
-$STYLE = "pen and ink illustration, rough sketchy pen linework with visible crosshatching, flat muted color fills, strong rim light, ambient occlusion shadows, dirty grimy textures, cartoonish proportions, dreamlike dark mood, graphic novel style"
+$STYLE = "franco-belgian bande dessinee cartoon style, clean expressive ink outlines with playful crosshatching, flat vivid saturated color fills, exaggerated cartoonish proportions, humorous dark fantasy mood, whimsical storybook look, not manga, not anime, not realistic"
 $NOTXT = "absolutely no text, no letters, no words, no readable signage, no watermarks, no signatures"
-$FRAMING = "waist-up portrait, isolated single character centered, plain solid pure black background, full head and shoulders visible, nothing cropped"
+$FRAMING = "waist-up portrait, three-quarter view, body and face turned toward the right side of the frame, gaze directed to the right, isolated single character centered, plain solid pure black background, full head and shoulders visible, nothing cropped"
 
 $PERSOS = @(
   # ---- PNJ ----

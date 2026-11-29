@@ -14,20 +14,58 @@ MAX_H = 900
 
 
 def detour(path: str, out: str):
+    from collections import deque
+
     img = Image.open(path).convert("RGB")
     px = img.load()
     w, h = img.size
+    lum = [[max(px[x, y]) for x in range(w)] for y in range(h)]
 
-    # luminance -> alpha : noir pur = transparent, sujet clair = opaque
+    # flood-fill depuis les bords : seul le fond sombre connecté devient transparent
+    # (les zones sombres du personnage — vêtements, ombres — restent opaques)
+    BG_LUM = 45
+    bg = [[False] * w for _ in range(h)]
+    q = deque()
+    for x in range(w):
+        for y in (0, h - 1):
+            if lum[y][x] <= BG_LUM and not bg[y][x]:
+                bg[y][x] = True
+                q.append((x, y))
+    for y in range(h):
+        for x in (0, w - 1):
+            if lum[y][x] <= BG_LUM and not bg[y][x]:
+                bg[y][x] = True
+                q.append((x, y))
+    while q:
+        x, y = q.popleft()
+        for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+            if 0 <= nx < w and 0 <= ny < h and not bg[ny][nx] and lum[ny][nx] <= BG_LUM:
+                bg[ny][nx] = True
+                q.append((nx, ny))
+
+    # érode le halo de rim light : pixels sombres adjacents au fond -> fond (2 passes)
+    for _ in range(2):
+        grow = []
+        for y in range(1, h - 1):
+            for x in range(1, w - 1):
+                if not bg[y][x] and lum[y][x] <= 80 and (
+                    bg[y - 1][x] or bg[y + 1][x] or bg[y][x - 1] or bg[y][x + 1]
+                ):
+                    grow.append((x, y))
+        for x, y in grow:
+            bg[y][x] = True
+
+    # supprime les poussières JPEG : pixel isolé entouré de fond -> fond
+    for y in range(1, h - 1):
+        for x in range(1, w - 1):
+            if not bg[y][x] and bg[y - 1][x] and bg[y + 1][x] and bg[y][x - 1] and bg[y][x + 1]:
+                bg[y][x] = True
+
     alpha = Image.new("L", (w, h))
     ap = alpha.load()
     for y in range(h):
         for x in range(w):
-            r, g, b = px[x, y]
-            lum = max(r, g, b)
-            # seuil doux : <18 transparent, >60 opaque, dégradé entre
-            a = 0 if lum <= 18 else 255 if lum >= 60 else int((lum - 18) * 255 / 42)
-            ap[x, y] = a
+            ap[x, y] = 0 if bg[y][x] else 255
 
     # lissage léger des contours
     alpha = alpha.filter(ImageFilter.GaussianBlur(1.2))

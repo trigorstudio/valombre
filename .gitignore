@@ -9,3 +9,4 @@ coverage/
 .aistudio/
 .playwright-mcp/
 tools/gen/
+tools/__pycache__/
