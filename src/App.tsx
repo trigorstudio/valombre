@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CharacterCreator } from './components/CharacterCreator';
 import { EndingModal } from './components/EndingModal';
+import { LoadingScreen } from './components/LoadingScreen';
 import { TitleScreen } from './components/TitleScreen';
 import { WorldViewport } from './components/WorldViewport';
+import { PRELOAD_IMAGES, PRELOAD_FETCHES } from './game/assetsManifest';
 import { recordEndingArchive } from './game/data/endingsData';
 import {
   computeDerivedStats,
@@ -55,12 +57,43 @@ export default function App() {
   }, []);
 
   const [, setOverrideTick] = useState(0);
+  const [loadState, setLoadState] = useState({ done: 0, total: 1, ready: false });
   useEffect(() => {
     initAudioUnlock();
     // public/dialogue-overrides.json (textes d'auteur exportés du mode admin) : applique + re-render
     initDialogueOverrides(() => setOverrideTick((t) => t + 1));
+
+    // Préchargement : images via Image(), musiques + voix via fetch, puis écran titre
+    let cancelled = false;
+    const total = PRELOAD_IMAGES.length + PRELOAD_FETCHES.length + 1;
+    let done = 0;
+    const tick = () => {
+      if (cancelled) return;
+      done += 1;
+      setLoadState({ done, total, ready: false });
+    };
+    const jobs: Promise<unknown>[] = PRELOAD_IMAGES.map(
+      (url) =>
+        new Promise<void>((res) => {
+          const img = new Image();
+          img.onload = img.onerror = () => {
+            tick();
+            res();
+          };
+          img.src = url;
+        })
+    );
+    for (const url of PRELOAD_FETCHES) {
+      jobs.push(fetch(url).then(tick).catch(tick));
+    }
     // public/dialogue-voices.json (voix enregistrées exportées du mode admin)
-    initVoiceLines();
+    jobs.push(initVoiceLines().then(tick).catch(tick));
+    Promise.all(jobs).then(() => {
+      if (!cancelled) setLoadState((s) => ({ ...s, ready: true }));
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {
@@ -110,7 +143,15 @@ export default function App() {
   );
 
   let content;
-  if (screenState === 'title') {
+  if (!loadState.ready && !autostart) {
+    content = (
+      <LoadingScreen
+        progress={loadState.done / loadState.total}
+        loadedCount={loadState.done}
+        totalCount={loadState.total}
+      />
+    );
+  } else if (screenState === 'title') {
     content = (
       <TitleScreen
         onStartCreation={handleStartCreation}

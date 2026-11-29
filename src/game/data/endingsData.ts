@@ -1,7 +1,7 @@
 import type { CharacterBuild, EndingEffectType, EndingSummary, GameFlags, RaceId, SubclassId } from '../types';
 import { GENDERS, RACES, SUBCLASSES } from './characterData';
 
-const ENDING_IMAGES: Record<RaceId, string> = {
+export const ENDING_IMAGES: Record<RaceId, string> = {
   humain: '/src/assets/images/ending_humain_1795899828771.jpg',
   elfe: '/src/assets/images/ending_elfe_1795899829117.jpg',
   orc: '/src/assets/images/ending_orc_1795899828402.jpg',
