@@ -87,6 +87,8 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
   const buttonDirectionRef = useRef<-1 | 0 | 1>(0);
   const zoneIdRef = useRef<ZoneId>(zoneId);
   const playerXRef = useRef<number>(44);
+  const playerBobRef = useRef<HTMLDivElement | null>(null);
+  const walkPhaseRef = useRef(0);
   const flagsRef = useRef<GameFlags>(flags);
   const nearbyNpcIdRef = useRef<string | null>(null);
   const playerTokenRef = useRef<HTMLDivElement | null>(null);
@@ -365,8 +367,18 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
         const t = Math.min(moveHoldRef.current / 1.5, 1);
         const speed = 24 + (52 - 24) * t;
         movePlayerBy(stepDir, speed * dt);
+        // Balancement de marche : rebond qui accélère avec la vitesse
+        walkPhaseRef.current += dt * (6 + 5 * t);
+        if (playerBobRef.current) {
+          const bob = Math.abs(Math.sin(walkPhaseRef.current)) * -6;
+          playerBobRef.current.style.transform = `translateY(${bob}px)`;
+        }
       } else {
         moveHoldRef.current = 0;
+        walkPhaseRef.current = 0;
+        if (playerBobRef.current) {
+          playerBobRef.current.style.transform = '';
+        }
       }
       rafId = requestAnimationFrame(tick);
     };
@@ -821,11 +833,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
           data-testid="world-stage"
           className="absolute inset-x-0 bottom-16 h-48 z-10"
         >
-          {/* Ground path indicator line */}
-          <div
-            className="absolute inset-x-8 bottom-9 h-1 rounded-full bg-gradient-to-r from-transparent via-[#D4A853]/35 to-transparent"
-            aria-hidden="true"
-          />
+
 
           {/* Forest Traps */}
           {zoneTraps.map((trap) => {
@@ -864,7 +872,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
                 type="button"
                 onClick={() => handleNpcClick(npc)}
                 style={{ left: `${npc.xPercent}%` }}
-                className={`absolute bottom-8 -translate-x-1/2 flex flex-col items-center group cursor-pointer focus:outline-none ${
+                className={`absolute bottom-0 -translate-x-1/2 flex flex-col items-center group cursor-pointer focus:outline-none ${
                   defeated ? 'opacity-45 grayscale' : ''
                 }`}
                 aria-label={`Se déplacer vers ${npc.name} puis interagir`}
@@ -904,9 +912,9 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
               left: `${playerXRef.current}%`,
               transform: 'translateX(-50%)',
             }}
-            className="absolute bottom-1 z-20 pointer-events-none"
+            className="absolute bottom-0 z-20 pointer-events-none"
           >
-            <div className="flex flex-col items-center">
+            <div ref={playerBobRef} className="flex flex-col items-center">
               <BustPortrait
                 label={`Buste de ${character.name}`}
                 race={character.race}
