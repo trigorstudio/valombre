@@ -56,6 +56,7 @@ interface DialogueModalProps {
   result: ActiveDialogueResult | null;
   onSelectChoice: (choice: DialogueChoice) => void;
   onClose: () => void;
+  lockClose?: boolean;
 }
 
 export const DialogueModal: React.FC<DialogueModalProps> = ({
@@ -66,6 +67,7 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
   result,
   onSelectChoice,
   onClose,
+  lockClose = false,
 }) => {
   const greeting = npc.greetingByRace[character.race];
   const [rollSettled, setRollSettled] = useState(true);
@@ -111,7 +113,7 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
         return;
       }
 
-      if (rollSettled && (e.key === 'Enter' || e.key === ' ')) {
+      if (rollSettled && !lockClose && (e.key === 'Enter' || e.key === ' ')) {
         e.preventDefault();
         onClose();
       }
@@ -127,17 +129,19 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
       aria-label={`Interaction avec ${npc.name}`}
       className="fixed inset-0 z-40 flex flex-col bg-black/90"
     >
-      {/* Bouton fermer flottant, sans cadre */}
-      <div className="absolute top-5 right-6 sm:right-10 z-20">
-        <button
-          type="button"
-          disabled={!rollSettled}
-          onClick={onClose}
-          className="px-3 py-1.5 rounded-lg border border-[#F2EDE4]/20 text-xs text-[#D1C9BA] hover:text-[#F2EDE4] disabled:opacity-40 cursor-pointer"
-        >
-          Fermer
-        </button>
-      </div>
+      {/* Bouton fermer flottant, sans cadre — masqué pour roi/boss (pas de fuite) */}
+      {!lockClose && (
+        <div className="absolute top-5 right-6 sm:right-10 z-20">
+          <button
+            type="button"
+            disabled={!rollSettled}
+            onClick={onClose}
+            className="px-3 py-1.5 rounded-lg border border-[#F2EDE4]/20 text-xs text-[#D1C9BA] hover:text-[#F2EDE4] disabled:opacity-40 cursor-pointer"
+          >
+            Fermer
+          </button>
+        </div>
+      )}
 
       {/* Héros géant : dessin démarrant au bord bas gauche */}
       <div className="absolute bottom-0 left-2 sm:left-8 translate-y-[6vh] pointer-events-none">

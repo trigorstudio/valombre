@@ -24,6 +24,7 @@ import {
   setMusicMode,
   setSoundMuted,
 } from '../game/sound';
+import type { MusicMode } from '../game/sound';
 import type {
   CharacterBuild,
   ChoiceOutcome,
@@ -174,15 +175,40 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
     showToast(`+${res.healedAmount} PV restaurés (Potion de Soin utilisée)`);
   }, [flags, currentHp, derived.maxHp, onUpdateFlags, onUpdateHp, showToast]);
 
+  // musique selon l'ennemi : roi + traitres = piste royale, boss = piste boss, mobs = bataille
+  const musicForEnemyId = (enemyId?: string): MusicMode => {
+    if (!enemyId) return 'battle';
+    const enemy = ENEMIES[enemyId];
+    if (!enemy) return 'battle';
+    if (enemy.isKing || enemy.isBetrayer) return 'king';
+    if (enemy.isBoss) return 'boss';
+    return 'battle';
+  };
+
+  // roi et boss : pas de fuite une fois le dialogue ouvert (sauf si plus aucun choix)
+  const activeNpcChoices = activeNpc
+    ? getAvailableDialogueChoices(activeNpc, character, flags)
+    : [];
+  const dialogueLocked = Boolean(
+    activeNpc?.enemyId &&
+      (ENEMIES[activeNpc.enemyId]?.isKing || ENEMIES[activeNpc.enemyId]?.isBoss) &&
+      activeNpcChoices.length > 0
+  );
+
   useEffect(() => {
     if (isPaused) {
       setMusicMode('none');
-    } else if (activeCombat || pendingBetrayerId) {
-      setMusicMode('battle');
+    } else if (activeCombat) {
+      setMusicMode(musicForEnemyId(activeCombat.enemy.id));
+    } else if (pendingBetrayerId) {
+      setMusicMode('king');
+    } else if (activeNpc?.enemyId) {
+      // musique de combat dès l'ouverture du dialogue d'un ennemi (mobs, boss, roi)
+      setMusicMode(musicForEnemyId(activeNpc.enemyId));
     } else {
       setMusicMode('exploration');
     }
-  }, [isPaused, activeCombat, pendingBetrayerId]);
+  }, [isPaused, activeCombat, pendingBetrayerId, activeNpc]);
 
   useEffect(() => {
     return () => setMusicMode('none');
@@ -393,6 +419,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
       if (e.key === 'Escape') {
         e.preventDefault();
         if (activeNpc) {
+          if (dialogueLocked) return; // roi et boss : pas de fuite
           setActiveNpc(null);
           setDialogueResult(null);
         } else if (showSheet) {
@@ -1022,10 +1049,12 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
           npc={activeNpc}
           character={character}
           derived={derived}
-          choices={getAvailableDialogueChoices(activeNpc, character, flags)}
+          choices={activeNpcChoices}
           result={dialogueResult}
           onSelectChoice={handleSelectDialogueChoice}
+          lockClose={dialogueLocked}
           onClose={() => {
+            if (dialogueLocked) return; // roi et boss : pas de fuite
             setActiveNpc(null);
             setDialogueResult(null);
             if (currentHp <= 0) {
@@ -1166,6 +1195,54 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
           </div>
         </div>
       )}
+
+      {/* Pad tactile smartphone (visible seulement sur écrans tactiles, hors modals) */}
+      {!modalOpen && (
+        <div className="touchpad fixed bottom-4 left-0 right-0 z-30 justify-between items-end px-5 pointer-events-none">
+          <div className="flex gap-3 pointer-events-auto">
+            {(['left', 'right'] as const).map((side) => {
+              const key = side === 'left' ? 'ArrowLeft' : 'ArrowRight';
+              return (
+                <button
+                  key={side}
+                  type="button"
+                  aria-label={side === 'left' ? 'Aller à gauche' : 'Aller à droite'}
+                  onPointerDown={(e) => {
+                    e.preventDefault();
+                    dispatchVirtualKey(key, 'keydown');
+                  }}
+                  onPointerUp={() => dispatchVirtualKey(key, 'keyup')}
+                  onPointerLeave={() => dispatchVirtualKey(key, 'keyup')}
+                  onPointerCancel={() => dispatchVirtualKey(key, 'keyup')}
+                  onContextMenu={(e) => e.preventDefault()}
+                  className="w-16 h-16 rounded-full bg-[#171920]/80 border border-[#D4A853]/40 text-2xl text-[#F2EDE4] active:bg-[#242836]"
+                >
+                  {side === 'left' ? '◀' : '▶'}
+                </button>
+              );
+            })}
+          </div>
+          <button
+            type="button"
+            aria-label="Interagir"
+            onPointerDown={(e) => {
+              e.preventDefault();
+              dispatchVirtualKey(' ', 'keydown');
+            }}
+            onPointerUp={() => dispatchVirtualKey(' ', 'keyup')}
+            onPointerLeave={() => dispatchVirtualKey(' ', 'keyup')}
+            onPointerCancel={() => dispatchVirtualKey(' ', 'keyup')}
+            onContextMenu={(e) => e.preventDefault()}
+            className="w-16 h-16 rounded-full bg-[#D4A853]/90 border-2 border-[#E2BC6E] text-2xl text-[#0D0E12] font-bold pointer-events-auto active:bg-[#E2BC6E]"
+          >
+            ✋
+          </button>
+        </div>
+      )}
     </div>
   );
 };
+
+function dispatchVirtualKey(key: string, type: 'keydown' | 'keyup') {
+  window.dispatchEvent(new KeyboardEvent(type, { key, bubbles: true }));
+}

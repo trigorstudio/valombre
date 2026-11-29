@@ -1,10 +1,12 @@
 import type { RollOutcomeTier } from './types';
 
-export type MusicMode = 'none' | 'title' | 'exploration' | 'battle';
+export type MusicMode = 'none' | 'title' | 'exploration' | 'battle' | 'boss' | 'king';
 
 const TITLE_TRACK_URL = '/assets/aistudio/titlescreen.mp3';
 const EXPLORATION_TRACK_URL = '/assets/aistudio/exploration_6657e11e.mp3';
 const BATTLE_TRACK_URL = '/assets/aistudio/battle_b0a551a1.mp3';
+const BOSS_TRACK_URL = '/assets/aistudio/boss.mp3';
+const KING_TRACK_URL = '/assets/aistudio/roi_boss.mp3';
 
 let audioCtx: AudioContext | null = null;
 let muted = false;
@@ -12,6 +14,8 @@ let currentMusicMode: MusicMode = 'none';
 let titleAudio: HTMLAudioElement | null = null;
 let explorationAudio: HTMLAudioElement | null = null;
 let battleAudio: HTMLAudioElement | null = null;
+let bossAudio: HTMLAudioElement | null = null;
+let kingAudio: HTMLAudioElement | null = null;
 let unlockListenerAttached = false;
 
 function getCtx(): AudioContext | null {
@@ -50,50 +54,50 @@ function ensureMusicElements() {
     battleAudio.preload = 'auto';
     battleAudio.volume = 0.36;
   }
+  if (!bossAudio) {
+    bossAudio = new Audio(BOSS_TRACK_URL);
+    bossAudio.loop = true;
+    bossAudio.preload = 'auto';
+    bossAudio.volume = 0.36;
+  }
+  if (!kingAudio) {
+    kingAudio = new Audio(KING_TRACK_URL);
+    kingAudio.loop = true;
+    kingAudio.preload = 'auto';
+    kingAudio.volume = 0.36;
+  }
 }
+
+const MUSIC_TRACKS: Record<Exclude<MusicMode, 'none'>, () => HTMLAudioElement | null> = {
+  title: () => titleAudio,
+  exploration: () => explorationAudio,
+  battle: () => battleAudio,
+  boss: () => bossAudio,
+  king: () => kingAudio,
+};
 
 function syncMusicPlayback() {
   if (typeof window === 'undefined') return;
   ensureMusicElements();
-  if (!titleAudio || !explorationAudio || !battleAudio) return;
+
+  const all = [titleAudio, explorationAudio, battleAudio, bossAudio, kingAudio].filter(
+    (a): a is HTMLAudioElement => a !== null
+  );
 
   if (muted || currentMusicMode === 'none') {
-    titleAudio.pause();
-    explorationAudio.pause();
-    battleAudio.pause();
+    all.forEach((a) => a.pause());
     return;
   }
 
-  if (currentMusicMode === 'title') {
-    // même piste titre <-> game over : elle continue sans redémarrer
-    explorationAudio.pause();
-    battleAudio.pause();
-    if (titleAudio.paused) {
-      titleAudio.play().catch(() => {
-        // Will retry automatically on first user gesture via unlockAudio
-      });
-    }
-  } else if (currentMusicMode === 'exploration') {
-    titleAudio.pause();
-    if (!battleAudio.paused) {
-      battleAudio.pause();
-    }
-    explorationAudio.muted = false;
-    if (explorationAudio.paused) {
-      explorationAudio.play().catch(() => {
-        // Will retry automatically on first user gesture via unlockAudio
-      });
-    }
-  } else if (currentMusicMode === 'battle') {
-    titleAudio.pause();
-    explorationAudio.pause();
-    battleAudio.muted = false;
-    // reprendre là où la piste s'était arrêtée : pas de redémarrage après pause/mute
-    if (battleAudio.paused) {
-      battleAudio.play().catch(() => {
-        // Will retry automatically on first user gesture via unlockAudio
-      });
-    }
+  // une seule piste active : elle reprend là où elle s'était arrêtée
+  const active = MUSIC_TRACKS[currentMusicMode]();
+  all.forEach((a) => {
+    if (a !== active) a.pause();
+  });
+  if (active && active.paused) {
+    active.play().catch(() => {
+      // Will retry automatically on first user gesture via unlockAudio
+    });
   }
 }
 
