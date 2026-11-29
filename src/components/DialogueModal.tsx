@@ -185,9 +185,10 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
         />
       </div>
 
-      {/* Bulle de dialogue centrée, pointant vers le PNJ */}
-      <div className="flex-1 min-h-0 flex items-center justify-center px-4 sm:px-[24vh]">
-        <div className="relative max-w-2xl w-full">
+      {/* Colonne basse : bulle du PNJ au-dessus des choix, même largeur */}
+      <div className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-10 pb-6 mt-auto space-y-4">
+        {/* Bulle de dialogue, pointant vers le PNJ */}
+        <div className="relative w-full">
           <div className="mb-1.5 text-left">
             <span className="font-display text-base font-bold text-[#F2EDE4] drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
               {npc.name}
@@ -202,10 +203,7 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
           {/* pointe vers le PNJ */}
           <div className="absolute -right-2 top-1/2 -translate-y-1/2 w-5 h-5 rotate-45 bg-[#F2EDE4] rounded-[3px]" aria-hidden="true" />
         </div>
-      </div>
 
-      {/* Choix / résultat en dessous, au-dessus des portraits */}
-      <div className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-10 pb-6">
         <div className="space-y-2.5">
           {!result ? (
             <div className="space-y-2.5">
