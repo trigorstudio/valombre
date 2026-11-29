@@ -237,9 +237,9 @@
    donc compatible avec le flip scaleX(-1) des portraits) */
 @keyframes breathe {
   0%, 100% { scale: 1 1; }
-  50% { scale: 1.015 1.03; }
+  50% { scale: 1.03 1.06; }
 }
 .breathe {
-  animation: breathe 3.4s ease-in-out infinite;
+  animation: breathe 2.8s ease-in-out infinite;
   transform-origin: bottom center;
 }
