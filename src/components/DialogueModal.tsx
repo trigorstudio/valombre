@@ -73,8 +73,16 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
 }) => {
   const greeting = npc.greetingByRace[character.race];
   const [rollSettled, setRollSettled] = useState(true);
+  const [prevResult, setPrevResult] = useState(result);
   const resultFxRef = useRef<HTMLDivElement | null>(null);
   const fxFiredFor = useRef<unknown>(null);
+
+  // À l'arrivée d'un résultat avec jet, le dé n'est pas encore posé : reset synchrone
+  // pendant le rendu pour que la voix/FX n'attendent bien le settle (sinon double déclenchement)
+  if (result !== prevResult) {
+    setPrevResult(result);
+    setRollSettled(!result?.roll);
+  }
 
   // Voix enregistrée par l'auteur : salutation à l'ouverture, réplique au résultat
   useEffect(() => {
@@ -89,13 +97,6 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
     }
   }, [result, rollSettled]);
 
-  useEffect(() => {
-    if (result?.roll) {
-      setRollSettled(false);
-    } else {
-      setRollSettled(true);
-    }
-  }, [result]);
 
   // Effets récompense/punition quand le résultat s'affiche
   useEffect(() => {
