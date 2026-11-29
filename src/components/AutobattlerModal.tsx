@@ -43,7 +43,16 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
   onFinish,
 }) => {
   const [combat, setCombat] = useState<CombatState>(initialState);
-  const [fastMode, setFastMode] = useState(false);
+  const [fastMode, setFastModeState] = useState(
+    () => localStorage.getItem('combat_fast_mode') === '1'
+  );
+  const setFastMode = useCallback((up: boolean | ((f: boolean) => boolean)) => {
+    setFastModeState((prev) => {
+      const next = typeof up === 'function' ? up(prev) : up;
+      localStorage.setItem('combat_fast_mode', next ? '1' : '0');
+      return next;
+    });
+  }, []);
   const logEndRef = useRef<HTMLDivElement | null>(null);
   const playerFxRef = useRef<HTMLDivElement | null>(null);
   const enemyFxRef = useRef<HTMLDivElement | null>(null);

@@ -41,6 +41,16 @@ import { BustPortrait } from './BustPortrait';
 import { CharacterSheetModal } from './CharacterSheetModal';
 import { ActiveDialogueResult, DialogueModal, TrapModal } from './DialogueModal';
 
+// PNJ tournés à droite sur la carte (les autres restent tournés à gauche)
+const NPCS_FACING_RIGHT = new Set([
+  'npc_senechal',
+  'boss_king_alderic',
+  'npc_barnabe',
+  'npc_garrick',
+  'mob_meadow_slime',
+  'npc_vespera',
+]);
+
 interface WorldViewportProps {
   character: CharacterBuild;
   flags: GameFlags;
@@ -926,7 +936,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
                   enemyId={npc.enemyId}
                   kind={npc.kind}
                   size="map"
-                  facing="left"
+                  facing={NPCS_FACING_RIGHT.has(npc.id) ? 'right' : 'left'}
                   highlight={isNear}
                   crowned={npc.enemyId === 'king_alderic'}
                 />
