@@ -187,7 +187,7 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
       </div>
 
       {/* Colonne basse : bulle du PNJ au-dessus des choix, même largeur */}
-      <div className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-10 pb-6 mt-auto space-y-4">
+      <div className="relative z-10 w-full max-w-4xl sm:max-w-[60vw] xl:max-w-4xl mx-auto px-4 sm:px-10 pb-6 mt-auto space-y-4">
         {/* Bulle de dialogue, pointant vers le PNJ */}
         <div className="relative w-full">
           <div className="mb-1.5 text-left">
@@ -266,10 +266,12 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
               {result.roll && <D20RollCard roll={result.roll} onSettled={handleSettled} />}
               {rollSettled ? (
                 <div className="space-y-3" ref={resultFxRef}>
-                  <p className="text-base text-[#F2EDE4] leading-relaxed">{result.narrative}</p>
-                  {result.deltaSummary && (
-                    <p className="text-sm font-mono-num text-[#D4A853]">{result.deltaSummary}</p>
-                  )}
+                  <div className="p-4 rounded-xl border border-[#F2EDE4]/15 bg-[#1B1E28]/95 shadow-xl space-y-2">
+                    <p className="text-base text-[#F2EDE4] leading-relaxed">{result.narrative}</p>
+                    {result.deltaSummary && (
+                      <p className="text-sm font-mono-num text-[#D4A853]">{result.deltaSummary}</p>
+                    )}
+                  </div>
                   <div className="pt-2 flex justify-end">
                     <button
                       type="button"
