@@ -7,6 +7,8 @@ coverage/
 .env*
 !.env.example
 .aistudio/
+.devin/
+.aisto/
 .playwright-mcp/
 tools/gen/
 tools/__pycache__/
