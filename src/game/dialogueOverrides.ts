@@ -2,8 +2,8 @@ import { NPCS } from './data/worldData';
 import type { RaceId } from './types';
 
 // ===== Mode Admin =====
-// false avant de publier le jeu : le bouton « Mode Admin » disparaît de l'écran titre.
-export const ADMIN_ENABLED = false;
+// Visible en dev local (npm run dev), masqué dans le build de production (Vercel).
+export const ADMIN_ENABLED = import.meta.env.DEV;
 
 const STORAGE_KEY = 'admin_dialogue_overrides_v1';
 const FILE_URL = '/dialogue-overrides.json';
