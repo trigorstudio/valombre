@@ -98,6 +98,15 @@ function diffDrafts(drafts: Drafts): DialogueOverrides {
   return overrides;
 }
 
+// nombre de répliques parlées du personnage : salutations par race + issues de chaque choix
+function countDialogueLines(npc: (typeof NPCS)[number]): number {
+  let n = Object.values(npc.greetingByRace ?? {}).filter((t) => t?.trim()).length;
+  for (const c of npc.choices ?? []) {
+    n += Object.values(c.outcomes ?? {}).filter((o) => o?.narrative?.trim()).length;
+  }
+  return n;
+}
+
 const NodeBox: React.FC<{ title: string; sub?: string; color?: string; children: React.ReactNode }> = ({
   title,
   sub,
@@ -414,8 +423,14 @@ export const AdminPanel: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                       style={{ background: n.tokenColor }}
                     />
                     <span className="truncate">{n.name}</span>
+                    <span
+                      className="ml-auto text-[10px] font-mono-num text-[#8B8171] shrink-0"
+                      title={`${countDialogueLines(n)} répliques possibles`}
+                    >
+                      {countDialogueLines(n)}
+                    </span>
                     {modifiedIds.has(n.id) && (
-                      <span className="ml-auto text-[9px] text-[#D4A853]">●</span>
+                      <span className="text-[9px] text-[#D4A853] shrink-0">●</span>
                     )}
                   </button>
                 ))}
