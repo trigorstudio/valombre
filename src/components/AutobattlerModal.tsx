@@ -229,12 +229,12 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
       aria-label={`Combat automatique contre ${combat.enemy.name}`}
       className="fixed inset-0 z-50 overflow-hidden"
     >
-      {/* Assombrissement — le décor reste visible derrière */}
-      <div className="absolute inset-0 bg-black/65" />
+      {/* Assombrissement + flou : l'image du décor reste visible mais le texte est caché */}
+      <div className="absolute inset-0 bg-black/60 backdrop-blur-md" />
 
-      {/* Combattants géants collés au bas de l'écran */}
+      {/* Combattants géants collés au bas de l'écran (pattes rognées au bord) */}
       <div ref={arenaFxRef} className="absolute inset-0">
-        <div ref={playerFxRef} className="absolute bottom-0 left-[3%]">
+        <div ref={playerFxRef} className="absolute bottom-0 left-[3%] translate-y-[3vh]">
           <BustPortrait
             label={character.name}
             race={character.race}
@@ -247,7 +247,7 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
             hitFlash={combat.lastHitActor === 'player' && !combat.lastHitWasDodge}
           />
         </div>
-        <div ref={enemyFxRef} className="absolute bottom-0 right-[3%]">
+        <div ref={enemyFxRef} className="absolute bottom-0 right-[3%] translate-y-[3vh]">
           <BustPortrait
             label={combat.enemy.name}
             enemyId={combat.enemy.id}
@@ -309,7 +309,7 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
       </div>
 
       {/* Badge joueur incrusté sur le buste */}
-      <div className="absolute bottom-[30vh] left-[5%] w-[38vh] space-y-1.5 rounded-xl bg-[#0D0E12]/70 backdrop-blur-sm border border-[#F2EDE4]/10 px-4 py-3">
+      <div className="absolute bottom-[36vh] left-[5%] w-[38vh] space-y-1.5 rounded-xl bg-[#0D0E12]/70 backdrop-blur-sm border border-[#F2EDE4]/10 px-4 py-3">
         <div className="font-display font-bold text-base text-[#F2EDE4] truncate">
           {character.name}
         </div>
@@ -339,7 +339,7 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
       </div>
 
       {/* Badge ennemi incrusté sur le buste */}
-      <div className="absolute bottom-[30vh] right-[5%] w-[38vh] space-y-1.5 rounded-xl bg-[#0D0E12]/70 backdrop-blur-sm border border-[#F2EDE4]/10 px-4 py-3">
+      <div className="absolute bottom-[36vh] right-[5%] w-[38vh] space-y-1.5 rounded-xl bg-[#0D0E12]/70 backdrop-blur-sm border border-[#F2EDE4]/10 px-4 py-3">
         <div className="font-display font-bold text-base text-[#F2EDE4] truncate text-right">
           {combat.enemy.name}
         </div>
@@ -369,8 +369,8 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
       </div>
 
       {/* Bandeau bas : statut + journal */}
-      <div className="absolute bottom-0 inset-x-0 px-6 pb-5">
-        <div className="mx-auto max-w-4xl space-y-2.5">
+      <div className="absolute bottom-0 inset-x-0 px-6 pb-3">
+        <div className="mx-auto max-w-3xl space-y-1.5">
           <div className="flex items-center justify-between">
             <div className="text-sm font-medium drop-shadow">
               {combat.status === 'fighting' && (
@@ -396,7 +396,7 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
               </button>
             )}
           </div>
-          <div className="max-h-[20vh] overflow-y-auto space-y-2 rounded-xl bg-[#0D0E12]/80 backdrop-blur-sm border border-[#F2EDE4]/10 px-5 py-3.5 text-sm">
+          <div className="max-h-[13vh] overflow-y-auto space-y-1.5 rounded-xl bg-[#0D0E12]/80 backdrop-blur-sm border border-[#F2EDE4]/10 px-5 py-2.5 text-sm">
             {combat.logs.map((entry, idx) => (
               <div
                 key={idx}
