@@ -9,6 +9,7 @@ import {
 import { CLASSES, GENDERS, SUBRACES } from '../game/data/characterData';
 import { digitFromKey } from '../game/keys';
 import { ADMIN_ENABLED } from '../game/dialogueOverrides';
+import { isSoundMuted, setSoundMuted } from '../game/sound';
 import type { CharacterBuild, GameFlags } from '../game/types';
 import { AdminPanel } from './AdminPanel';
 import { CalamityOverlay } from './EndingModal';
@@ -46,6 +47,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ onStartCreation, onQui
   const [selectedEnding, setSelectedEnding] = useState<EndingArchiveEntry | null>(null);
   const [endingEntries] = useState(() => readEndingArchive());
   const [imgError, setImgError] = useState(false);
+  const [muted, setMuted] = useState<boolean>(isSoundMuted());
 
   const selectedDetail = useMemo(
     () => (selectedEnding ? rebuildArchiveEnding(selectedEnding) : null),
@@ -78,7 +80,12 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ onStartCreation, onQui
         }
         return;
       }
-      if (e.key === 'Enter' || e.key === ' ') {
+      if (e.key === 'm' || e.key === 'M') {
+        e.preventDefault();
+        const next = !muted;
+        setSoundMuted(next);
+        setMuted(next);
+      } else if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         onStartCreation();
       } else if (e.key === 'r' || e.key === 'R') {
@@ -91,7 +98,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ onStartCreation, onQui
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [onStartCreation, onQuickStart, showEndings, selectedEnding, endingEntries, showAdmin]);
+  }, [onStartCreation, onQuickStart, showEndings, selectedEnding, endingEntries, showAdmin, muted]);
 
   return (
     <main className="relative min-h-screen w-full overflow-hidden bg-[#0D0E12] text-[#F2EDE4] flex flex-col justify-between">
@@ -111,6 +118,23 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ onStartCreation, onQui
         className="absolute inset-0 bg-gradient-to-t from-[#0D0E12] via-transparent to-[#0D0E12]/40"
         aria-hidden="true"
       />
+
+      {/* Bouton son flottant */}
+      <button
+        type="button"
+        onClick={() => {
+          const next = !muted;
+          setSoundMuted(next);
+          setMuted(next);
+        }}
+        aria-label={muted ? 'Activer le son' : 'Couper le son'}
+        className="absolute top-5 right-6 z-20 px-3.5 py-1.5 rounded-lg border border-[#F2EDE4]/25 bg-[#0D0E12]/70 text-sm text-[#D1C9BA] hover:text-[#F2EDE4] hover:border-[#D4A853]/60 transition-colors cursor-pointer"
+      >
+        {muted ? 'Son : Off' : 'Son : On'}{' '}
+        <kbd className="ml-1 px-1 py-0.5 rounded bg-[#0D0E12] border border-[#F2EDE4]/25 text-[10px] font-mono-num">
+          M
+        </kbd>
+      </button>
 
       {/* Main Left-Third Lockup */}
       <section className="relative z-10 flex-1 flex items-center px-8 md:px-16 lg:px-24 max-w-4xl">
@@ -328,7 +352,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ onStartCreation, onQui
       {/* Flat Control Hint Footer */}
       <footer className="relative z-10 px-8 md:px-16 lg:px-24 pb-6 pt-2">
         <p className="text-xs sm:text-sm text-[#A59D8E] tracking-wide">
-          Entrée Créer un héros · R Partie rapide (aléatoire) · F Fins obtenues · En jeu : ← → Déplacer · Espace Interagir · Échap Pause
+          Entrée Créer un héros · R Partie rapide (aléatoire) · F Fins obtenues · M Son · En jeu : ← → Déplacer · Espace Interagir · Échap Pause
         </p>
       </footer>
     </main>

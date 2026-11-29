@@ -9,7 +9,8 @@ const BOSS_TRACK_URL = '/assets/aistudio/boss.mp3';
 const KING_TRACK_URL = '/assets/aistudio/roi_boss.mp3';
 
 let audioCtx: AudioContext | null = null;
-let muted = false;
+let muted =
+  typeof window !== 'undefined' && localStorage.getItem('sound_muted') === '1';
 let currentMusicMode: MusicMode = 'none';
 let titleAudio: HTMLAudioElement | null = null;
 let explorationAudio: HTMLAudioElement | null = null;
@@ -126,6 +127,11 @@ export function getMusicMode(): MusicMode {
 
 export function setSoundMuted(nextMuted: boolean) {
   muted = nextMuted;
+  try {
+    localStorage.setItem('sound_muted', nextMuted ? '1' : '0');
+  } catch {
+    // Ignore storage errors in headless environments
+  }
   syncMusicPlayback();
 }
 
