@@ -140,6 +140,9 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ onStartCreation, onQui
 
           <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F2EDE4] leading-[1.08] text-balance">
             Chroniques de Valombre
+            <span className="ml-3 align-middle text-sm sm:text-base font-medium tracking-widest text-[#D4A853] border border-[#D4A853]/50 rounded-md px-2 py-1">
+              v1.0
+            </span>
           </h1>
 
           <p className="text-base sm:text-lg text-[#D1C9BA] leading-relaxed max-w-lg">
