@@ -9,6 +9,7 @@ import {
   MIN_ALLOCATED_STAT,
   PASSIVE_TRAITS,
   POINT_BUY_BUDGET,
+  randomHeroName,
   RACES,
   STAT_LABELS,
   SUBCLASSES,
@@ -407,19 +408,36 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onConfirm, o
                 <label htmlFor="hero-name-input" className="block text-sm font-medium text-[#D1C9BA]">
                   Nom du personnage
                 </label>
-                <input
-                  id="hero-name-input"
-                  type="text"
-                  maxLength={32}
-                  autoFocus
-                  value={build.name}
-                  onChange={(e) => {
-                    setValidationError(null);
-                    setBuild((prev) => ({ ...prev, name: e.target.value }));
-                  }}
-                  placeholder="Ex. Kaelen, Isolde, Grom..."
-                  className="w-full max-w-md px-4 py-2.5 rounded-lg bg-[#171920] border border-[#F2EDE4]/20 text-[#F2EDE4] focus:outline-none focus:border-[#D4A853]"
-                />
+                <div className="flex items-center gap-2 max-w-md">
+                  <input
+                    id="hero-name-input"
+                    type="text"
+                    maxLength={32}
+                    autoFocus
+                    value={build.name}
+                    onChange={(e) => {
+                      setValidationError(null);
+                      setBuild((prev) => ({ ...prev, name: e.target.value }));
+                    }}
+                    placeholder="Ex. Kaelen, Isolde, Grom..."
+                    className="w-full px-4 py-2.5 rounded-lg bg-[#171920] border border-[#F2EDE4]/20 text-[#F2EDE4] focus:outline-none focus:border-[#D4A853]"
+                  />
+                  <button
+                    type="button"
+                    title="Nom au hasard"
+                    aria-label="Nom au hasard"
+                    onClick={() => {
+                      setValidationError(null);
+                      setBuild((prev) => ({
+                        ...prev,
+                        name: randomHeroName(prev.gender, prev.name),
+                      }));
+                    }}
+                    className="shrink-0 w-11 h-11 rounded-lg bg-[#1E212B] border border-[#D4A853]/40 text-xl text-[#D4A853] hover:border-[#D4A853] hover:bg-[#242836] transition-colors cursor-pointer"
+                  >
+                    🎲
+                  </button>
+                </div>
                 <p className="text-xs text-[#A59D8E]">↑ ↓ Changer de genre même en écrivant le nom</p>
               </div>
 

@@ -71,6 +71,31 @@ export const GENDERS: GenderOption[] = [
   },
 ];
 
+export const HERO_NAMES: Record<'homme' | 'femme' | 'neutre', string[]> = {
+  homme: [
+    'Alden', 'Grom', 'Kaelen', 'Dorian', 'Baldric', 'Osric', 'Tybalt', 'Fenwick', 'Rodgar',
+    'Mortimer', 'Cedric', 'Walther', 'Enguerrand', 'Barnabé', 'Sigurd',
+  ],
+  femme: [
+    'Isolde', 'Lyra', 'Morgane', 'Hildegarde', 'Rowena', 'Brunhilde', 'Cassilda', 'Elowen',
+    'Peronelle', 'Séréphine', 'Maud', 'Ysolde', 'Vespéra', 'Astride', 'Gwennaëlle',
+  ],
+  neutre: [
+    'Sao', 'Nyx', 'Rune', 'Ash', 'Cendre', 'Brume', 'Sol', 'Équinoxe', 'Vag', 'Noctis',
+    'Syl', 'Ombre', 'Lierre', 'Corvin', 'Écho',
+  ],
+};
+
+export function randomHeroName(gender: string, current?: string): string {
+  const pool =
+    gender === 'homme' ? HERO_NAMES.homme : gender === 'femme' ? HERO_NAMES.femme : HERO_NAMES.neutre;
+  let pick = pool[Math.floor(Math.random() * pool.length)];
+  if (current && pool.length > 1) {
+    while (pick === current) pick = pool[Math.floor(Math.random() * pool.length)];
+  }
+  return pick;
+}
+
 export const RACES: RaceOption[] = [
   {
     id: 'humain',
