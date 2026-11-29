@@ -12,6 +12,7 @@ import {
 } from './game/engine';
 import { initAudioUnlock, playScreenTransitionSound, setMusicMode } from './game/sound';
 import { applyDialogueOverrides, getLocalOverrides, initDialogueOverrides } from './game/dialogueOverrides';
+import { initVoiceLines } from './game/voiceLines';
 import type { CharacterBuild, GameFlags, GameScreenState } from './game/types';
 
 // textes d'auteur édités en mode admin : appliqués avant le premier rendu
@@ -58,6 +59,8 @@ export default function App() {
     initAudioUnlock();
     // public/dialogue-overrides.json (textes d'auteur exportés du mode admin) : applique + re-render
     initDialogueOverrides(() => setOverrideTick((t) => t + 1));
+    // public/dialogue-voices.json (voix enregistrées exportées du mode admin)
+    initVoiceLines();
   }, []);
 
   useEffect(() => {

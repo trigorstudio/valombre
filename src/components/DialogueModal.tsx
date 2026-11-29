@@ -39,6 +39,7 @@ import type {
 import { computeChoiceRollModifier } from '../game/engine';
 import { digitFromKey } from '../game/keys';
 import { playTrapSound } from '../game/sound';
+import { playVoiceLine, stopVoiceLine, voiceKeyForGreeting } from '../game/voiceLines';
 import { D20RollCard } from './D20RollCard';
 import { BustPortrait } from './BustPortrait';
 
@@ -46,6 +47,7 @@ export interface ActiveDialogueResult {
   roll?: D20RollResult;
   narrative: string;
   deltaSummary?: string;
+  voiceKey?: string;
 }
 
 interface DialogueModalProps {
@@ -73,6 +75,19 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
   const [rollSettled, setRollSettled] = useState(true);
   const resultFxRef = useRef<HTMLDivElement | null>(null);
   const fxFiredFor = useRef<unknown>(null);
+
+  // Voix enregistrée par l'auteur : salutation à l'ouverture, réplique au résultat
+  useEffect(() => {
+    playVoiceLine(voiceKeyForGreeting(npc.id, character.race));
+    return () => stopVoiceLine();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [npc.id]);
+
+  useEffect(() => {
+    if (result?.voiceKey && rollSettled) {
+      playVoiceLine(result.voiceKey);
+    }
+  }, [result, rollSettled]);
 
   useEffect(() => {
     if (result?.roll) {

@@ -10,6 +10,16 @@ import {
 import type { DialogueOverrides } from '../game/dialogueOverrides';
 import type { RaceId } from '../game/types';
 import { RACES } from '../game/data/characterData';
+import {
+  deleteVoiceLine,
+  exportVoicesJson,
+  getVoiceBlob,
+  playVoiceBlob,
+  saveVoiceLine,
+  stopVoiceLine,
+  voiceKeyForGreeting,
+  voiceKeyForOutcome,
+} from '../game/voiceLines';
 
 const TIER_LABELS: Record<string, { label: string; color: string }> = {
   crit_success: { label: 'Réussite critique', color: '#D4A853' },
@@ -105,13 +115,118 @@ const NodeBox: React.FC<{ title: string; sub?: string; color?: string; children:
   </div>
 );
 
+// enregistrement micro d'une ligne : ⏺ enregistrer / ▶ écouter / ✕ supprimer
+const VoiceRecorder: React.FC<{ voiceKey: string }> = ({ voiceKey }) => {
+  const [hasVoice, setHasVoice] = useState(false);
+  const [recording, setRecording] = useState(false);
+  const recRef = React.useRef<MediaRecorder | null>(null);
+  const chunksRef = React.useRef<Blob[]>([]);
+
+  React.useEffect(() => {
+    let alive = true;
+    getVoiceBlob(voiceKey).then((b) => {
+      if (alive) setHasVoice(Boolean(b));
+    });
+    return () => {
+      alive = false;
+    };
+  }, [voiceKey]);
+
+  const startRecording = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mr = new MediaRecorder(stream);
+      chunksRef.current = [];
+      mr.ondataavailable = (e) => {
+        if (e.data.size > 0) chunksRef.current.push(e.data);
+      };
+      mr.onstop = async () => {
+        stream.getTracks().forEach((t) => t.stop());
+        const blob = new Blob(chunksRef.current, { type: mr.mimeType || 'audio/webm' });
+        if (blob.size > 0) {
+          await saveVoiceLine(voiceKey, blob);
+          setHasVoice(true);
+        }
+      };
+      recRef.current = mr;
+      mr.start();
+      setRecording(true);
+    } catch {
+      // micro refusé ou indisponible
+    }
+  };
+
+  const stopRecording = () => {
+    recRef.current?.stop();
+    recRef.current = null;
+    setRecording(false);
+  };
+
+  const handlePlay = async () => {
+    const blob = await getVoiceBlob(voiceKey);
+    if (blob) await playVoiceBlob(blob);
+  };
+
+  const handleDelete = async () => {
+    stopVoiceLine();
+    await deleteVoiceLine(voiceKey);
+    setHasVoice(false);
+  };
+
+  const btn =
+    'px-1.5 py-0.5 rounded border text-[10px] transition-colors cursor-pointer disabled:opacity-40';
+  return (
+    <span className="inline-flex items-center gap-1 ml-auto">
+      {hasVoice && <span className="w-1.5 h-1.5 rounded-full bg-[#7BC97B]" title="Voix enregistrée" />}
+      {recording ? (
+        <button
+          type="button"
+          onClick={stopRecording}
+          className={`${btn} border-[#C94A4A] bg-[#C94A4A]/20 text-[#F59898] animate-pulse`}
+          title="Arrêter l'enregistrement"
+        >
+          ■ stop
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={startRecording}
+          className={`${btn} border-[#F2EDE4]/20 text-[#D1C9BA] hover:text-[#F59898] hover:border-[#C94A4A]/60`}
+          title={hasVoice ? 'Réenregistrer la voix' : 'Enregistrer la voix au micro'}
+        >
+          ⏺
+        </button>
+      )}
+      <button
+        type="button"
+        disabled={!hasVoice || recording}
+        onClick={handlePlay}
+        className={`${btn} border-[#F2EDE4]/20 text-[#D1C9BA] hover:text-[#7BC97B]`}
+        title="Écouter la voix enregistrée"
+      >
+        ▶
+      </button>
+      <button
+        type="button"
+        disabled={!hasVoice || recording}
+        onClick={handleDelete}
+        className={`${btn} border-[#F2EDE4]/20 text-[#A59D8E] hover:text-[#F59898]`}
+        title="Supprimer la voix"
+      >
+        ✕
+      </button>
+    </span>
+  );
+};
+
 const Field: React.FC<{
   label: string;
   original: string;
   value: string;
   multiline?: boolean;
+  voiceKey?: string;
   onChange: (v: string) => void;
-}> = ({ label, original, value, multiline = true, onChange }) => {
+}> = ({ label, original, value, multiline = true, voiceKey, onChange }) => {
   const changed = value !== original;
   return (
     <div className="space-y-1">
@@ -122,6 +237,7 @@ const Field: React.FC<{
             modifié
           </span>
         )}
+        {voiceKey && <VoiceRecorder voiceKey={voiceKey} />}
       </div>
       {original !== value && (
         <p className="text-[11px] text-[#A59D8E] italic bg-[#0D0E12] rounded p-2 border border-[#F2EDE4]/10 whitespace-pre-wrap">
@@ -248,6 +364,14 @@ export const AdminPanel: React.FC<{ onClose: () => void }> = ({ onClose }) => {
           </button>
           <button
             type="button"
+            onClick={() => exportVoicesJson()}
+            title="Télécharge dialogue-voices.json (voix enregistrées) — déposez-le dans public/ pour publier les voix"
+            className="px-3 py-1.5 rounded-lg border border-[#7BC97B]/40 text-xs text-[#7BC97B] hover:bg-[#7BC97B]/10 cursor-pointer"
+          >
+            Exporter voix
+          </button>
+          <button
+            type="button"
             onClick={handleSave}
             className="px-4 py-1.5 rounded-lg bg-[#D4A853] text-[#0D0E12] font-semibold text-xs hover:bg-[#E2BC6E] cursor-pointer"
           >
@@ -311,6 +435,7 @@ export const AdminPanel: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                     label={`Si le héros est ${race.name}`}
                     original={orig.greetingByRace?.[race.id] ?? ''}
                     value={draft.greetingByRace[race.id]}
+                    voiceKey={voiceKeyForGreeting(selectedId, race.id)}
                     onChange={(v) =>
                       patch(selectedId, {
                         greetingByRace: { ...draft.greetingByRace, [race.id]: v },
@@ -373,6 +498,7 @@ export const AdminPanel: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                                 label="Texte du résultat"
                                 original={oc.outcomes?.[tier]?.narrative ?? ''}
                                 value={text}
+                                voiceKey={voiceKeyForOutcome(selectedId, choice.id, tier)}
                                 onChange={(v) =>
                                   patch(selectedId, {
                                     choices: {
@@ -400,7 +526,9 @@ export const AdminPanel: React.FC<{ onClose: () => void }> = ({ onClose }) => {
 
       <footer className="px-5 py-2 bg-[#101218] border-t border-[#F2EDE4]/10 text-[10px] text-[#8B8171]">
         Sauvegarder = stockage local + appliqué en jeu immédiatement · Exporter JSON → déposez le
-        fichier dans public/dialogue-overrides.json pour l'intégrer au jeu publié · Désactiver :
+        fichier dans public/dialogue-overrides.json pour l'intégrer au jeu publié · ⏺ enregistre ta
+        voix par ligne (stockée dans le navigateur) · Exporter voix → déposez le fichier dans
+        public/dialogue-voices.json pour publier les voix · Désactiver :
         ADMIN_ENABLED = false dans src/game/dialogueOverrides.ts
       </footer>
     </div>

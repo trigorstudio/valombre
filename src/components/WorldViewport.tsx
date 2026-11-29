@@ -33,9 +33,11 @@ import type {
   DialogueChoice,
   GameFlags,
   NpcDef,
+  RollOutcomeTier,
   TrapDef,
   ZoneId,
 } from '../game/types';
+import { voiceKeyForOutcome } from '../game/voiceLines';
 import { AutobattlerModal } from './AutobattlerModal';
 import { BustPortrait } from './BustPortrait';
 import { CharacterSheetModal } from './CharacterSheetModal';
@@ -579,7 +581,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
     autoMoveTargetRef.current = { npcId: npc.id };
   };
 
-  const applyOutcome = (outcome: ChoiceOutcome, roll?: D20RollResult) => {
+  const applyOutcome = (outcome: ChoiceOutcome, roll?: D20RollResult, voiceKey?: string) => {
     if (outcome.startCombatEnemyId) {
       setActiveNpc(null);
       setDialogueResult(null);
@@ -643,24 +645,36 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
       roll,
       narrative: outcome.narrative,
       deltaSummary: parts.join(' · '),
+      voiceKey,
     });
   };
 
   const handleSelectDialogueChoice = (choice: DialogueChoice) => {
+    const npcId = activeNpc?.id ?? '';
     if (choice.rollStat && choice.dc !== undefined) {
       playDiceRollSound();
       const mod = computeChoiceRollModifier(choice, character, derived);
       const roll = rollD20(mod, choice.dc, derived.d20Penalty);
-      const outcome =
-        choice.outcomes[roll.tier] ??
-        (roll.tier === 'crit_success'
-          ? choice.outcomes.success
-          : roll.tier === 'crit_fail'
-          ? choice.outcomes.fail ?? choice.outcomes.success
-          : choice.outcomes.success);
-      applyOutcome(outcome, roll);
+      const usedTier: RollOutcomeTier = choice.outcomes[roll.tier]
+        ? roll.tier
+        : roll.tier === 'crit_success'
+        ? 'success'
+        : roll.tier === 'crit_fail'
+        ? choice.outcomes.fail
+          ? 'fail'
+          : 'success'
+        : 'success';
+      applyOutcome(
+        choice.outcomes[usedTier]!,
+        roll,
+        voiceKeyForOutcome(npcId, choice.id, usedTier)
+      );
     } else {
-      applyOutcome(choice.outcomes.success);
+      applyOutcome(
+        choice.outcomes.success,
+        undefined,
+        voiceKeyForOutcome(npcId, choice.id, 'success')
+      );
     }
   };
 
