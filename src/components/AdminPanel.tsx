@@ -128,6 +128,7 @@ const NodeBox: React.FC<{ title: string; sub?: string; color?: string; children:
 const VoiceRecorder: React.FC<{ voiceKey: string }> = ({ voiceKey }) => {
   const [hasVoice, setHasVoice] = useState(false);
   const [recording, setRecording] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const recRef = React.useRef<MediaRecorder | null>(null);
   const chunksRef = React.useRef<Blob[]>([]);
 
@@ -173,8 +174,18 @@ const VoiceRecorder: React.FC<{ voiceKey: string }> = ({ voiceKey }) => {
   };
 
   const handlePlay = async () => {
+    if (playing) {
+      stopVoiceLine();
+      setPlaying(false);
+      return;
+    }
     const blob = await getVoiceBlob(voiceKey);
-    if (blob) await playVoiceBlob(blob);
+    if (!blob) return;
+    const audio = await playVoiceBlob(blob);
+    if (audio) {
+      setPlaying(true);
+      audio.addEventListener('ended', () => setPlaying(false), { once: true });
+    }
   };
 
   const handleDelete = async () => {
@@ -212,10 +223,12 @@ const VoiceRecorder: React.FC<{ voiceKey: string }> = ({ voiceKey }) => {
         type="button"
         disabled={!hasVoice || recording}
         onClick={handlePlay}
-        className={`${btn} border-[#F2EDE4]/20 text-[#D1C9BA] hover:text-[#7BC97B]`}
-        title="Écouter la voix enregistrée"
+        className={`${btn} border-[#F2EDE4]/20 ${
+          playing ? 'border-[#7BC97B]/70 text-[#7BC97B]' : 'text-[#D1C9BA] hover:text-[#7BC97B]'
+        }`}
+        title={playing ? 'Arrêter la lecture' : 'Écouter la voix enregistrée'}
       >
-        ▶
+        {playing ? '⏸' : '▶'}
       </button>
       <button
         type="button"

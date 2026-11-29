@@ -113,7 +113,7 @@ export async function playVoiceLine(key: string): Promise<boolean> {
 }
 
 // lecture directe d'un blob enregistré (pré-écoute dans le panneau admin)
-export async function playVoiceBlob(blob: Blob): Promise<void> {
+export async function playVoiceBlob(blob: Blob): Promise<HTMLAudioElement | null> {
   stopVoiceLine();
   const src = URL.createObjectURL(blob);
   const audio = new Audio(src);
@@ -124,8 +124,9 @@ export async function playVoiceBlob(blob: Blob): Promise<void> {
   };
   try {
     await audio.play();
+    return audio;
   } catch {
-    // Ignore play errors
+    return null;
   }
 }
 
