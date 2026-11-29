@@ -54,6 +54,7 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
     });
   }, []);
   const logEndRef = useRef<HTMLDivElement | null>(null);
+  const logBoxRef = useRef<HTMLDivElement | null>(null);
   const playerFxRef = useRef<HTMLDivElement | null>(null);
   const enemyFxRef = useRef<HTMLDivElement | null>(null);
   const arenaFxRef = useRef<HTMLDivElement | null>(null);
@@ -66,7 +67,9 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
   }, []);
 
   useEffect(() => {
-    logEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    // scroll direct du conteneur uniquement (scrollIntoView remonterait aussi le modal fixed)
+    const box = logBoxRef.current;
+    if (box) box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
   }, [combat.logs.length]);
 
   const drinkPotion = useCallback(() => {
@@ -261,16 +264,8 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
         </div>
       </div>
 
-      {/* Barre haute : titre + actions */}
-      <div className="absolute top-0 inset-x-0 px-6 py-4 flex items-center justify-between gap-4 bg-gradient-to-b from-[#0D0E12]/90 via-[#0D0E12]/60 to-transparent">
-        <div>
-          <h2 className="font-display text-lg font-bold text-[#F2EDE4] drop-shadow">
-            Combat Automatique · Tour {combat.turn}
-          </h2>
-          <p className="text-xs text-[#A59D8E]">
-            Les combattants agissent automatiquement selon leurs statistiques et compétences.
-          </p>
-        </div>
+      {/* Barre haute : actions uniquement, pas de texte */}
+      <div className="absolute top-0 inset-x-0 px-6 py-4 flex items-center justify-end gap-4 bg-gradient-to-b from-[#0D0E12]/70 to-transparent">
         <div className="flex items-center gap-2.5 shrink-0">
           {combat.status === 'fighting' && (
             <button
@@ -396,7 +391,7 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
               </button>
             )}
           </div>
-          <div className="max-h-[13vh] overflow-y-auto space-y-1.5 rounded-xl bg-[#0D0E12]/80 backdrop-blur-sm border border-[#F2EDE4]/10 px-5 py-2.5 text-sm">
+          <div ref={logBoxRef} className="max-h-[13vh] overflow-y-auto space-y-1.5 rounded-xl bg-[#0D0E12]/80 backdrop-blur-sm border border-[#F2EDE4]/10 px-5 py-2.5 text-sm">
             {combat.logs.map((entry, idx) => (
               <div
                 key={idx}
