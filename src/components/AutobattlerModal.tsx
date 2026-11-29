@@ -126,10 +126,51 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
     if (combat.status !== 'fighting') return;
 
     const timer = window.setTimeout(() => {
-      setCombat((prev) => {
-        if (prev.status !== 'fighting') return prev;
-        const next = stepAutobattle(prev, character, derived);
-        const latestLog = next.logs[next.logs.length - 1];
+      // calcule le tour (pur) puis lance l'attaque ; les dégâts/PV s'appliquent à l'impact
+      const prev = combat;
+      const next = stepAutobattle(prev, character, derived);
+      const latestLog = next.logs[next.logs.length - 1];
+      const pEl = playerFxRef.current;
+      const eEl = enemyFxRef.current;
+      const isAttackLog =
+        latestLog && (latestLog.actor === 'player' || latestLog.actor === 'enemy');
+      const isPlayerAtk = latestLog?.actor === 'player';
+      const atkEl = isPlayerAtk ? pEl : eEl;
+      const defEl = isPlayerAtk ? eEl : pEl;
+      const elem: FxElem = latestLog?.isSpecial
+        ? elemOfText(latestLog.text)
+        : isPlayerAtk
+          ? 'phys'
+          : 'blood';
+
+      // lancement de l'attaque tout de suite ; impact retardé par le vol du projectile
+      let impactDelay = 160; // contact du lunge corps-à-corps
+      if (latestLog && atkEl && defEl && isAttackLog) {
+        lunge(atkEl, defEl);
+        if (!latestLog.isDodge && latestLog.isSpecial && isPlayerAtk) {
+          impactDelay = projectile(atkEl, defEl, elem);
+        } else if (!latestLog.isDodge && latestLog.isSpecial) {
+          impactDelay = skyfall(defEl, elem);
+        }
+      } else {
+        impactDelay = 0;
+      }
+
+      window.setTimeout(() => {
+        setCombat((cur) => {
+          if (cur.status !== 'fighting') return cur;
+          // potion bue pendant le vol : préserver le soin et le compte
+          const healDelta = Math.max(0, cur.playerHp - prev.playerHp);
+          const potionsDelta = prev.playerPotions - cur.playerPotions;
+          const potionLogs = cur.logs.slice(prev.logs.length);
+          return {
+            ...next,
+            playerHp: Math.min(next.playerMaxHp, next.playerHp + healDelta),
+            playerPotions: next.playerPotions - potionsDelta,
+            logs: [...next.logs, ...potionLogs],
+          };
+        });
+
         if (next.status === 'victory') {
           playCombatHitSound({
             actor: 'player',
@@ -145,7 +186,7 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
             isSpecial: Boolean(latestLog?.isSpecial),
           });
           playDefeatSound();
-        } else if (latestLog && (latestLog.actor === 'player' || latestLog.actor === 'enemy')) {
+        } else if (isAttackLog) {
           if (latestLog.isDodge) {
             playCombatDodgeSound();
           } else {
@@ -158,38 +199,18 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
           }
         }
 
-        // Effets visuels de combat
-        const pEl = playerFxRef.current;
-        const eEl = enemyFxRef.current;
-        if (latestLog && pEl && eEl && (latestLog.actor === 'player' || latestLog.actor === 'enemy')) {
-          const isPlayerAtk = latestLog.actor === 'player';
-          const atkEl = isPlayerAtk ? pEl : eEl;
-          const defEl = isPlayerAtk ? eEl : pEl;
+        // Effets visuels d'impact
+        if (latestLog && pEl && eEl && isAttackLog) {
           if (latestLog.isDodge) {
             dodgeFx(defEl);
             floatText(defEl, 'Esquivé !', '#93C5FD');
           } else {
-            lunge(atkEl, defEl);
-            const elem: FxElem = latestLog.isSpecial
-              ? elemOfText(latestLog.text)
-              : isPlayerAtk ? 'phys' : 'blood';
-            if (latestLog.isSpecial && isPlayerAtk) {
-              const flight = projectile(atkEl, defEl, elem);
-              window.setTimeout(() => {
-                if (!defEl.isConnected) return;
-                burst(defEl, elem, latestLog.isCrit ? 1.5 : 1);
-                slash(defEl, Boolean(latestLog.isCrit), elem);
-              }, flight);
-            } else if (latestLog.isSpecial) {
-              const flight = skyfall(defEl, elem);
-              window.setTimeout(() => {
-                if (!defEl.isConnected) return;
-                burst(defEl, elem, latestLog.isCrit ? 1.5 : 1);
-              }, flight);
-            } else {
-              slash(defEl, Boolean(latestLog.isCrit), elem);
-              burst(defEl, elem, latestLog.isCrit ? 1.45 : 0.85);
-            }
+            burst(
+              defEl,
+              elem,
+              latestLog.isSpecial ? (latestLog.isCrit ? 1.5 : 1) : latestLog.isCrit ? 1.45 : 0.85
+            );
+            if (!latestLog.isSpecial || isPlayerAtk) slash(defEl, Boolean(latestLog.isCrit), elem);
             if (latestLog.isCrit) {
               shake(defEl, 10);
               if (arenaFxRef.current) shake(arenaFxRef.current, 4);
@@ -214,12 +235,11 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
           burst(pEl, 'blood', 1.2);
           shake(pEl, 12);
         }
-        return next;
-      });
+      }, impactDelay);
     }, fastMode ? 350 : 740);
 
     return () => window.clearTimeout(timer);
-  }, [combat.status, combat.turn, fastMode, character, derived]);
+  }, [combat, fastMode, character, derived]);
 
   const playerPct = Math.max(0, Math.round((combat.playerHp / combat.playerMaxHp) * 100));
   const enemyPct = Math.max(0, Math.round((combat.enemyHp / combat.enemyMaxHp) * 100));
