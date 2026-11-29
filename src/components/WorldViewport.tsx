@@ -396,8 +396,11 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
         // Balancement de marche : rebond qui accélère avec la vitesse
         walkPhaseRef.current += dt * (6 + 5 * t);
         if (playerBobRef.current) {
-          const bob = Math.abs(Math.sin(walkPhaseRef.current)) * -3;
-          playerBobRef.current.style.transform = `translateY(${bob}px)`;
+          const p = walkPhaseRef.current;
+          const bob = Math.abs(Math.sin(p)) * -4;
+          const sway = Math.sin(p) * 3;
+          const tilt = Math.sin(p) * 1.5;
+          playerBobRef.current.style.transform = `translate(${sway}px, ${bob}px) rotate(${tilt}deg)`;
         }
       } else {
         moveHoldRef.current = 0;
