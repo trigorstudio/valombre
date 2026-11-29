@@ -950,7 +950,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
             data-testid="player-token"
             style={{
               left: `${playerXRef.current}%`,
-              transform: 'translateX(-50%) translateY(14px)',
+              transform: 'translateX(-50%) translateY(24px)',
             }}
             className="absolute bottom-0 z-20 pointer-events-none"
           >
