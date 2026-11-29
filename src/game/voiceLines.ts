@@ -4,7 +4,7 @@
 // Stockage : IndexedDB local (blob) + fichier public/dialogue-voices.json (base64)
 // chargé au démarrage pour les voix publiées avec le jeu.
 
-import { isSoundMuted } from './sound';
+import { isSoundMuted, duckMusicForVoice } from './sound';
 
 const DB_NAME = 'valombre_voice';
 const STORE = 'lines';
@@ -86,11 +86,26 @@ export async function listLocalVoiceKeys(): Promise<Set<string>> {
   }
 }
 
+let duckHeld = false;
+function duckOn() {
+  if (!duckHeld) {
+    duckMusicForVoice(true);
+    duckHeld = true;
+  }
+}
+function duckOff() {
+  if (duckHeld) {
+    duckMusicForVoice(false);
+    duckHeld = false;
+  }
+}
+
 export function stopVoiceLine(): void {
   if (currentAudio) {
     currentAudio.pause();
     currentAudio = null;
   }
+  duckOff();
 }
 
 // joue la voix d'une ligne si elle existe ; retourne true si une voix joue
@@ -105,10 +120,12 @@ export async function playVoiceLine(key: string): Promise<boolean> {
   currentAudio = audio;
   audio.onended = () => {
     if (currentAudio === audio) currentAudio = null;
+    duckOff();
     if (local) URL.revokeObjectURL(src);
   };
   try {
     await audio.play();
+    duckOn();
     return true;
   } catch {
     return false;
@@ -123,10 +140,12 @@ export async function playVoiceBlob(blob: Blob): Promise<HTMLAudioElement | null
   currentAudio = audio;
   audio.onended = () => {
     if (currentAudio === audio) currentAudio = null;
+    duckOff();
     URL.revokeObjectURL(src);
   };
   try {
     await audio.play();
+    duckOn();
     return audio;
   } catch {
     return null;

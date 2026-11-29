@@ -139,6 +139,67 @@ export function isSoundMuted(): boolean {
   return muted;
 }
 
+// ---- Ducking voix : quand une voix enregistrée parle, la musique creuse
+// la bande de fréquences de la voix humaine (~300-3500 Hz) au lieu de
+// simplement baisser partout, puis remonte progressivement à la fin.
+interface DuckChain {
+  voiceCut: BiquadFilterNode;
+  chestCut: BiquadFilterNode;
+  trim: GainNode;
+}
+const duckChains = new Map<HTMLAudioElement, DuckChain>();
+let voiceDuckCount = 0;
+
+function duckChainFor(el: HTMLAudioElement): DuckChain | null {
+  const ctx = audioCtx;
+  if (!ctx) return null;
+  let chain = duckChains.get(el);
+  if (!chain) {
+    try {
+      const source = ctx.createMediaElementSource(el);
+      const voiceCut = ctx.createBiquadFilter();
+      voiceCut.type = 'peaking';
+      voiceCut.frequency.value = 1400; // coeur de la bande voix
+      voiceCut.Q.value = 0.6;
+      const chestCut = ctx.createBiquadFilter();
+      chestCut.type = 'peaking';
+      chestCut.frequency.value = 260; // bas-medium de la voix
+      chestCut.Q.value = 0.7;
+      const trim = ctx.createGain();
+      source.connect(voiceCut);
+      voiceCut.connect(chestCut);
+      chestCut.connect(trim);
+      trim.connect(ctx.destination);
+      chain = { voiceCut, chestCut, trim };
+      duckChains.set(el, chain);
+    } catch {
+      return null;
+    }
+  }
+  return chain;
+}
+
+export function duckMusicForVoice(speaking: boolean) {
+  voiceDuckCount += speaking ? 1 : -1;
+  if (voiceDuckCount < 0) voiceDuckCount = 0;
+  const ctx = getCtx();
+  if (!ctx) return;
+  ensureMusicElements();
+  const all = [titleAudio, explorationAudio, battleAudio, bossAudio, kingAudio].filter(
+    (a): a is HTMLAudioElement => a !== null
+  );
+  const speakingNow = voiceDuckCount > 0;
+  const tc = speakingNow ? 0.12 : 0.55; // descente rapide, remontée douce
+  const now = ctx.currentTime;
+  for (const el of all) {
+    const chain = duckChainFor(el);
+    if (!chain) continue;
+    chain.voiceCut.gain.setTargetAtTime(speakingNow ? -14 : 0, now, tc);
+    chain.chestCut.gain.setTargetAtTime(speakingNow ? -5 : 0, now, tc);
+    chain.trim.gain.setTargetAtTime(speakingNow ? 0.8 : 1, now, tc);
+  }
+}
+
 function playTone(
   freq: number,
   duration: number,
