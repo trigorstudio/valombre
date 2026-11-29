@@ -8,6 +8,7 @@ import {
   computeDerivedStats,
   createInitialFlags,
   createPresetHero,
+  createRandomHero,
 } from './game/engine';
 import { initAudioUnlock, setMusicMode } from './game/sound';
 import { applyDialogueOverrides, getLocalOverrides, initDialogueOverrides } from './game/dialogueOverrides';
@@ -66,7 +67,7 @@ export default function App() {
   }, []);
 
   const handleQuickStart = useCallback(() => {
-    startAdventureWithBuild(createPresetHero());
+    startAdventureWithBuild(createRandomHero());
   }, [startAdventureWithBuild]);
 
   const handleVictory = useCallback(() => {
@@ -107,6 +108,7 @@ export default function App() {
         flags={flags}
         defeatReason={defeatReason}
         onRestart={() => setScreenState('creation')}
+        onQuickStart={handleQuickStart}
         onReturnTitle={() => setScreenState('title')}
       />
     );

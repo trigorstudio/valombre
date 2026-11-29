@@ -172,7 +172,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ onStartCreation, onQui
                 onClick={onQuickStart}
                 className="px-5 py-3.5 rounded-lg border border-[#F2EDE4]/25 bg-[#171920]/80 text-[#F2EDE4] font-medium text-sm hover:border-[#D4A853]/70 hover:text-[#D4A853] transition-colors whitespace-nowrap cursor-pointer"
               >
-                Partie rapide
+                Partie rapide (aléatoire)
               </button>
             </div>
             {endingEntries.length > 0 && (
@@ -328,7 +328,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ onStartCreation, onQui
       {/* Flat Control Hint Footer */}
       <footer className="relative z-10 px-8 md:px-16 lg:px-24 pb-6 pt-2">
         <p className="text-xs sm:text-sm text-[#A59D8E] tracking-wide">
-          Entrée Créer un héros · R Partie rapide · F Fins obtenues · En jeu : ← → Déplacer · Espace Interagir · Échap Pause
+          Entrée Créer un héros · R Partie rapide (aléatoire) · F Fins obtenues · En jeu : ← → Déplacer · Espace Interagir · Échap Pause
         </p>
       </footer>
     </main>

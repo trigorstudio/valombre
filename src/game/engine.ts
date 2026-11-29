@@ -1,10 +1,13 @@
 import {
   CLASSES,
+  CURSES,
   DEFAULT_ALLOCATED_STATS,
+  GENDERS,
   PASSIVE_TRAITS,
   RACES,
   SUBCLASSES,
   SUBRACES,
+  randomHeroName,
 } from './data/characterData';
 import { ENEMIES, FOREST_TRAPS, NPCS } from './data/worldData';
 import type {
@@ -143,6 +146,33 @@ export function createPresetHero(): CharacterBuild {
     allocatedStats: { ...DEFAULT_ALLOCATED_STATS },
     passives: ['nyctalope', 'eloquence_doree'],
     curses: ['myope', 'langue_fourchue'],
+  };
+}
+
+export function createRandomHero(): CharacterBuild {
+  const pick = <T,>(list: readonly T[]): T =>
+    list[Math.floor(Math.random() * list.length)];
+  const pickTwo = <T extends { id: string }>(list: readonly T[]): T[] => {
+    const first = pick(list);
+    let second = pick(list);
+    while (second.id === first.id) second = pick(list);
+    return [first, second];
+  };
+  const gender = pick(GENDERS).id;
+  const race = pick(RACES);
+  const subrace = pick(SUBRACES.filter((sr) => sr.raceId === race.id));
+  const charClass = pick(CLASSES);
+  const subclass = pick(SUBCLASSES.filter((sc) => sc.classId === charClass.id));
+  return {
+    name: randomHeroName(gender),
+    gender,
+    race: race.id,
+    subrace: subrace.id,
+    charClass: charClass.id,
+    subclass: subclass.id,
+    allocatedStats: { ...DEFAULT_ALLOCATED_STATS },
+    passives: pickTwo(PASSIVE_TRAITS).map((p) => p.id),
+    curses: pickTwo(CURSES).map((c) => c.id),
   };
 }
 

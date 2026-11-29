@@ -9,6 +9,7 @@ interface EndingModalProps {
   flags: GameFlags;
   defeatReason?: string;
   onRestart: () => void;
+  onQuickStart: () => void;
   onReturnTitle: () => void;
 }
 
@@ -196,6 +197,7 @@ export const EndingModal: React.FC<EndingModalProps> = ({
   flags,
   defeatReason,
   onRestart,
+  onQuickStart,
   onReturnTitle,
 }) => {
   const [imgError, setImgError] = useState(false);
@@ -207,6 +209,9 @@ export const EndingModal: React.FC<EndingModalProps> = ({
       if (e.key === 'Enter') {
         e.preventDefault();
         onRestart();
+      } else if (e.key === 'r' || e.key === 'R') {
+        e.preventDefault();
+        onQuickStart();
       } else if (e.key === 'Escape' || e.key === 't' || e.key === 'T') {
         e.preventDefault();
         onReturnTitle();
@@ -214,7 +219,7 @@ export const EndingModal: React.FC<EndingModalProps> = ({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [onRestart, onReturnTitle]);
+  }, [onRestart, onQuickStart, onReturnTitle]);
 
   return (
     <main className="min-h-screen w-full bg-[#0D0E12] text-[#F2EDE4] flex items-center justify-center p-4 sm:p-6">
@@ -323,7 +328,7 @@ export const EndingModal: React.FC<EndingModalProps> = ({
 
         <div className="flex flex-wrap items-center justify-end gap-3">
           <span className="text-xs text-[#A59D8E] mr-auto">
-            Entrée Nouveau héros · Échap Écran titre
+            Entrée Nouveau héros · R Partie rapide · Échap Écran titre
           </span>
           <button
             type="button"
@@ -331,6 +336,13 @@ export const EndingModal: React.FC<EndingModalProps> = ({
             className="px-5 py-2.5 rounded-lg border border-[#F2EDE4]/20 text-sm text-[#D1C9BA] hover:text-[#F2EDE4] cursor-pointer"
           >
             Écran titre
+          </button>
+          <button
+            type="button"
+            onClick={onQuickStart}
+            className="px-5 py-2.5 rounded-lg border border-[#D4A853]/50 text-sm text-[#D4A853] hover:bg-[#D4A853]/10 cursor-pointer"
+          >
+            Partie rapide (aléatoire)
           </button>
           <button
             type="button"
