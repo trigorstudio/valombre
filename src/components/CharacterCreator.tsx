@@ -58,10 +58,11 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onConfirm, o
     curses: [],
   });
   const [validationError, setValidationError] = useState<string | null>(null);
-  const [cursor, setCursor] = useState(0);
+  // -1 = aucune case sélectionnée tant que les flèches n'ont pas été pressées
+  const [cursor, setCursor] = useState(-1);
 
   useEffect(() => {
-    setCursor(0);
+    setCursor(-1);
   }, [step]);
 
   const availableSubraces = useMemo(
@@ -290,10 +291,15 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onConfirm, o
         const statKeys = Object.keys(STAT_LABELS) as StatKey[];
         if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
           e.preventDefault();
-          setCursor((c) => (c + (e.key === 'ArrowDown' ? 1 : -1) + statKeys.length) % statKeys.length);
+          const d = e.key === 'ArrowDown' ? 1 : -1;
+          setCursor((c) =>
+            c < 0 ? (d > 0 ? 0 : statKeys.length - 1) : (c + d + statKeys.length) % statKeys.length
+          );
         } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
           e.preventDefault();
-          adjustStat(statKeys[cursor % statKeys.length], e.key === 'ArrowRight' ? 1 : -1);
+          if (cursor >= 0) {
+            adjustStat(statKeys[cursor % statKeys.length], e.key === 'ArrowRight' ? 1 : -1);
+          }
         } else if (num >= 1 && num <= statKeys.length) {
           e.preventDefault();
           setCursor(num - 1);
@@ -304,10 +310,18 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onConfirm, o
       if (step === 6) {
         if (delta !== 0) {
           e.preventDefault();
-          setCursor((c) => (c + delta + PASSIVE_TRAITS.length) % PASSIVE_TRAITS.length);
+          setCursor((c) =>
+            c < 0
+              ? delta > 0
+                ? 0
+                : PASSIVE_TRAITS.length - 1
+              : (c + delta + PASSIVE_TRAITS.length) % PASSIVE_TRAITS.length
+          );
         } else if (e.key === ' ') {
           e.preventDefault();
-          togglePassive(PASSIVE_TRAITS[cursor % PASSIVE_TRAITS.length].id);
+          if (cursor >= 0) {
+            togglePassive(PASSIVE_TRAITS[cursor % PASSIVE_TRAITS.length].id);
+          }
         } else if (num >= 1 && num <= PASSIVE_TRAITS.length) {
           e.preventDefault();
           togglePassive(PASSIVE_TRAITS[num - 1].id);
@@ -319,10 +333,18 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onConfirm, o
         if (hasMiracle) return;
         if (delta !== 0) {
           e.preventDefault();
-          setCursor((c) => (c + delta + CURSES.length) % CURSES.length);
+          setCursor((c) =>
+            c < 0
+              ? delta > 0
+                ? 0
+                : CURSES.length - 1
+              : (c + delta + CURSES.length) % CURSES.length
+          );
         } else if (e.key === ' ') {
           e.preventDefault();
-          toggleCurse(CURSES[cursor % CURSES.length].id);
+          if (cursor >= 0) {
+            toggleCurse(CURSES[cursor % CURSES.length].id);
+          }
         } else if (num >= 1 && num <= CURSES.length) {
           e.preventDefault();
           toggleCurse(CURSES[num - 1].id);
