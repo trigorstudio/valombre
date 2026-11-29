@@ -518,6 +518,7 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onConfirm, o
                         <BustPortrait
                           label={r.name}
                           race={r.id}
+                          gender={build.gender}
                           kind="player"
                           size="sm"
                         />
