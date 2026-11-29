@@ -229,8 +229,8 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
       aria-label={`Combat automatique contre ${combat.enemy.name}`}
       className="fixed inset-0 z-50 overflow-hidden"
     >
-      {/* Assombrissement + flou : l'image du décor reste visible mais le texte est caché */}
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-md" />
+      {/* Assombrissement léger : le décor reste bien visible (le HUD est masqué en dessous) */}
+      <div className="absolute inset-0 bg-black/55 backdrop-blur-[1px]" />
 
       {/* Combattants géants collés au bas de l'écran (pattes rognées au bord) */}
       <div ref={arenaFxRef} className="absolute inset-0">
@@ -309,7 +309,7 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
       </div>
 
       {/* Badge joueur incrusté sur le buste */}
-      <div className="absolute bottom-[36vh] left-[5%] w-[38vh] space-y-1.5 rounded-xl bg-[#0D0E12]/70 backdrop-blur-sm border border-[#F2EDE4]/10 px-4 py-3">
+      <div className="absolute bottom-[50vh] left-[5%] w-[38vh] space-y-1.5 rounded-xl bg-[#0D0E12]/70 backdrop-blur-sm border border-[#F2EDE4]/10 px-4 py-3">
         <div className="font-display font-bold text-base text-[#F2EDE4] truncate">
           {character.name}
         </div>
@@ -339,7 +339,7 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
       </div>
 
       {/* Badge ennemi incrusté sur le buste */}
-      <div className="absolute bottom-[36vh] right-[5%] w-[38vh] space-y-1.5 rounded-xl bg-[#0D0E12]/70 backdrop-blur-sm border border-[#F2EDE4]/10 px-4 py-3">
+      <div className="absolute bottom-[50vh] right-[5%] w-[38vh] space-y-1.5 rounded-xl bg-[#0D0E12]/70 backdrop-blur-sm border border-[#F2EDE4]/10 px-4 py-3">
         <div className="font-display font-bold text-base text-[#F2EDE4] truncate text-right">
           {combat.enemy.name}
         </div>

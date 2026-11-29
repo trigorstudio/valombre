@@ -743,8 +743,8 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
 
   return (
     <div className="relative h-screen w-full overflow-hidden bg-[#0D0E12] text-[#F2EDE4] flex flex-col select-none">
-      {/* Top Game HUD */}
-      <header className="relative z-20 px-4 sm:px-6 py-3 bg-[#101218]/95 border-b border-[#D4A853]/25 flex flex-wrap items-center justify-between gap-4">
+      {/* Top Game HUD (masqué pendant le combat) */}
+      <header className={`relative z-20 px-4 sm:px-6 py-3 bg-[#101218]/95 border-b border-[#D4A853]/25 flex flex-wrap items-center justify-between gap-4 ${activeCombat ? 'invisible' : ''}`}>
         {/* Hero Vital & Stats Cluster */}
         <div className="flex items-center gap-3.5 min-w-0">
           <BustPortrait
@@ -889,7 +889,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
         />
 
         {/* Zone Title & Active Objective */}
-        <div className="relative z-10 px-6 pt-5 flex flex-col sm:flex-row sm:items-start justify-between gap-3 pointer-events-none">
+        <div className={`relative z-10 px-6 pt-5 flex flex-col sm:flex-row sm:items-start justify-between gap-3 pointer-events-none ${activeCombat ? 'invisible' : ''}`}>
           <div className="max-w-xl bg-[#0D0E12]/80 border border-[#F2EDE4]/12 rounded-xl px-4 py-3">
             <h1 className="font-display text-lg sm:text-xl font-bold text-[#F2EDE4]">
               {currentZone.name}
@@ -918,7 +918,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
         {/* 2D Ground Lane with Traps, NPCs, Bosses, and Player Token */}
         <div
           data-testid="world-stage"
-          className="absolute inset-x-0 bottom-16 h-48 z-10"
+          className={`absolute inset-x-0 bottom-16 h-48 z-10 ${activeCombat ? 'invisible' : ''}`}
         >
 
 
@@ -1026,7 +1026,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
         </div>
 
         {/* Bottom Navigation Strip (Arrows + Screen Transitions + Interact) */}
-        <div className="absolute inset-x-0 bottom-0 z-20 px-4 sm:px-6 py-3 bg-[#101218]/95 border-t border-[#F2EDE4]/10 flex items-center justify-between gap-3">
+        <div className={`absolute inset-x-0 bottom-0 z-20 px-4 sm:px-6 py-3 bg-[#101218]/95 border-t border-[#F2EDE4]/10 flex items-center justify-between gap-3 ${activeCombat ? 'invisible' : ''}`}>
           <div className="flex items-center gap-2">
             {currentZone.leftZone ? (
               <button
