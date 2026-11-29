@@ -3,7 +3,7 @@ import type { RaceId } from './types';
 
 // ===== Mode Admin =====
 // false avant de publier le jeu : le bouton « Mode Admin » disparaît de l'écran titre.
-export const ADMIN_ENABLED = true;
+export const ADMIN_ENABLED = false;
 
 const STORAGE_KEY = 'admin_dialogue_overrides_v1';
 const FILE_URL = '/dialogue-overrides.json';
