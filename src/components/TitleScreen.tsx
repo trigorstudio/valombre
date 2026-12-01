@@ -356,7 +356,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ onStartCreation, onQui
         </p>
         <div className="flex items-center gap-4 shrink-0">
           <a
-            href="https://github.com/trigortech/valombre"
+            href="https://github.com/trigorstudio/valombre"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub · Chroniques de Valombre"
