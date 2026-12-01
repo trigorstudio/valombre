@@ -20,3 +20,11 @@
 - `.env` racine : `IMAGEROUTER_API_KEY` (gitignoré).
 - Câblage : `BustPortrait` charge `/assets/portraits/<npcId|race_<race>>.png` en `object-contain object-bottom` par-dessus ; repli SVG tant que l'image n'est pas chargée. IDs = `npc_*`, `mob_*`, `boss_*`, `race_*`.
 - Relancer le script = SKIP des images déjà présentes ; pour régénérer, supprimer le .jpg brut.
+
+## Effets ASSET BOOK (src/game/vfx.ts)
+
+- Lib d'effets canvas du repo `trigorstudio/assetbook` : `public/fx/core.js` (runtime, patché avec backdrop `none`) + `public/fx/effects/<id>.js` (61 effets, chargés à la demande via `<script>`).
+- `src/game/vfxManifest.ts` : manifeste généré depuis les meta.json (durée, couleurs, instants/positions d'impact). Scène logique 320x180, attaquant ~x8%, cible ~x92%.
+- `playFx(id, {target, from?, flip?, colors?, size?, maxImpactMs?})` → canvas overlay dans `#vfxlayer` (z-90), renvoie les ms jusqu'au 1er impact. `from` = canvas étiré attaquant→cible (projectiles) ; `flip` = attaque ennemie droite→gauche.
+- `attackLaunchVfx`/`attackImpactVfx` (dans vfx.ts) : correspondance `FxElem` → pools d'effets (SPAN_FX = projectiles, LEGENDARY_FX = crits). Branché dans AutobattlerModal : `impactDelay` = vrai impact de l'effet ; `clearVfx()` au démontage.
+- Clone local de référence : `../assetbook-ref` (hors repo).
