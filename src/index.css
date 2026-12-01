@@ -188,11 +188,11 @@
   z-index: 5;
 }
 
-/* ===== Smartphone : portrait obligatoire + pad tactile ===== */
+/* ===== Smartphone : paysage obligatoire + pad tactile ===== */
 .rotate-hint {
   display: none;
 }
-@media (orientation: landscape) and (pointer: coarse) {
+@media (orientation: portrait) and (pointer: coarse) {
   .rotate-hint {
     display: flex;
     position: fixed;
