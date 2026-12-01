@@ -371,7 +371,6 @@
 
   /* ------------------------------------------------------------- backdrop -- */
   var backdrops = {
-    none: function () {},
     night: function (ctx, w, h) {
       var g = ctx.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#0b0c12');

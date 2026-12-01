@@ -11,10 +11,9 @@ import {
 import type { CharacterBuild, CombatState, DerivedStats } from '../game/types';
 import { BustPortrait } from './BustPortrait';
 import {
-  burst, dodgeFx, floatText, goldBurst, healFx, lunge, shake, slash,
+  burst, dodgeFx, floatText, goldBurst, healFx, lunge, projectile, shake, slash, skyfall,
   type FxElem,
 } from '../game/fx';
-import { attackImpactVfx, attackLaunchVfx, clearVfx } from '../game/vfx';
 
 /** devine l'élément visuel de l'attaque spéciale à partir du texte du log */
 function elemOfText(text: string): FxElem {
@@ -101,9 +100,6 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
     });
   }, []);
 
-  // Nettoie les canvas d'effets assetbook à la fermeture du combat
-  useEffect(() => () => clearVfx(), []);
-
   // Keyboard: V toggles speed / P drinks a potion while fighting, Enter/Space continues once finished
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -149,17 +145,12 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
 
       // lancement de l'attaque tout de suite ; impact retardé par le vol du projectile
       let impactDelay = 160; // contact du lunge corps-à-corps
-      let launchSpan = false; // l'effet traverse → effet d'impact séparé à l'arrivée
       if (latestLog && atkEl && defEl && isAttackLog) {
         lunge(atkEl, defEl);
-        if (!latestLog.isDodge) {
-          const launch = attackLaunchVfx(atkEl, defEl, elem, {
-            crit: latestLog.isCrit,
-            enemy: !isPlayerAtk,
-            maxImpactMs: fastMode ? 380 : 560,
-          });
-          impactDelay = launch.ms;
-          launchSpan = launch.span;
+        if (!latestLog.isDodge && latestLog.isSpecial && isPlayerAtk) {
+          impactDelay = projectile(atkEl, defEl, elem);
+        } else if (!latestLog.isDodge && latestLog.isSpecial) {
+          impactDelay = skyfall(defEl, elem);
         }
       } else {
         impactDelay = 0;
@@ -214,12 +205,11 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
             dodgeFx(defEl);
             floatText(defEl, 'Esquivé !', '#93C5FD');
           } else {
-            // l'effet a traversé vers la cible → impact séparé ; sinon petit burst DOM en renfort
-            if (launchSpan) {
-              attackImpactVfx(defEl, elem, Boolean(latestLog.isCrit));
-            } else {
-              burst(defEl, elem, latestLog.isCrit ? 1.1 : 0.7);
-            }
+            burst(
+              defEl,
+              elem,
+              latestLog.isSpecial ? (latestLog.isCrit ? 1.5 : 1) : latestLog.isCrit ? 1.45 : 0.85
+            );
             if (!latestLog.isSpecial || isPlayerAtk) slash(defEl, Boolean(latestLog.isCrit), elem);
             if (latestLog.isCrit) {
               shake(defEl, 10);
