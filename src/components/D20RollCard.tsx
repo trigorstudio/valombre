@@ -82,7 +82,7 @@ export const D20RollCard: React.FC<D20RollCardProps> = ({ roll, onSettled }) => 
       ref={cardRef}
       data-testid="d20-roll-card"
       data-settled={settled ? 'true' : 'false'}
-      className={`p-4 rounded-xl border flex items-center gap-4 transition-colors duration-200 ${tierColors}`}
+      className={`d20-card p-4 rounded-xl border flex items-center gap-4 transition-colors duration-200 ${tierColors}`}
     >
       <motion.div
         key={`${roll.raw}-${settled ? 'landed' : 'rolling'}`}
@@ -110,7 +110,7 @@ export const D20RollCard: React.FC<D20RollCardProps> = ({ roll, onSettled }) => 
             ? { duration: 0.28, ease: [0.16, 1, 0.3, 1] }
             : { duration: 0.77, repeat: Infinity, ease: 'linear' }
         }
-        className="relative w-16 h-16 shrink-0 flex items-center justify-center"
+        className="d20-die relative w-16 h-16 shrink-0 flex items-center justify-center"
       >
         <svg viewBox="0 0 64 64" className="w-16 h-16 drop-shadow" aria-hidden="true">
           <polygon
@@ -130,7 +130,7 @@ export const D20RollCard: React.FC<D20RollCardProps> = ({ roll, onSettled }) => 
           <line x1="58" y1="18" x2="51" y2="43" stroke="currentColor" strokeWidth="1.2" opacity="0.3" />
           <line x1="6" y1="18" x2="13" y2="43" stroke="currentColor" strokeWidth="1.2" opacity="0.3" />
         </svg>
-        <span className="absolute font-mono-num text-xl font-bold tracking-tight">
+        <span className="d20-face absolute font-mono-num text-xl font-bold tracking-tight">
           {displayFace}
         </span>
       </motion.div>

@@ -250,14 +250,14 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label={`Combat automatique contre ${combat.enemy.name}`}
-      className="fixed inset-0 z-50 overflow-hidden"
+      className="combat-shell fixed inset-0 z-50 overflow-hidden"
     >
       {/* Assombrissement léger : le décor reste bien visible (le HUD est masqué en dessous) */}
       <div className="absolute inset-0 bg-black/55 backdrop-blur-[1px]" />
 
       {/* Combattants géants collés au bas de l'écran (pattes rognées au bord) */}
       <div ref={arenaFxRef} className="absolute inset-0">
-        <div ref={playerFxRef} className="absolute bottom-0 left-[3%] translate-y-[3vh]">
+        <div ref={playerFxRef} className="combat-fighter absolute bottom-0 left-[3%] translate-y-[3vh]">
           <BustPortrait
             label={character.name}
             race={character.race}
@@ -266,17 +266,19 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
             gender={character.gender}
             kind="player"
             size="giant"
+            className="combat-bust"
             facing="right"
             hitFlash={combat.lastHitActor === 'player' && !combat.lastHitWasDodge}
           />
         </div>
-        <div ref={enemyFxRef} className="absolute bottom-0 right-[3%] translate-y-[3vh]">
+        <div ref={enemyFxRef} className="combat-fighter absolute bottom-0 right-[3%] translate-y-[3vh]">
           <BustPortrait
             label={combat.enemy.name}
             enemyId={combat.enemy.id}
             npcId={combat.enemy.artId}
             kind={combat.enemy.isBoss ? 'boss' : 'mob'}
             size="giant"
+            className="combat-bust"
             facing="left"
             crowned={combat.enemy.isKing}
             hitFlash={combat.lastHitActor === 'enemy' && !combat.lastHitWasDodge}
@@ -285,7 +287,7 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
       </div>
 
       {/* Barre haute : actions uniquement, pas de texte */}
-      <div className="absolute top-0 inset-x-0 px-6 py-4 flex items-center justify-end gap-4 bg-gradient-to-b from-[#0D0E12]/70 to-transparent">
+      <div className="combat-topbar absolute top-0 inset-x-0 px-6 py-4 flex items-center justify-end gap-4 bg-gradient-to-b from-[#0D0E12]/70 to-transparent">
         <div className="flex items-center gap-2.5 shrink-0">
           {combat.status === 'fighting' && (
             <button
@@ -299,7 +301,7 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
                   ? 'PV déjà au maximum'
                   : `Boire une potion de soin (+${POTION_HEAL_AMOUNT} PV, touche P)`
               }
-              className="px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer border-[#3A9D6B]/60 text-[#7BE3B0] bg-[#0D0E12]/70 hover:bg-[#3A9D6B]/15 disabled:opacity-40 disabled:cursor-not-allowed"
+              className="combat-button px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer border-[#3A9D6B]/60 text-[#7BE3B0] bg-[#0D0E12]/70 hover:bg-[#3A9D6B]/15 disabled:opacity-40 disabled:cursor-not-allowed"
             >
               Potion ({combat.playerPotions}){' '}
               <kbd className="ml-1 px-1.5 py-0.5 rounded bg-[#0D0E12] border border-[#F2EDE4]/25 text-[10px] font-mono-num">
@@ -311,7 +313,7 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
             <button
               type="button"
               onClick={() => setFastMode((f) => !f)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+              className={`combat-button px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                 fastMode
                   ? 'bg-[#D4A853] text-[#0D0E12] border-[#D4A853]'
                   : 'bg-[#0D0E12]/70 border-[#F2EDE4]/20 text-[#D1C9BA] hover:text-[#F2EDE4]'
@@ -324,7 +326,7 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
       </div>
 
       {/* Badge joueur incrusté sur le buste */}
-      <div className="absolute bottom-[58vh] left-[5%] w-[38vh] space-y-1.5 rounded-xl bg-[#0D0E12]/70 backdrop-blur-sm border border-[#F2EDE4]/10 px-4 py-3">
+      <div className="combat-card absolute bottom-[58vh] left-[5%] w-[38vh] space-y-1.5 rounded-xl bg-[#0D0E12]/70 backdrop-blur-sm border border-[#F2EDE4]/10 px-4 py-3">
         <div className="font-display font-bold text-base text-[#F2EDE4] truncate">
           {character.name}
         </div>
@@ -354,7 +356,7 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
       </div>
 
       {/* Badge ennemi incrusté sur le buste */}
-      <div className="absolute bottom-[58vh] right-[5%] w-[38vh] space-y-1.5 rounded-xl bg-[#0D0E12]/70 backdrop-blur-sm border border-[#F2EDE4]/10 px-4 py-3">
+      <div className="combat-card absolute bottom-[58vh] right-[5%] w-[38vh] space-y-1.5 rounded-xl bg-[#0D0E12]/70 backdrop-blur-sm border border-[#F2EDE4]/10 px-4 py-3">
         <div className="font-display font-bold text-base text-[#F2EDE4] truncate text-right">
           {combat.enemy.name}
         </div>
@@ -384,7 +386,7 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
       </div>
 
       {/* Bandeau bas : statut + journal */}
-      <div className="absolute bottom-0 inset-x-0 px-6 pb-3">
+      <div className="combat-bottom absolute bottom-0 inset-x-0 px-6 pb-3">
         <div className="mx-auto max-w-3xl space-y-1.5">
           <div className="flex items-center justify-between">
             <div className="text-sm font-medium drop-shadow">
@@ -411,7 +413,7 @@ export const AutobattlerModal: React.FC<AutobattlerModalProps> = ({
               </button>
             )}
           </div>
-          <div ref={logBoxRef} className="max-h-[13vh] overflow-y-auto space-y-1.5 rounded-xl bg-[#0D0E12]/80 backdrop-blur-sm border border-[#F2EDE4]/10 px-5 py-2.5 text-sm">
+          <div ref={logBoxRef} className="combat-log max-h-[13vh] overflow-y-auto space-y-1.5 rounded-xl bg-[#0D0E12]/80 backdrop-blur-sm border border-[#F2EDE4]/10 px-5 py-2.5 text-sm">
             {combat.logs.map((entry, idx) => (
               <div
                 key={idx}

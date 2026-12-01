@@ -748,9 +748,9 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
     : 'Objectif : Explorez vers l’est (Prairie → Forêt → Grotte) pour conquérir le Trésor avant d’affronter le Roi.';
 
   return (
-    <div className="relative h-screen w-full overflow-hidden bg-[#0D0E12] text-[#F2EDE4] flex flex-col select-none">
+    <div className="game-shell relative h-dvh w-full overflow-hidden bg-[#0D0E12] text-[#F2EDE4] flex flex-col select-none">
       {/* Top Game HUD (masqué pendant le combat) */}
-      <header className={`relative z-20 px-4 sm:px-6 py-3 bg-[#101218]/95 border-b border-[#D4A853]/25 flex flex-wrap items-center justify-between gap-4 ${activeCombat ? 'invisible' : ''}`}>
+      <header className={`game-header relative z-20 px-3 lg:px-6 py-2 lg:py-3 bg-[#101218]/95 border-b border-[#D4A853]/25 flex flex-wrap items-center justify-between gap-2 lg:gap-4 ${activeCombat ? 'invisible' : ''}`}>
         {/* Hero Vital & Stats Cluster */}
         <div className="flex items-center gap-3.5 min-w-0">
           <BustPortrait
@@ -761,18 +761,19 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
             gender={character.gender}
             kind="player"
             size="sm"
+            className="hero-bust"
           />
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <span className="font-display font-bold text-sm sm:text-base text-[#F2EDE4] truncate">
                 {character.name}
               </span>
-              <span className="text-xs text-[#D4A853] hidden md:inline">
+              <span className="text-xs text-[#D4A853] hidden lg:inline">
                 {race.name} · {subclass.name}
               </span>
             </div>
             <div className="flex items-center gap-3 mt-1">
-              <div className="w-28 sm:w-36 h-2.5 rounded-full bg-[#090A0D] border border-[#F2EDE4]/15 overflow-hidden">
+              <div className="hp-bar w-24 lg:w-36 h-2.5 rounded-full bg-[#090A0D] border border-[#F2EDE4]/15 overflow-hidden">
                 <div
                   className="h-full bg-[#3A9D6B] transition-all duration-200"
                   style={{ width: `${hpPct}%` }}
@@ -781,7 +782,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
               <span className="text-xs font-mono-num text-[#6CE0A3]">
                 PV {currentHp}/{derived.maxHp}
               </span>
-              <span className="text-xs font-mono-num text-[#D1C9BA] hidden sm:inline">
+              <span className="text-xs font-mono-num text-[#D1C9BA] hidden lg:inline">
                 ATQ {derived.attack} · DÉF {derived.defense} · {flags.gold} Or
               </span>
             </div>
@@ -822,7 +823,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
         </nav>
 
         {/* Utility Buttons */}
-        <div className="flex items-center gap-2">
+        <div className="utility-buttons flex items-center gap-2">
           <button
             type="button"
             tabIndex={-1}
@@ -838,7 +839,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
                 ? 'PV déjà au maximum'
                 : 'Boire une potion de soin (+30 PV, touche H)'
             }
-            className="px-3 py-1.5 rounded-lg border border-[#3A9D6B]/55 bg-[#12241B] text-xs font-semibold text-[#7BE3B0] hover:border-[#6CE0A3] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
+            className="hud-button px-3 py-1.5 rounded-lg border border-[#3A9D6B]/55 bg-[#12241B] text-xs font-semibold text-[#7BE3B0] hover:border-[#6CE0A3] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
           >
             Potion ({flags.potions})
           </button>
@@ -849,7 +850,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
               e.currentTarget.blur();
               setShowSheet(true);
             }}
-            className="px-3 py-1.5 rounded-lg border border-[#F2EDE4]/20 bg-[#171920] text-xs font-medium text-[#F2EDE4] hover:border-[#D4A853] cursor-pointer whitespace-nowrap"
+            className="hud-button px-3 py-1.5 rounded-lg border border-[#F2EDE4]/20 bg-[#171920] text-xs font-medium text-[#F2EDE4] hover:border-[#D4A853] cursor-pointer whitespace-nowrap"
           >
             Fiche
           </button>
@@ -863,7 +864,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
               setSoundMuted(next);
               setMuted(next);
             }}
-            className="px-3 py-1.5 rounded-lg border border-[#F2EDE4]/20 bg-[#171920] text-xs font-medium text-[#D1C9BA] hover:text-[#F2EDE4] cursor-pointer whitespace-nowrap"
+            className="hud-button px-3 py-1.5 rounded-lg border border-[#F2EDE4]/20 bg-[#171920] text-xs font-medium text-[#D1C9BA] hover:text-[#F2EDE4] cursor-pointer whitespace-nowrap"
           >
             {muted ? 'Son : Off' : 'Son : On'}
           </button>
@@ -874,7 +875,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
               e.currentTarget.blur();
               onTogglePause();
             }}
-            className="px-3 py-1.5 rounded-lg border border-[#F2EDE4]/20 bg-[#171920] text-xs font-medium text-[#D1C9BA] hover:text-[#F2EDE4] cursor-pointer whitespace-nowrap"
+            className="hud-button px-3 py-1.5 rounded-lg border border-[#F2EDE4]/20 bg-[#171920] text-xs font-medium text-[#D1C9BA] hover:text-[#F2EDE4] cursor-pointer whitespace-nowrap"
           >
             Pause
           </button>
@@ -895,22 +896,22 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
         />
 
         {/* Zone Title & Active Objective */}
-        <div className={`relative z-10 px-6 pt-5 flex flex-col sm:flex-row sm:items-start justify-between gap-3 pointer-events-none ${activeCombat ? 'invisible' : ''}`}>
-          <div className="max-w-xl bg-[#0D0E12]/80 border border-[#F2EDE4]/12 rounded-xl px-4 py-3">
-            <h1 className="font-display text-lg sm:text-xl font-bold text-[#F2EDE4]">
+        <div className={`zone-overlay relative z-10 px-3 lg:px-6 pt-2 lg:pt-5 flex flex-col sm:flex-row sm:items-start justify-between gap-2 lg:gap-3 pointer-events-none ${activeCombat ? 'invisible' : ''}`}>
+          <div className="zone-panel max-w-xl bg-[#0D0E12]/80 border border-[#F2EDE4]/12 rounded-xl px-3 lg:px-4 py-2 lg:py-3">
+            <h1 className="zone-title font-display text-base lg:text-xl font-bold text-[#F2EDE4]">
               {currentZone.name}
             </h1>
-            <p className="text-xs text-[#D4A853] mt-0.5">{currentZone.subtitle}</p>
-            <p className="text-xs sm:text-sm text-[#D1C9BA] mt-1.5 leading-snug">
+            <p className="zone-subtitle text-xs text-[#D4A853] mt-0.5">{currentZone.subtitle}</p>
+            <p className="zone-desc text-xs lg:text-sm text-[#D1C9BA] mt-1.5 leading-snug">
               {currentZone.description}
             </p>
           </div>
 
-          <div className="bg-[#0D0E12]/85 border border-[#D4A853]/35 rounded-xl px-4 py-2.5 max-w-sm">
-            <div className="text-[11px] uppercase tracking-wider text-[#D4A853] font-semibold">
+          <div className="quest-panel bg-[#0D0E12]/85 border border-[#D4A853]/35 rounded-xl px-3 lg:px-4 py-2 lg:py-2.5 max-w-sm">
+            <div className="quest-label text-[11px] uppercase tracking-wider text-[#D4A853] font-semibold">
               Quête Principale
             </div>
-            <p className="text-xs text-[#F2EDE4] mt-0.5 leading-snug">{questHint}</p>
+            <p className="quest-text text-xs text-[#F2EDE4] mt-0.5 leading-snug">{questHint}</p>
           </div>
         </div>
 
@@ -924,7 +925,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
         {/* 2D Ground Lane with Traps, NPCs, Bosses, and Player Token */}
         <div
           data-testid="world-stage"
-          className={`absolute inset-x-0 bottom-16 h-48 z-10 ${activeCombat ? 'invisible' : ''}`}
+          className={`world-ground absolute inset-x-0 bottom-14 h-36 lg:bottom-16 lg:h-48 z-10 ${activeCombat ? 'invisible' : ''}`}
         >
 
 
@@ -971,7 +972,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
                 aria-label={`Se déplacer vers ${npc.name} puis interagir`}
               >
                 <div
-                  className={`mb-1 px-2.5 py-0.5 rounded-md text-xs font-medium whitespace-nowrap transition-transform ${
+                  className={`npc-label mb-1 px-2.5 py-0.5 rounded-md text-xs font-medium whitespace-nowrap transition-transform ${
                     isNear
                       ? 'bg-[#D4A853] text-[#0D0E12] font-bold -translate-y-1 shadow-lg'
                       : npc.kind === 'mob'
@@ -989,6 +990,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
                   enemyId={npc.enemyId}
                   kind={npc.kind}
                   size="map"
+                  className="map-bust"
                   facing={
                     npcSeenRef.current.has(npc.id)
                       ? npcFacingRef.current.get(npc.id) ?? 'left'
@@ -1022,6 +1024,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
                 gender={character.gender}
                 kind="player"
                 size="map"
+                className="map-bust"
                 facing={facing}
               />
               <div className="-mt-1 px-2 py-0.5 rounded bg-[#101218]/95 border border-[#D4A853]/70 text-[11px] font-semibold text-[#F6D37A] whitespace-nowrap">
@@ -1032,13 +1035,13 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
         </div>
 
         {/* Bottom Navigation Strip (Arrows + Screen Transitions + Interact) */}
-        <div className={`absolute inset-x-0 bottom-0 z-20 px-4 sm:px-6 py-3 bg-[#101218]/95 border-t border-[#F2EDE4]/10 flex items-center justify-between gap-3 ${activeCombat ? 'invisible' : ''}`}>
+        <div className={`bottom-nav absolute inset-x-0 bottom-0 z-20 px-2 lg:px-6 py-1.5 lg:py-3 bg-[#101218]/95 border-t border-[#F2EDE4]/10 flex items-center justify-between gap-2 lg:gap-3 ${activeCombat ? 'invisible' : ''}`}>
           <div className="flex items-center gap-2">
             {currentZone.leftZone ? (
               <button
                 type="button"
                 onClick={() => transitionToZone(currentZone.leftZone!, 88)}
-                className="px-3.5 py-2 rounded-lg border border-[#F2EDE4]/20 bg-[#171920] text-xs sm:text-sm font-medium text-[#F2EDE4] hover:border-[#D4A853] cursor-pointer whitespace-nowrap"
+                className="nav-zone-button px-3.5 py-2 rounded-lg border border-[#F2EDE4]/20 bg-[#171920] text-xs lg:text-sm font-medium text-[#F2EDE4] hover:border-[#D4A853] cursor-pointer whitespace-nowrap"
               >
                 {currentZone.leftLabel}
               </button>
@@ -1062,7 +1065,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
               onClick={(e) => {
                 if (e.detail === 0) moveStepByButton(-1);
               }}
-              className="px-3.5 py-2 rounded-lg border border-[#F2EDE4]/20 bg-[#171920] text-sm font-bold text-[#F2EDE4] hover:border-[#D4A853] cursor-pointer touch-none"
+              className="move-button px-3.5 py-2 rounded-lg border border-[#F2EDE4]/20 bg-[#171920] text-sm font-bold text-[#F2EDE4] hover:border-[#D4A853] cursor-pointer touch-none"
             >
               ←
             </button>
@@ -1070,12 +1073,12 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
               <button
                 type="button"
                 onClick={() => interactWithNpc(nearbyNpc)}
-                className="px-4 py-2 rounded-lg bg-[#D4A853] text-[#0D0E12] text-xs sm:text-sm font-semibold hover:bg-[#E2BC6E] cursor-pointer whitespace-nowrap"
+                className="interact-button px-4 py-2 rounded-lg bg-[#D4A853] text-[#0D0E12] text-xs lg:text-sm font-semibold hover:bg-[#E2BC6E] cursor-pointer whitespace-nowrap"
               >
                 Interagir · {nearbyNpc.name}
               </button>
             ) : (
-              <span className="text-xs text-[#A59D8E] hidden sm:inline px-2">
+              <span className="keyboard-hint text-xs text-[#A59D8E] hidden lg:inline px-2">
                 ← → Explorer · Espace Interagir · H Potion · F Fiche · M Son · P Pause
               </span>
             )}
@@ -1093,7 +1096,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
               onClick={(e) => {
                 if (e.detail === 0) moveStepByButton(1);
               }}
-              className="px-3.5 py-2 rounded-lg border border-[#F2EDE4]/20 bg-[#171920] text-sm font-bold text-[#F2EDE4] hover:border-[#D4A853] cursor-pointer touch-none"
+              className="move-button px-3.5 py-2 rounded-lg border border-[#F2EDE4]/20 bg-[#171920] text-sm font-bold text-[#F2EDE4] hover:border-[#D4A853] cursor-pointer touch-none"
             >
               →
             </button>
@@ -1104,7 +1107,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
               <button
                 type="button"
                 onClick={() => transitionToZone(currentZone.rightZone!, 12)}
-                className="px-3.5 py-2 rounded-lg border border-[#F2EDE4]/20 bg-[#171920] text-xs sm:text-sm font-medium text-[#F2EDE4] hover:border-[#D4A853] cursor-pointer whitespace-nowrap"
+                className="nav-zone-button px-3.5 py-2 rounded-lg border border-[#F2EDE4]/20 bg-[#171920] text-xs lg:text-sm font-medium text-[#F2EDE4] hover:border-[#D4A853] cursor-pointer whitespace-nowrap"
               >
                 {currentZone.rightLabel}
               </button>
@@ -1287,7 +1290,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
                   onPointerLeave={() => dispatchVirtualKey(key, 'keyup')}
                   onPointerCancel={() => dispatchVirtualKey(key, 'keyup')}
                   onContextMenu={(e) => e.preventDefault()}
-                  className="w-16 h-16 rounded-full bg-[#171920]/80 border border-[#D4A853]/40 text-2xl text-[#F2EDE4] active:bg-[#242836]"
+                  className="touchpad-btn w-16 h-16 rounded-full bg-[#171920]/80 border border-[#D4A853]/40 text-2xl text-[#F2EDE4] active:bg-[#242836]"
                 >
                   {side === 'left' ? '◀' : '▶'}
                 </button>
@@ -1305,7 +1308,7 @@ export const WorldViewport: React.FC<WorldViewportProps> = ({
             onPointerLeave={() => dispatchVirtualKey(' ', 'keyup')}
             onPointerCancel={() => dispatchVirtualKey(' ', 'keyup')}
             onContextMenu={(e) => e.preventDefault()}
-            className="w-16 h-16 rounded-full bg-[#D4A853]/90 border-2 border-[#E2BC6E] text-2xl text-[#0D0E12] font-bold pointer-events-auto active:bg-[#E2BC6E]"
+            className="touchpad-btn w-16 h-16 rounded-full bg-[#D4A853]/90 border-2 border-[#E2BC6E] text-2xl text-[#0D0E12] font-bold pointer-events-auto active:bg-[#E2BC6E]"
           >
             ✋
           </button>

@@ -359,9 +359,9 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onConfirm, o
   const formatSigned = (val: number) => (val >= 0 ? `+${val}` : `${val}`);
 
   return (
-    <div className="min-h-screen bg-[#0D0E12] text-[#F2EDE4] flex flex-col">
+    <div className="creator-shell min-h-screen bg-[#0D0E12] text-[#F2EDE4] flex flex-col">
       {/* Top Bar */}
-      <header className="border-b border-[#F2EDE4]/10 bg-[#13151B] px-6 py-4 flex items-center justify-between gap-4">
+      <header className="creator-header border-b border-[#F2EDE4]/10 bg-[#13151B] px-6 py-4 flex items-center justify-between gap-4">
         <div className="flex items-center gap-4 min-w-0">
           <h1 className="font-display text-xl sm:text-2xl font-bold text-[#D4A853] whitespace-nowrap">
             Création du Personnage
@@ -380,7 +380,7 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onConfirm, o
       </header>
 
       {/* Step Navigation Bar */}
-      <nav aria-label="Étapes de création" className="border-b border-[#F2EDE4]/10 bg-[#101218] px-6 py-3 overflow-x-auto">
+      <nav aria-label="Étapes de création" className="creator-nav border-b border-[#F2EDE4]/10 bg-[#101218] px-6 py-3 overflow-x-auto">
         <ol className="flex items-center gap-2 min-w-max">
           {STEPS.map((label, idx) => {
             const active = idx === step;
@@ -393,7 +393,7 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onConfirm, o
                     setValidationError(null);
                     setStep(idx);
                   }}
-                  className={`px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`creator-step px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${
                     active
                       ? 'bg-[#D4A853] text-[#0D0E12] font-semibold'
                       : done
@@ -410,9 +410,9 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onConfirm, o
       </nav>
 
       {/* Main Content Split */}
-      <div className="flex-1 max-w-7xl w-full mx-auto px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="creator-main flex-1 max-w-7xl w-full mx-auto px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left: Active Step Controls */}
-        <section className="lg:col-span-8 space-y-4">
+        <section className="creator-section lg:col-span-8 space-y-4">
           {/* STEP 0: GENDER & NAME */}
           {step === 0 && (
             <div className="space-y-6">
@@ -908,7 +908,7 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onConfirm, o
             </p>
           )}
 
-          <p className="text-xs text-[#A59D8E]">
+          <p className="creator-kbdhint text-xs text-[#A59D8E]">
             Clavier :{' '}
             {step === 0
               ? '↑ ↓ Changer de genre · '
@@ -921,7 +921,7 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onConfirm, o
           </p>
 
           {/* Step Footer Controls */}
-          <div className="flex items-center justify-between gap-4 pt-4 border-t border-[#F2EDE4]/10">
+          <div className="creator-footer flex items-center justify-between gap-4 pt-4 border-t border-[#F2EDE4]/10">
             <button
               type="button"
               disabled={step === 0}
@@ -959,7 +959,7 @@ export const CharacterCreator: React.FC<CharacterCreatorProps> = ({ onConfirm, o
 
         {/* Right: Live Character Sheet Summary (masquée à l'étape identité) */}
         {step !== 0 && (
-        <aside className="lg:col-span-4 bg-[#15171E] border border-[#F2EDE4]/12 rounded-2xl p-6 space-y-5 sticky top-6">
+        <aside className="creator-aside lg:col-span-4 bg-[#15171E] border border-[#F2EDE4]/12 rounded-2xl p-6 space-y-5 sticky top-6">
           <div className="flex items-center gap-4">
             <BustPortrait
               label={build.name || 'Héros'}

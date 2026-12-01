@@ -101,7 +101,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ onStartCreation, onQui
   }, [onStartCreation, onQuickStart, showEndings, selectedEnding, endingEntries, showAdmin, muted]);
 
   return (
-    <main className="relative min-h-screen w-full overflow-hidden bg-[#0D0E12] text-[#F2EDE4] flex flex-col justify-between">
+    <main className="title-shell relative min-h-screen w-full overflow-hidden bg-[#0D0E12] text-[#F2EDE4] flex flex-col justify-between">
       {/* Painted Key-Art Backdrop */}
       <img
         src="/src/assets/images/title_bg_ink.jpg"
@@ -128,7 +128,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ onStartCreation, onQui
           setMuted(next);
         }}
         aria-label={muted ? 'Activer le son' : 'Couper le son'}
-        className="absolute top-5 right-6 z-20 px-3.5 py-1.5 rounded-lg border border-[#F2EDE4]/25 bg-[#0D0E12]/70 text-sm text-[#D1C9BA] hover:text-[#F2EDE4] hover:border-[#D4A853]/60 transition-colors cursor-pointer"
+        className="title-sound absolute top-5 right-6 z-20 px-3.5 py-1.5 rounded-lg border border-[#F2EDE4]/25 bg-[#0D0E12]/70 text-sm text-[#D1C9BA] hover:text-[#F2EDE4] hover:border-[#D4A853]/60 transition-colors cursor-pointer"
       >
         {muted ? 'Son : Off' : 'Son : On'}{' '}
         <kbd className="ml-1 px-1 py-0.5 rounded bg-[#0D0E12] border border-[#F2EDE4]/25 text-[10px] font-mono-num">
@@ -137,13 +137,13 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ onStartCreation, onQui
       </button>
 
       {/* Main Left-Third Lockup */}
-      <section className="relative z-10 flex-1 flex items-center px-8 md:px-16 lg:px-24 max-w-4xl">
-        <div className="space-y-7 max-w-xl">
+      <section className="title-section relative z-10 flex-1 flex items-center px-8 md:px-16 lg:px-24 max-w-4xl">
+        <div className="title-lockup space-y-7 max-w-xl">
           {/* Bespoke Inline SVG Title Emblem */}
           <div className="flex items-center gap-4">
             <svg
               viewBox="0 0 64 64"
-              className="w-14 h-14 text-[#D4A853] shrink-0"
+              className="title-emblem w-14 h-14 text-[#D4A853] shrink-0"
               aria-hidden="true"
             >
               <polygon
@@ -164,19 +164,19 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ onStartCreation, onQui
                 fill="currentColor"
               />
             </svg>
-            <p className="text-sm tracking-[0.18em] text-[#D4A853] uppercase font-medium">
+            <p className="title-kicker text-sm tracking-[0.18em] text-[#D4A853] uppercase font-medium">
               Jeu de Rôle · Règles D20
             </p>
           </div>
 
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F2EDE4] leading-[1.08] text-balance">
+          <h1 className="title-heading font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F2EDE4] leading-[1.08] text-balance">
             Chroniques de Valombre
-            <span className="ml-3 align-middle text-sm sm:text-base font-medium tracking-widest text-[#D4A853] border border-[#D4A853]/50 rounded-md px-2 py-1">
+            <span className="title-version ml-3 align-middle text-sm sm:text-base font-medium tracking-widest text-[#D4A853] border border-[#D4A853]/50 rounded-md px-2 py-1">
               v1.0
             </span>
           </h1>
 
-          <p className="text-base sm:text-lg text-[#D1C9BA] leading-relaxed max-w-lg">
+          <p className="title-intro text-base sm:text-lg text-[#D1C9BA] leading-relaxed max-w-lg">
             Forgez un héros unique, traversez les terres du village jusqu’à la grotte du trésor,
             survivez aux pièges et renversez le Roi Aldéric IV pour conquérir le trône.
           </p>
@@ -187,14 +187,14 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ onStartCreation, onQui
                 type="button"
                 data-start="true"
                 onClick={onStartCreation}
-                className="px-7 py-3.5 rounded-lg bg-[#D4A853] text-[#0D0E12] font-semibold text-base tracking-wide hover:bg-[#E2BC6E] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A853] whitespace-nowrap cursor-pointer"
+                className="title-button px-7 py-3.5 rounded-lg bg-[#D4A853] text-[#0D0E12] font-semibold text-base tracking-wide hover:bg-[#E2BC6E] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A853] whitespace-nowrap cursor-pointer"
               >
                 Créer mon Héros
               </button>
               <button
                 type="button"
                 onClick={onQuickStart}
-                className="px-5 py-3.5 rounded-lg border border-[#F2EDE4]/25 bg-[#171920]/80 text-[#F2EDE4] font-medium text-sm hover:border-[#D4A853]/70 hover:text-[#D4A853] transition-colors whitespace-nowrap cursor-pointer"
+                className="title-button px-5 py-3.5 rounded-lg border border-[#F2EDE4]/25 bg-[#171920]/80 text-[#F2EDE4] font-medium text-sm hover:border-[#D4A853]/70 hover:text-[#D4A853] transition-colors whitespace-nowrap cursor-pointer"
               >
                 Partie rapide (aléatoire)
               </button>
@@ -350,8 +350,8 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ onStartCreation, onQui
       {showAdmin && ADMIN_ENABLED && <AdminPanel onClose={() => setShowAdmin(false)} />}
 
       {/* Flat Control Hint Footer */}
-      <footer className="relative z-10 px-8 md:px-16 lg:px-24 pb-6 pt-2 flex items-center justify-between gap-6">
-        <p className="text-xs sm:text-sm text-[#A59D8E] tracking-wide">
+      <footer className="title-footer relative z-10 px-8 md:px-16 lg:px-24 pb-6 pt-2 flex items-center justify-between gap-6">
+        <p className="title-help text-xs sm:text-sm text-[#A59D8E] tracking-wide">
           Entrée Créer un héros · R Partie rapide (aléatoire) · F Fins obtenues · M Son · En jeu : ← → Déplacer · Espace Interagir · Échap Pause
         </p>
         <div className="flex items-center gap-4 shrink-0">

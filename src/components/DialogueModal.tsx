@@ -143,11 +143,11 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label={`Interaction avec ${npc.name}`}
-      className="fixed inset-0 z-40 flex flex-col bg-black/90"
+      className="dialogue-shell fixed inset-0 z-40 flex flex-col bg-black/90"
     >
       {/* Bouton fermer flottant, sans cadre — masqué pour roi/boss (pas de fuite) */}
       {!lockClose && (
-        <div className="absolute top-5 right-6 sm:right-10 z-20">
+        <div className="dialogue-close absolute top-5 right-6 sm:right-10 z-20">
           <button
             type="button"
             disabled={!rollSettled}
@@ -160,7 +160,7 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
       )}
 
       {/* Héros géant : dessin démarrant au bord bas gauche */}
-      <div className="absolute bottom-0 left-2 sm:left-8 translate-y-[6vh] pointer-events-none">
+      <div className="dialogue-bust absolute bottom-0 left-2 sm:left-8 translate-y-[6vh] pointer-events-none">
         <BustPortrait
           label={character.name}
           race={character.race}
@@ -174,7 +174,7 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
       </div>
 
       {/* PNJ géant : dessin démarrant au bord bas droit */}
-      <div className="absolute bottom-0 right-2 sm:right-8 translate-y-[6vh] pointer-events-none">
+      <div className="dialogue-bust absolute bottom-0 right-2 sm:right-8 translate-y-[6vh] pointer-events-none">
         <BustPortrait
           label={npc.name}
           npcId={npc.id}
@@ -187,16 +187,16 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
       </div>
 
       {/* Colonne basse : bulle du PNJ au-dessus des choix, même largeur */}
-      <div className="relative z-10 w-full max-w-4xl sm:max-w-[60vw] xl:max-w-4xl mx-auto px-4 sm:px-10 pb-6 mt-auto space-y-4">
+      <div className="dialogue-content relative z-10 w-full max-w-4xl sm:max-w-[60vw] xl:max-w-4xl mx-auto px-4 sm:px-10 pb-6 mt-auto space-y-4">
         {/* Bulle de dialogue, pointant vers le PNJ */}
         <div className="relative w-full">
           <div className="mb-1.5 text-left">
-            <span className="font-display text-base font-bold text-[#F2EDE4] drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+            <span className="dialogue-name font-display text-base font-bold text-[#F2EDE4] drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
               {npc.name}
             </span>
-            <span className="ml-2 text-xs text-[#D4A853]">{npc.role}</span>
+            <span className="dialogue-role ml-2 text-xs text-[#D4A853]">{npc.role}</span>
           </div>
-          <div className="relative z-10 rounded-2xl bg-[#F2EDE4] text-[#1B1E28] px-8 py-6 shadow-2xl">
+          <div className="dialogue-speech relative z-10 rounded-2xl bg-[#F2EDE4] text-[#1B1E28] px-8 py-6 shadow-2xl">
             <p className="text-lg sm:text-xl leading-relaxed italic">
               {greeting}
             </p>
@@ -208,7 +208,7 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
         <div className="space-y-2.5">
           {!result ? (
             <div className="space-y-2.5">
-              <p className="text-xs text-[#A59D8E]">
+              <p className="dialogue-choice-hint text-xs text-[#A59D8E]">
                 Choix disponibles pour votre personnage :
               </p>
               {choices.map((choice, choiceIdx) => {
@@ -235,7 +235,7 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
                       key={choice.id}
                       type="button"
                       onClick={() => onSelectChoice(choice)}
-                      className={`w-full text-left p-4 rounded-xl bg-[#1B1E28] border transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2 cursor-pointer ${
+                      className={`dialogue-choice w-full text-left p-4 rounded-xl bg-[#1B1E28] border transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2 cursor-pointer ${
                         tone || 'border-[#F2EDE4]/12 hover:border-[#D4A853]'
                       }`}
                     >
@@ -266,17 +266,17 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
               {result.roll && <D20RollCard roll={result.roll} onSettled={handleSettled} />}
               {rollSettled ? (
                 <div className="space-y-3" ref={resultFxRef}>
-                  <div className="p-4 rounded-xl border border-[#F2EDE4]/15 bg-[#1B1E28]/95 shadow-xl space-y-2">
-                    <p className="text-base text-[#F2EDE4] leading-relaxed">{result.narrative}</p>
+                  <div className="dialogue-result p-4 rounded-xl border border-[#F2EDE4]/15 bg-[#1B1E28]/95 shadow-xl space-y-2">
+                    <p className="dialogue-narrative text-base text-[#F2EDE4] leading-relaxed">{result.narrative}</p>
                     {result.deltaSummary && (
-                      <p className="text-sm font-mono-num text-[#D4A853]">{result.deltaSummary}</p>
+                      <p className="dialogue-delta text-sm font-mono-num text-[#D4A853]">{result.deltaSummary}</p>
                     )}
                   </div>
                   <div className="pt-2 flex justify-end">
                     <button
                       type="button"
                       onClick={onClose}
-                      className="px-5 py-2.5 rounded-lg bg-[#D4A853] text-[#0D0E12] font-semibold text-sm hover:bg-[#E2BC6E] cursor-pointer"
+                      className="dialogue-continue px-5 py-2.5 rounded-lg bg-[#D4A853] text-[#0D0E12] font-semibold text-sm hover:bg-[#E2BC6E] cursor-pointer"
                     >
                       Continuer
                     </button>
@@ -347,9 +347,9 @@ export const TrapModal: React.FC<TrapModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label={`Piège : ${trap.name}`}
-      className="fixed inset-0 z-40 flex items-center justify-center bg-black/75 p-4"
+      className="trap-shell fixed inset-0 z-40 flex items-center justify-center bg-black/75 p-4"
     >
-      <div className="w-full max-w-xl rounded-2xl bg-[#15171E] border border-[#C94A4A]/50 shadow-2xl overflow-hidden">
+      <div className="trap-modal w-full max-w-xl rounded-2xl bg-[#15171E] border border-[#C94A4A]/50 shadow-2xl overflow-hidden">
         <div className="px-6 py-4 bg-[#1B1214] border-b border-[#C94A4A]/30 flex items-center justify-between">
           <div>
             <h2 className="font-display text-lg font-bold text-[#F59898]">
@@ -362,15 +362,15 @@ export const TrapModal: React.FC<TrapModalProps> = ({
           <D20RollCard roll={roll} onSettled={handleSettled} />
           {rollSettled ? (
             <div className="space-y-3" ref={resultFxRef}>
-              <p className="text-base text-[#F2EDE4] leading-relaxed">{narrative}</p>
+              <p className="dialogue-narrative text-base text-[#F2EDE4] leading-relaxed">{narrative}</p>
               {deltaSummary && (
-                <p className="text-sm font-mono-num text-[#D4A853]">{deltaSummary}</p>
+                <p className="dialogue-delta text-sm font-mono-num text-[#D4A853]">{deltaSummary}</p>
               )}
               <div className="pt-2 flex justify-end">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-5 py-2.5 rounded-lg bg-[#D4A853] text-[#0D0E12] font-semibold text-sm hover:bg-[#E2BC6E] cursor-pointer"
+                  className="dialogue-continue px-5 py-2.5 rounded-lg bg-[#D4A853] text-[#0D0E12] font-semibold text-sm hover:bg-[#E2BC6E] cursor-pointer"
                 >
                   Reprendre la route
                 </button>

@@ -243,3 +243,574 @@
   animation: breathe 2.8s ease-in-out infinite;
   transform-origin: bottom center;
 }
+
+/* ===== Smartphone paysage : interface compacte ===== */
+@media (pointer: coarse) {
+  .move-button,
+  .keyboard-hint {
+    display: none;
+  }
+  .touchpad {
+    bottom: 3.2rem;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  /* Écran titre : tout tient dans la hauteur disponible */
+  .title-shell {
+    min-height: 100dvh;
+  }
+  .title-sound {
+    top: 0.45rem;
+    right: 0.5rem;
+    padding: 0.25rem 0.45rem;
+    font-size: 0.62rem;
+  }
+  .title-sound kbd {
+    display: none;
+  }
+  .title-section {
+    max-width: none;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .title-lockup {
+    max-width: 32rem;
+  }
+  .title-lockup > * + * {
+    margin-top: 0.55rem !important;
+  }
+  .title-lockup .pt-2 {
+    padding-top: 0;
+  }
+  .title-lockup .gap-3,
+  .title-lockup .gap-4 {
+    gap: 0.45rem;
+  }
+  .title-emblem {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+  .title-kicker {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+  }
+  .title-heading {
+    font-size: 1.85rem !important;
+    line-height: 1 !important;
+  }
+  .title-version {
+    margin-left: 0.35rem;
+    padding: 0.12rem 0.3rem;
+    font-size: 0.55rem !important;
+  }
+  .title-intro {
+    max-width: 29rem;
+    font-size: 0.72rem;
+    line-height: 1.25;
+  }
+  .title-button {
+    padding: 0.45rem 0.65rem !important;
+    border-radius: 0.45rem;
+    font-size: 0.68rem !important;
+  }
+  .title-footer {
+    padding: 0.1rem 1rem 0.35rem;
+  }
+  .title-help {
+    display: none;
+  }
+  .title-footer svg {
+    width: 0.85rem;
+    height: 0.85rem;
+  }
+
+  /* HUD de jeu : une seule ligne courte */
+  .game-shell {
+    height: 100dvh;
+  }
+  .game-header {
+    flex-wrap: nowrap;
+    gap: 0.5rem !important;
+    padding: 0.25rem 0.5rem !important;
+  }
+  .game-header > div:first-child {
+    gap: 0.5rem;
+  }
+  .game-header .font-display {
+    font-size: 0.78rem !important;
+    line-height: 1;
+  }
+  .game-header .text-xs {
+    font-size: 0.62rem !important;
+    line-height: 1.1;
+  }
+  .hero-bust {
+    width: 2rem !important;
+    height: 2.2rem !important;
+  }
+  .hp-bar {
+    width: 5rem !important;
+    height: 0.4rem !important;
+  }
+  .utility-buttons {
+    gap: 0.3rem;
+  }
+  .hud-button {
+    padding: 0.28rem 0.45rem !important;
+    border-radius: 0.45rem;
+    font-size: 0.62rem !important;
+    line-height: 1 !important;
+  }
+
+  /* Cartes de zone allégées : la scène reste visible */
+  .zone-overlay {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0.5rem !important;
+    padding: 0.35rem 0.5rem 0 !important;
+  }
+  .zone-panel,
+  .quest-panel {
+    padding: 0.28rem 0.5rem !important;
+    border-radius: 0.5rem;
+    background: rgba(13, 14, 18, 0.68);
+  }
+  .zone-panel {
+    max-width: 15rem;
+  }
+  .quest-panel {
+    max-width: 17rem;
+  }
+  .zone-title {
+    font-size: 0.82rem !important;
+    line-height: 1.05;
+  }
+  .zone-subtitle {
+    margin-top: 0;
+    font-size: 0.58rem;
+  }
+  .zone-desc {
+    display: none;
+  }
+  .quest-label {
+    font-size: 0.54rem;
+    letter-spacing: 0.08em;
+  }
+  .quest-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: 0.62rem;
+    line-height: 1.2;
+  }
+
+  /* Scène : personnages et navigation réduits, zone de jeu agrandie */
+  .world-ground {
+    bottom: 2.6rem !important;
+    height: 9.5rem !important;
+  }
+  .map-bust {
+    width: 17vh !important;
+    height: 19vh !important;
+    min-width: 3.1rem;
+    min-height: 3.5rem;
+  }
+  .npc-label {
+    max-width: 9rem;
+    margin-bottom: 0.1rem !important;
+    padding: 0.1rem 0.3rem !important;
+    overflow: hidden;
+    font-size: 0.55rem !important;
+    text-overflow: ellipsis;
+  }
+  .bottom-nav {
+    gap: 0.4rem !important;
+    padding: 0.2rem 0.5rem !important;
+  }
+  .nav-zone-button,
+  .move-button,
+  .interact-button {
+    padding: 0.28rem 0.5rem !important;
+    border-radius: 0.45rem;
+    font-size: 0.62rem !important;
+    line-height: 1 !important;
+  }
+  .move-button {
+    font-size: 0.75rem !important;
+  }
+  .touchpad {
+    bottom: 3rem;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+  .touchpad-btn {
+    width: 3.25rem !important;
+    height: 3.25rem !important;
+    font-size: 1.25rem !important;
+  }
+
+  /* Combat : cartes lisibles sans couvrir les combattants */
+  .combat-topbar {
+    gap: 0.5rem;
+    padding: 0.25rem 0.5rem;
+  }
+  .combat-button {
+    padding: 0.28rem 0.45rem !important;
+    border-radius: 0.45rem;
+    font-size: 0.62rem !important;
+  }
+  .combat-button kbd {
+    display: none;
+  }
+  .combat-bust {
+    width: 32vh !important;
+    height: 48vh !important;
+  }
+  .combat-card {
+    top: 2.4rem;
+    bottom: auto !important;
+    width: min(38vw, 17rem) !important;
+    padding: 0.45rem 0.55rem !important;
+    border-radius: 0.55rem;
+  }
+  .combat-card .font-display {
+    font-size: 0.72rem !important;
+  }
+  .combat-card .text-xs {
+    font-size: 0.57rem !important;
+  }
+  .combat-card .h-3 {
+    height: 0.4rem;
+  }
+  .combat-bottom {
+    padding: 0 0.5rem 0.25rem;
+  }
+  .combat-bottom .text-sm {
+    font-size: 0.65rem;
+  }
+  .combat-bottom button {
+    padding: 0.4rem 0.65rem !important;
+    font-size: 0.65rem !important;
+  }
+  .combat-log {
+    max-height: 16vh !important;
+    padding: 0.35rem 0.5rem !important;
+    border-radius: 0.55rem;
+    font-size: 0.62rem !important;
+  }
+
+  /* Dialogues : bulle compacte, choix défilables, portraits réduits */
+  .dialogue-close {
+    top: 0.4rem;
+    right: 0.4rem;
+  }
+  .dialogue-close button {
+    padding: 0.25rem 0.45rem !important;
+    font-size: 0.6rem !important;
+  }
+  .dialogue-bust {
+    transform: translateY(3vh);
+  }
+  .dialogue-bust > div {
+    width: 28vh !important;
+    height: 42vh !important;
+  }
+  .dialogue-content {
+    max-width: 72vw !important;
+    max-height: calc(100dvh - 0.5rem);
+    padding: 0 0.5rem 0.4rem !important;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .dialogue-content > * + * {
+    margin-top: 0.4rem !important;
+  }
+  .dialogue-content .space-y-2\.5 > * + *,
+  .dialogue-content .space-y-4 > * + * {
+    margin-top: 0.45rem !important;
+  }
+  .dialogue-speech {
+    padding: 0.55rem 0.75rem !important;
+    border-radius: 0.65rem;
+  }
+  .dialogue-speech p {
+    font-size: 0.75rem !important;
+    line-height: 1.3;
+  }
+  .dialogue-choice {
+    padding: 0.5rem 0.6rem !important;
+    border-radius: 0.6rem;
+  }
+  .dialogue-choice .text-sm,
+  .dialogue-content .text-base {
+    font-size: 0.68rem !important;
+  }
+  .dialogue-choice .text-xs,
+  .dialogue-content .text-xs {
+    font-size: 0.56rem !important;
+  }
+  .dialogue-choice kbd {
+    display: none;
+  }
+  .trap-shell {
+    padding: 0.35rem;
+  }
+  .trap-modal {
+    max-height: calc(100dvh - 0.7rem);
+    overflow-y: auto;
+  }
+  .trap-modal .px-6 {
+    padding-left: 0.8rem;
+    padding-right: 0.8rem;
+  }
+  .trap-modal .py-4,
+  .trap-modal .p-6 {
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+  }
+}
+
+/* Dialogue mobile : réduction franche des cartes et suppression du défilement horizontal */
+@media (orientation: landscape) and (max-height: 520px) {
+  .dialogue-content {
+    max-width: min(72vw, 35rem) !important;
+    max-height: calc(100dvh - 4rem);
+    padding-bottom: max(0.9rem, env(safe-area-inset-bottom)) !important;
+    overflow-x: hidden;
+    scrollbar-color: #6b5b35 transparent;
+    scrollbar-width: thin;
+  }
+  .dialogue-content::-webkit-scrollbar {
+    width: 5px;
+    height: 0;
+  }
+  .dialogue-content::-webkit-scrollbar-thumb {
+    background: #6b5b35;
+    border-radius: 999px;
+  }
+  .dialogue-content::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .dialogue-name {
+    font-size: 0.72rem !important;
+  }
+  .dialogue-role {
+    display: none;
+  }
+  .dialogue-speech {
+    padding: 0.45rem 0.65rem !important;
+  }
+  .dialogue-speech p {
+    font-size: 0.7rem !important;
+    line-height: 1.22;
+  }
+  .d20-card {
+    gap: 0.55rem !important;
+    padding: 0.45rem 0.6rem !important;
+    border-radius: 0.6rem;
+  }
+  .d20-die,
+  .d20-die svg {
+    width: 2.5rem !important;
+    height: 2.5rem !important;
+  }
+  .d20-face {
+    font-size: 0.8rem !important;
+  }
+  .d20-card .text-sm {
+    font-size: 0.62rem !important;
+  }
+  .d20-card .text-xs {
+    font-size: 0.53rem !important;
+  }
+  .dialogue-result {
+    padding: 0.5rem 0.65rem !important;
+    border-radius: 0.6rem;
+  }
+  .dialogue-result > * + * {
+    margin-top: 0.25rem !important;
+  }
+  .dialogue-narrative {
+    font-size: 0.66rem !important;
+    line-height: 1.25 !important;
+  }
+  .dialogue-delta {
+    font-size: 0.58rem !important;
+  }
+  .dialogue-continue {
+    padding: 0.38rem 0.6rem !important;
+    border-radius: 0.45rem;
+    font-size: 0.62rem !important;
+  }
+  .dialogue-content .pt-2 {
+    padding-top: 0.15rem !important;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .dialogue-choice-hint {
+    display: none;
+  }
+  .dialogue-choice {
+    gap: 0.2rem !important;
+  }
+  .dialogue-choice .text-sm {
+    line-height: 1.08 !important;
+  }
+  .dialogue-choice .text-xs {
+    line-height: 1.08 !important;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .combat-log {
+    scrollbar-color: #6b5b35 transparent;
+    scrollbar-width: thin;
+  }
+  .combat-log::-webkit-scrollbar {
+    width: 5px;
+    height: 0;
+  }
+  .combat-log::-webkit-scrollbar-thumb {
+    background: #6b5b35;
+    border-radius: 999px;
+  }
+  .combat-log::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .combat-bottom > div > div:first-child {
+    padding: 0.22rem 0.45rem;
+    border: 1px solid rgba(242, 237, 228, 0.12);
+    border-radius: 0.45rem;
+    background: rgba(13, 14, 18, 0.78);
+  }
+}
+
+/* Création de personnage en smartphone paysage */
+@media (orientation: landscape) and (max-height: 520px) {
+  .creator-shell {
+    min-height: 100dvh;
+  }
+  .creator-header {
+    padding: 0.3rem 0.65rem;
+  }
+  .creator-header h1 {
+    font-size: 0.95rem !important;
+    line-height: 1.1;
+  }
+  .creator-header button {
+    padding: 0.3rem 0.5rem !important;
+    border-radius: 0.45rem;
+    font-size: 0.62rem !important;
+  }
+  .creator-nav {
+    padding: 0.2rem 0.5rem;
+    scrollbar-width: none;
+  }
+  .creator-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .creator-nav ol {
+    gap: 0.25rem !important;
+  }
+  .creator-step {
+    padding: 0.2rem 0.38rem !important;
+    border-radius: 0.35rem;
+    font-size: 0.55rem !important;
+    line-height: 1 !important;
+  }
+  .creator-main {
+    gap: 0.6rem;
+    padding: 0.45rem 0.65rem;
+  }
+  .creator-section {
+    grid-column: 1 / -1;
+  }
+  .creator-section > * + * {
+    margin-top: 0.5rem !important;
+  }
+  .creator-section h2 {
+    font-size: 0.95rem !important;
+    line-height: 1.15;
+  }
+  .creator-section .text-sm {
+    font-size: 0.64rem !important;
+    line-height: 1.25 !important;
+  }
+  .creator-section .text-xs {
+    font-size: 0.55rem !important;
+    line-height: 1.2 !important;
+  }
+  .creator-section .text-base {
+    font-size: 0.68rem !important;
+  }
+  .creator-section input {
+    padding-top: 0.45rem;
+    padding-bottom: 0.45rem;
+  }
+  .creator-section .p-5,
+  .creator-section .p-4,
+  .creator-section .p-6 {
+    padding: 0.55rem !important;
+  }
+  .creator-section .p-3\.5 {
+    padding: 0.45rem !important;
+  }
+  .creator-section button {
+    min-height: 2rem;
+  }
+  .creator-aside,
+  .creator-kbdhint {
+    display: none;
+  }
+  .creator-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    margin-top: 0.4rem !important;
+    padding: 0.35rem 0;
+    border-top-color: rgba(242, 237, 228, 0.18);
+    background: #0d0e12;
+  }
+  .creator-footer button {
+    padding: 0.42rem 0.65rem !important;
+    border-radius: 0.45rem;
+    font-size: 0.65rem !important;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  html {
+    scrollbar-color: #6b5b35 #0d0e12;
+    scrollbar-width: thin;
+  }
+  body::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  body::-webkit-scrollbar-thumb {
+    background: #6b5b35;
+    border-radius: 999px;
+  }
+  body::-webkit-scrollbar-track {
+    background: #0d0e12;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .game-header {
+    padding-left: max(0.5rem, env(safe-area-inset-left)) !important;
+    padding-right: max(0.5rem, env(safe-area-inset-right)) !important;
+  }
+  .bottom-nav {
+    padding-bottom: max(0.2rem, env(safe-area-inset-bottom)) !important;
+  }
+  .touchpad {
+    bottom: calc(3rem + env(safe-area-inset-bottom));
+  }
+}
